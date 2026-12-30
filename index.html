@@ -178,9 +178,9 @@ const imgPala=p=>p.foto?`<img data-foto="${p.foto}" alt="${esc(nombrePala(p))}">
 /* Wilson 95 % */
 function ic95(g,n){if(!n)return '';const z=1.96,p=g/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return Math.round(100*Math.max(0,c-h))+'–'+Math.round(100*Math.min(1,c+h))+' %'}
 function statsPala(p){
-  const todos=xs.filter(x=>x.pala===p.id), a=todos.filter(jugado).sort(orden), r=resumen(a), min=todos.filter(jugado).reduce((t,x)=>t+(+x.min||90),0);
+  const todos=xs.filter(x=>x.pala===p.id), a=todos.filter(jugado).sort(orden), r=resumen(a), min=todos.filter(jugado).reduce((t,x)=>t+(+x.min||MINDEF),0);
   const nota=k=>{const v=a.filter(x=>x.sp?.[k]).map(x=>x.sp[k]);return v.length?media(v):null};
-  const desde=p.grip||p.desde||'', gripMin=a.filter(x=>x.fecha>=desde).reduce((t,x)=>t+(+x.min||90),0);
+  const desde=p.grip||p.desde||'', gripMin=a.filter(x=>x.fecha>=desde).reduce((t,x)=>t+(+x.min||MINDEF),0);
   const golpe=k=>{const v=a.filter(x=>x.golpes?.[k]).map(x=>x.golpes[k]);return v.length?media(v):null};
   return{a,r,h:min/60,nota,golpe,gripH:gripMin/60,mol:a.length?pct(a.filter(x=>x.dolor?.length).length,a.length):null,jpc:r.jg+r.jp?pct(r.jg,r.jg+r.jp):null,
     coste:p.precio&&min?p.precio/(min/60):null,dias:p.desde?Math.max(0,Math.round((fecha(hoy())-fecha(p.desde))/864e5)):null};
@@ -195,6 +195,8 @@ const quitaFoto=async id=>{mem.delete(id);try{await tx('readwrite',s=>s.delete(i
 const pintaFotos=raiz=>raiz.querySelectorAll('img[data-foto]').forEach(async i=>{const u=await daFoto(i.dataset.foto);if(u)i.src=u});
 
 /* ---------- reglas del marcador ---------- */
+/* minutos jugados que se suponen si no se apuntan. El calendario reserva 90: es el alquiler más común */
+const MINDEF=75;
 const setsDe=x=>(x.sets||[]).filter(s=>s&&s[0]!==''&&s[1]!=='');
 function resultado(x){const s=setsDe(x);if(!s.length)return '';const a=s.filter(y=>y[0]>y[1]).length,b=s.filter(y=>y[1]>y[0]).length;return a>b?'g':b>a?'p':'e'}
 const jugado=x=>setsDe(x).length>0;
@@ -239,11 +241,14 @@ function tarjeta(x){
 const barra=(n,v,t,max=100)=>`<div class="barra"><span>${esc(n)}</span><i><u style="width:${max?v/max*100:0}%"></u></i><b>${t}</b></div>`;
 const cuentaAtras=x=>{const d=Math.round((fecha(x.fecha)-fecha(hoy()))/864e5);return d===0?'Hoy':d===1?'Mañana':d+' días'};
 function previa(x){
-  const r=rivales(x).map(n=>n.trim().toLowerCase());if(!r.length)return '';
-  const a=jugados().filter(y=>rivales(y).some(n=>r.includes(n.trim().toLowerCase())));
-  if(!a.length)return '<p class="mut">Previa: primera vez contra estos rivales.</p>';
-  const s=resumen(a), u=a.at(-1);
-  return `<p class="mut">Previa contra alguno de estos rivales: ${s.g} victorias y ${s.p} derrotas en ${s.n} partidos. Último: ${setsDe(u).map(y=>y.join('-')).join(' ')}.${u.notas?' Nota: '+esc(u.notas):''}</p>`;
+  /* dos cuentas aparte: esa pareja junta, y cualquiera de los dos con quien fuera */
+  const nom=rivales(x), r=[...new Set(nom.map(claveN).filter(Boolean))];if(!r.length)return '';
+  const estan=y=>{const c=rivales(y).map(claveN);return r.filter(n=>c.includes(n)).length}, a=jugados().filter(estan);
+  if(!a.length)return `<p class="mut">Primera vez contra ${r.length>1?'estos rivales':esc(nom[0])}.</p>`;
+  const linea=(t,b)=>{const s=resumen(b),u=b.at(-1),e=s.n-s.g-s.p;return `<div class="fila" style="margin-top:8px"><span class="crece" style="overflow-wrap:anywhere">${t}<br><span class="mut">${b.length?`Último: ${setsDe(u).map(y=>y.join('-')).join(' ')}, ${larga(u.fecha)}${e?` · ${e} sin terminar`:''}`:'Todavía no habéis jugado'}</span></span>${b.length?`<b class="d" style="font-size:20px" aria-label="${s.g} ganados y ${s.p} perdidos">${s.g}-${s.p}</b>`:''}</div>`};
+  const juntos=a.filter(y=>estan(y)===r.length), u=a.filter(y=>y.notas).at(-1);
+  return '<h3>Historial <span class="mut">(ganados-perdidos)</span></h3>'+(r.length>1?linea(esc(nom.join(' y '))+' juntos',juntos)+linea('Alguno de los dos, en total',a):linea(esc(nom[0]),a))
+  +(u?`<p class="mut" style="margin-top:8px">Tu última nota (${larga(u.fecha)}, contra ${esc(rivales(u).join(' y '))}): ${esc(u.notas)}</p>`:'');
 }
 
 /* ---------- vistas ---------- */
@@ -335,7 +340,7 @@ function vPalas(){
     ${Object.entries(SENSA).map(([k,t])=>fila(t,s=>s.nota(k),nota1)).join('')}${['remate','bandeja','vibora','volea','globo','pared'].map(k=>fila(GOLPES[k],s=>s.golpe(k),nota1)).join('')}${fila('Partidos con molestias',s=>s.mol,pc,-1)}${fila('Coste por hora',s=>s.coste,eur,-1)}</table></div>
     <p class="mut">Comparación observacional: compañero, rivales, sede y tu estado de forma también cambian. Con intervalos que se solapan no puedes atribuir la diferencia a la pala.</p></section>`;
   }
-  return h+`<section class="caja"><label style="margin:0">Avisar del overgrip cada (horas de juego)<input id="griph" type="number" inputmode="numeric" min="2" max="60" value="${cfg.gripH||10}"></label><p class="mut">Umbral tuyo, ajústalo según sudoración y tacto. Los partidos sin duración cuentan 90 min.</p></section>`;
+  return h+`<section class="caja"><label style="margin:0">Avisar del overgrip cada (horas de juego)<input id="griph" type="number" inputmode="numeric" min="2" max="60" value="${cfg.gripH||10}"></label><p class="mut">Umbral tuyo, ajústalo según sudoración y tacto. Los partidos sin duración cuentan 75 min.</p></section>`;
 }
 function verPala(id){
   const p=palaDe(id), s=statsPala(p);
@@ -649,7 +654,7 @@ let gastos=lee('padel.gastos',[]), retos=lee('padel.retos',{});
 const guardaGastos=()=>pon('padel.gastos',gastos), guardaRetos=()=>pon('padel.retos',retos);
 const eur=n=>euros(Math.round(n*100)/100);
 const volver=t=>`<header><div class="fila"><button class="gear" data-a="tab" data-k="inicio" aria-label="Volver">‹</button><h1>${t}</h1></div></header>`;
-const horasDe=a=>a.reduce((t,x)=>t+(+x.min||90),0)/60;
+const horasDe=a=>a.reduce((t,x)=>t+(+x.min||MINDEF),0)/60;
 
 /* nivel propio: Elo adaptado a escala 0-7 */
 const PESO={Amistoso:1,Liga:1.2,Torneo:1.35,FMP:1.5};
@@ -700,7 +705,7 @@ function logros(){
   L('Con propósito','10 objetivos cumplidos',10,suma(x=>x.cumplido==='si'));
   L('Álbum','10 partidos con foto',10,suma(x=>x.fotos.length>0));
   L('Competidor','Juega un partido FMP',1,suma(x=>x.comp==='FMP'));
-  L('Fondista','50 horas en pista',50,(x,st,v)=>v+(+x.min||90)/60);
+  L('Fondista','50 horas en pista',50,(x,st,v)=>v+(+x.min||MINDEF)/60);
   return lista;
 }
 const medalla=ok=>`<svg viewBox="0 0 40 48" width="40" height="48" aria-hidden="true"><path d="M8 0h9l5 16h-9zM32 0h-9l-5 16h9z" fill="${ok?'var(--ink)':'var(--linea)'}"/><circle cx="20" cy="31" r="16" fill="${ok?'var(--acc)':'var(--linea)'}"/><path d="m20 22 2.600 5.600 6 .7-4.400 4.200 1.200 6-5.400-3-5.400 3 1.200-6-4.400-4.200 6-.7z" fill="${ok?'var(--sobre)':'var(--card)'}"/></svg>`;
