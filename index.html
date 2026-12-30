@@ -106,7 +106,17 @@ input[type=color]{width:64px;height:44px;border:0;background:none;padding:0}
 .cfalta{font-size:12px;color:var(--mut);border-top:1px solid var(--linea);margin-top:4px;padding-top:4px}.chips small{opacity:.7;font-variant-numeric:tabular-nums}.chips button:disabled,.pie button:disabled{opacity:.4;cursor:default}
 #cbarw:not(:empty){height:56px}
 #guia{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 20px calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);overflow:auto}#guia[hidden]{display:none}#guia button{background:none;border-color:currentColor;color:inherit}#guia button:disabled{opacity:.3}
-#guia .fase{background:var(--acc);color:var(--sobre);border-radius:20px;padding:3px 10px;font-weight:800;font-size:13px}.gcont{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:480px;width:100%;margin:auto}.gcont h2{font-size:26px;margin:12px 0 6px}.reloj{font:800 min(112px,27vw)/1 Ancha,system-ui;font-variant-numeric:tabular-nums}.como{font-size:17px;font-weight:600}.tenue{opacity:.8;font-size:14px}
+#guia .fase{background:var(--acc);color:var(--sobre);border-radius:20px;padding:3px 10px;font-weight:800;font-size:13px}.gcont{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:480px;width:100%;margin:auto}.gcont h2{font-size:26px;margin:12px 0 6px}.reloj{font:800 min(88px,21vw)/1 Ancha,system-ui;font-variant-numeric:tabular-nums}.como{font-size:17px;font-weight:600}.tenue{opacity:.8;font-size:14px}
+/* explicaciones «i» y muñeco del calentamiento */
+.iw{display:flex;align-items:center;gap:10px}.iw>h2,.iw>h3{margin:0;min-width:0}h3.iw{margin:18px 0 8px}
+.ib{flex:none;width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;border:2px solid currentColor;background:none;color:inherit;font:italic 800 16px/1 Georgia,serif;position:relative}.ib::after{content:"";position:absolute;inset:-10px}.ib[aria-expanded=true],#guia .ib[aria-expanded=true]{background:var(--acc);border-color:var(--acc);color:var(--sobre)}
+.ipan{background:color-mix(in srgb,currentColor 8%,transparent);border-left:4px solid var(--acc);border-radius:4px 14px 14px 4px;padding:10px 12px;margin:8px 0 10px;font-size:14px;font-weight:500;text-align:left;animation:sube .2s both}.ipan p{margin:4px 0}.ifu{font-size:12.5px;opacity:.8}
+.semaforo .ib{vertical-align:middle;margin-left:4px}.semaforo .ib[aria-expanded=true]{background:none;border-color:currentColor;color:inherit}#guia .wnav{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom,0px));background:var(--ink);padding:8px 0 calc(16px + env(safe-area-inset-bottom,0px));margin-bottom:calc(-16px - env(safe-area-inset-bottom,0px))}
+@media(max-height:700px){#guia .mun{max-width:170px}#guia .reloj{font-size:56px}#guia .gcont h2{font-size:21px}#guia{gap:8px}}
+.munw{display:flex;justify-content:center;gap:4px}.mun{width:min(100%,250px);height:auto;display:block;fill:none;stroke:currentColor;stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round}.munw .mun+.mun,.munw .mun:has(+.mun){width:50%}
+#guia .mun{--ma:color-mix(in srgb,var(--acc) 60%,currentColor)}
+.mun .m1{opacity:.42}.mun .m3{fill:currentColor;stroke:none}.mun .m4{stroke:var(--ma,var(--acc));stroke-width:3.5}.mun .m4 ellipse{fill:var(--ma,var(--acc));fill-opacity:.35}.mun .m5{stroke:var(--ma,var(--acc));stroke-width:2.5;stroke-dasharray:1 5}.mun .m6{fill:var(--ma,var(--acc));stroke:currentColor;stroke-width:1.5}.mun .m7{stroke-width:2;opacity:.45}.mun .mp{stroke-width:3;opacity:.4}.mun .m8{stroke:var(--ma,var(--acc));stroke-width:5}
+.cej{list-style:none;margin:0;padding:0}.cej li{border-bottom:1px solid var(--linea);padding:6px 0}.cej .iw>span{flex:1;min-width:0}.cej small{color:var(--mut)}
 header h1{min-width:0}
 .cab span,.marc span{min-width:0;overflow-wrap:anywhere}.cab .res{flex:none}.rk{list-style:none;margin:0;padding:0}.rk li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--linea);font-variant-numeric:tabular-nums}.rk span{overflow-wrap:anywhere}.rk small{display:block;color:var(--mut)}.rk li>b:last-child{font:800 18px Ancha,system-ui}.rk .yo{background:color-mix(in srgb,var(--acc) 22%,var(--card));border-radius:12px;border-color:transparent}
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}.menu button{text-align:left;padding:12px;border-radius:18px}.menu span{display:block}.menu b{font:800 22px/1.6 Ancha,system-ui}
@@ -314,7 +324,7 @@ function vStats(){
   const obj=a.filter(x=>x.objetivo&&x.cumplido), si=obj.filter(x=>x.cumplido==='si');
   const fis=a.filter(x=>x.min), rpe=a.filter(x=>x.rpe!==''&&x.rpe!==undefined);
   if(obj.length)h+=`<section class="caja"><h2>Objetivos</h2><p>Cumplidos: <b>${si.length} de ${obj.length}</b> (${pct(si.length,obj.length)} %).</p>${si.length?`<p class="mut">Con objetivo cumplido ganas el ${resumen(si).pc} %; sin cumplirlo, ${obj.length>si.length?resumen(obj.filter(x=>x.cumplido!=='si')).pc+' %':'no hay datos'}.</p>`:''}</section>`;
-  if(fis.length||rpe.length)h+=`<section class="caja"><h2>Carga física</h2><div class="kpis"><div><b>${num(fis.reduce((t,x)=>t+ +x.min,0)/60)} h</b><span class="mut">en pista</span></div><div><b>${rpe.length?num(media(rpe.map(x=>+x.rpe))):'–'}</b><span class="mut">RPE medio</span></div><div><b>${a.reduce((t,x)=>t+carga(x),0)}</b><span class="mut">UA (sRPE)</span></div></div><p class="mut">sRPE = RPE (0-10) × minutos (Foster et al., 2001).</p></section>`;
+  if(fis.length||rpe.length)h+=`<section class="caja"><div class="iw" style="margin-bottom:10px"><h2>Carga física</h2>${inf('carga')}</div><div class="kpis"><div><b>${num(fis.reduce((t,x)=>t+ +x.min,0)/60)} h</b><span class="mut">en pista</span></div><div><b>${rpe.length?num(media(rpe.map(x=>+x.rpe))):'–'}</b><span class="mut">RPE medio</span></div><div><b>${a.reduce((t,x)=>t+carga(x),0)}</b><span class="mut">UA (sRPE)</span></div></div><p class="mut">sRPE = RPE (0-10) × minutos (Foster et al., 2001).</p></section>`;
   return h;
 }
 function cajaActual(){
@@ -444,7 +454,7 @@ function formulario(x){
   <details><summary>Sede y competición</summary>${campo('f-club','Club',ed.club,'list="l-club" maxlength="40"')}<div class="dos"><label>Pista<select id="f-pista">${opciones(['Indoor','Outdoor'],ed.pista)}</select></label><label>Competición<select id="f-comp">${opciones(COMPS,ed.comp)}</select></label></div>${campo('f-ronda','Ronda o jornada',ed.ronda,'maxlength="30"')}</details>
   <details><summary>Tus golpes (1 a 5)</summary><p class="mut">Puntúa solo los que quieras. Toca otra vez para borrar.</p>${Object.entries(GOLPES).map(([k,n])=>`<div class="golpe" role="group" aria-label="${n}"><span>${n}</span>${[1,2,3,4,5].map(v=>`<button data-a="golpe" data-k="${k}" data-n="${v}" class="${ed.golpes[k]>=v?'on':''}" aria-label="${n}: ${v}">${v}</button>`).join('')}</div>`).join('')}</details>
   <details><summary>Sensaciones de la pala</summary><p class="mut">Una nota por cualidad. 5 es lo mejor; en confort, sin vibración.</p>${Object.entries(SENSA).map(([k,n])=>`<div class="golpe" role="group" aria-label="${n}"><span>${n}</span>${[1,2,3,4,5].map(v=>`<button data-a="sens" data-k="${k}" data-n="${v}" class="${ed.sp[k]>=v?'on':''}" aria-label="${n}: ${v}">${v}</button>`).join('')}</div>`).join('')}<div class="chips" style="margin-top:10px" role="group" aria-label="Molestias"><span class="mut" style="align-self:center">Molestias</span>${ZONAS.map(z=>`<button data-a="dolor" data-k="${z}" aria-pressed="${ed.dolor.includes(z)}">${z}</button>`).join('')}</div></details>
-  <details><summary>Estado físico</summary><div class="dos">${campo('f-min','Duración (min)',ed.min,'type="number" inputmode="numeric" min="0" max="400"')}${campo('f-rpe','RPE (0 a 10)',ed.rpe,'type="number" inputmode="decimal" min="0" max="10" step="0.5"')}</div><label>Sensaciones<select id="f-sensa">${opciones(['','Muy bien','Bien','Normal','Flojo','Con molestias'],ed.sensa)}</select></label></details>
+  <details><summary>Estado físico</summary><div class="dos">${campo('f-min','Duración (min)',ed.min,'type="number" inputmode="numeric" min="0" max="400"')}${campo('f-rpe','RPE (0 a 10)',ed.rpe,'type="number" inputmode="decimal" min="0" max="10" step="0.5"')}</div><div class="iw mut" style="margin-top:10px"><span>¿Qué es el RPE?</span>${inf('rpe')}</div><label>Sensaciones<select id="f-sensa">${opciones(['','Muy bien','Bien','Normal','Flojo','Con molestias'],ed.sensa)}</select></label></details>
   <details ${ed.fotos.length?'open':''}><summary>Fotos</summary><div class="fotos" id="f-fotos"></div><button data-a="foto" style="margin-top:8px;width:100%">Añadir fotos</button></details>
   <label>Notas<textarea id="f-notas" rows="3" maxlength="600" placeholder="Táctica, rivales, qué repetir…">${esc(ed.notas)}</textarea></label>${botonVoz('f-notas')}
   ${sugeridos('l-per',y=>[y.companero,y.rival1,y.rival2])}${sugeridos('l-club',y=>y.club)}
@@ -593,7 +603,7 @@ function limpiaPartido(x){return{...x,hora:/^\d\d:\d\d$/.test(x.hora)?x.hora:'',
 function limpiaCfg(c){const o={};if(!c||typeof c!=='object')return o;
   if(Object.hasOwn(TEMAS,c.tema))o.tema=c.tema;for(const k of ['acc','bg'])if(/^#[0-9a-f]{6}$/i.test(c[k]))o[k]=c[k];
   if(typeof c.nombre==='string')o.nombre=c.nombre.slice(0,20);if(typeof c.well==='boolean')o.well=c.well;if(idOk(c.pala))o.pala=c.pala;if(['Drive','Revés'].includes(c.lado))o.lado=c.lado;
-  if(+c.gripH>=2&&+c.gripH<=60)o.gripH=+c.gripH;if(hay(c.nivelIni)&&+c.nivelIni>=0&&+c.nivelIni<=7)o.nivelIni=+c.nivelIni;return o}
+  if(['principiante','intermedio','avanzado','pro'].includes(c.nivCal))o.nivCal=c.nivCal;if(+c.gripH>=2&&+c.gripH<=60)o.gripH=+c.gripH;if(hay(c.nivelIni)&&+c.nivelIni>=0&&+c.nivelIni<=7)o.nivelIni=+c.nivelIni;return o}
 function limpiaRetos(r){return{metas:Object.fromEntries(Object.keys(RETOS).filter(k=>Number.isFinite(r.metas?.[k])).map(k=>[k,Math.max(0,Math.round(r.metas[k]))])),
   propios:(r.propios||[]).map(t=>({id:t.id,mes:/^\d{4}-\d\d$/.test(t.mes)?t.mes:hoy().slice(0,7),t:txt(t.t,40)||'Reto',meta:t.meta,val:t.val}))}}
 $('copia').onchange=async ev=>{
@@ -736,7 +746,7 @@ function formGasto(g){gEd=g||null;abre(`<h2>${g?'Editar gasto':'Nuevo gasto'}</h
 function vProgreso(){
   const n=nivelPropio(), r=retosMes(hoy().slice(0,7)), l=logros(), u=n.h.at(-1);
   return volver('Progreso')+`
-  <section class="caja"><div class="fila"><div class="crece"><h2 style="margin:0">Nivel propio</h2><p class="mut">${n.n<10?`Provisional: ${n.n} de 10 partidos`:n.n+' partidos'}${u?` · último ${u.d>=0?'+':''}${dec(u.d)}`:''}</p></div><span class="d" style="font-size:34px">${dec(n.R)}</span></div>${n.n>1?linea(n.h.slice(-30).map(p=>p.R)):''}
+  <section class="caja"><div class="fila"><div class="crece"><div class="iw"><h2>Nivel propio</h2>${inf('nivel')}</div><p class="mut">${n.n<10?`Provisional: ${n.n} de 10 partidos`:n.n+' partidos'}${u?` · último ${u.d>=0?'+':''}${dec(u.d)}`:''}</p></div><span class="d" style="font-size:34px">${dec(n.R)}</span></div>${n.n>1?linea(n.h.slice(-30).map(p=>p.R)):''}
   <details><summary>Cómo se calcula</summary><p class="mut">Es un Elo adaptado a la escala 0-7. Victoria esperada E = 1 / (1 + 10^(nivel rival − media de tu pareja)). Resultado real = 75 % ganar o perder + 25 % proporción de juegos. Cambio = K × peso × (real − E), con K 0,2 en los 10 primeros partidos y 0,1 después. Peso: amistoso 1, liga 1,2, torneo 1,35, FMP 1,5. Nunca bajas al ganar ni subes al perder.</p><p class="mut">Si no pones niveles en el partido, se suponen iguales al tuyo. No está validado ni equivale al nivel de Playtomic.</p></details>
   <label>Nivel de partida<input id="nivelini" type="number" inputmode="decimal" step="0.01" min="0" max="7" value="${n.ini}"></label></section>
   <section class="caja"><h2>Retos de ${fecha(hoy()).toLocaleDateString('es-ES',{month:'long'})}</h2>${r.map(x=>barraReto(x)+(x.id?`<div class="fila" style="justify-content:flex-end"><button data-a="retomas" data-id="${x.id}" data-n="-1" aria-label="Restar">−</button><button data-a="retomas" data-id="${x.id}" data-n="1" aria-label="Sumar">+</button><button data-a="quitareto" data-id="${x.id}">Quitar</button></div>`:'')).join('')||'<p class="mut">Sin retos activos.</p>'}<div class="fila" style="margin-top:8px"><button class="pri" data-a="retonuevo">Reto propio</button><button data-a="retometas">Ajustar metas</button></div></section>
@@ -940,6 +950,7 @@ function formEntreno(e){
   ${campo('e-cont','Qué has trabajado',ee.contenido,'maxlength="80" placeholder="Ej.: bandeja cruzada y salida de pared"')}
   <div id="e-golpes" ${ee.tipo==='clase'?'':'hidden'}><h3>Golpes trabajados</h3><div class="chips">${Object.entries(GOLPES).map(([k,n])=>`<button data-a="egolpe" data-k="${k}" aria-pressed="${ee.golpes.includes(k)}">${n}</button>`).join('')}</div></div>
   <label>Notas<textarea id="e-notas" rows="3" maxlength="600" placeholder="Qué ha salido bien, qué corregir…">${esc(ee.notas)}</textarea></label>${botonVoz('e-notas')}
+  <div class="iw mut" style="margin-top:10px"><span>¿Qué es el RPE?</span>${inf('rpe')}</div>
   <p class="mut">Duración × RPE suma a tu carga semanal (sRPE). No cuenta en las estadísticas de partidos.</p>
   <div class="pie">${e?'<button data-a="borraentreno">Borrar</button>':''}<button data-a="cancelar">Cancelar</button><button class="pri" data-a="ponentreno">Guardar</button></div>`);
 }
@@ -953,78 +964,253 @@ const cargaE=e=>(+e.min||0)*(e.rpe===''?0:+e.rpe||0);
 const cargaEn=(desde,hasta)=>xs.filter(x=>x.fecha>=desde&&x.fecha<=hasta).reduce((t,x)=>t+carga(x),0)+entrenos.filter(e=>e.fecha>=desde&&e.fecha<=hasta).reduce((t,e)=>t+cargaE(e),0);
 function semanas(){const h=hoy();return [...Array(8)].map((_,i)=>{const fin=menos(h,7*(7-i)),ini=menos(fin,6);return{ini,fin,v:cargaEn(ini,fin)}})}
 function cajaCarga(){
-  const s=semanas();if(!s.some(x=>x.v))return '<section class="caja"><h2>Carga semanal</h2><p class="mut">Pon duración y RPE en partidos y entrenos para ver tu carga (sRPE = RPE × minutos).</p></section>';
+  const s=semanas();if(!s.some(x=>x.v))return `<section class="caja"><div class="iw"><h2>Carga semanal</h2>${inf('carga')}</div><p class="mut">Pon duración y RPE en partidos y entrenos para ver tu carga (sRPE = RPE × minutos).</p></section>`;
   const act=s[7].v, prev=media(s.slice(4,7).map(x=>x.v)), mx=Math.max(...s.map(x=>x.v));
-  return `<section class="caja"><h2>Carga semanal</h2><p class="mut">sRPE (RPE × minutos) de partidos y entrenos, por semanas de 7 días hasta hoy (−1 = la semana pasada).</p>
+  return `<section class="caja"><div class="iw"><h2>Carga semanal</h2>${inf('carga')}</div><p class="mut">sRPE (RPE × minutos) de partidos y entrenos, por semanas de 7 días hasta hoy (−1 = la semana pasada).</p>
   <svg class="graf" viewBox="0 0 320 130" role="img" aria-label="Carga de las últimas 8 semanas">${s.map((x,i)=>{const al=x.v/mx*86,px=4+i*40;return `<rect x="${px}" y="${104-al}" width="32" height="${Math.max(al,2)}" rx="5" fill="var(--acc)" opacity="${i===7?1:.55}"/><text x="${px+16}" y="${98-al}" text-anchor="middle">${x.v||''}</text><text x="${px+16}" y="120" text-anchor="middle">${i===7?'Esta':'−'+(7-i)}</text>`}).join('')}</svg>
   ${prev>0&&act>1.5*prev?'<p>Esta semana llevas bastante más carga que la media de las 3 anteriores. Un aumento brusco no predice una lesión por sí solo, pero vigila el cansancio y los dolores.</p>':''}</section>`;
 }
 
-/* calentamiento RAMP específico de pádel: [fase, ejercicio, cómo, segundos, por qué] */
-const RAMP=[
-  ['Elevar','Trote alrededor de la pista','Ritmo suave, que puedas hablar. Cambia de sentido a mitad.',60,'Sube temperatura, pulsaciones y riego muscular.'],
-  ['Elevar','Desplazamientos laterales y cruzados','De pared a pared en el fondo y luego de fondo a red: pasos laterales, cruzados y frontales.',45,'Los patrones de desplazamiento reales del pádel.'],
-  ['Elevar','Skipping y carrera hacia atrás','10 m de skipping bajo hacia la red y vuelta al fondo de espaldas, como tras un globo.',45,'Prepara la vuelta a defender cuando te superan.'],
-  ['Elevar','Split-step con ajustes','Salto pequeño de preparación y 2-3 pasos de ajuste a un lado; repite sin parar.',30,'El gesto que haces antes de cada golpe del rival.'],
-  ['Activar y movilizar','Sentadilla con brazos arriba','10 repeticiones lentas, bajando lo que puedas con la espalda recta.',40,'Activa cadera y piernas para las bolas bajas.'],
-  ['Activar y movilizar','Zancada con rotación de tronco','5 por pierna: zancada adelante y gira el tronco hacia la pierna de delante.',50,'Movilidad de cadera y torácica, base de bandeja, víbora y remate.'],
-  ['Activar y movilizar','Abrir y cerrar la cadera','De pie, sube la rodilla y ábrela hacia fuera; luego al revés. 8 por lado.',40,'Rango de cadera para los cambios de dirección y la salida de pared.'],
-  ['Activar y movilizar','Elevaciones de talones','15 repeticiones subiendo despacio y bajando en 2-3 segundos.',30,'Prepara gemelo y tendón de Aquiles para los arranques y frenadas.'],
-  ['Activar y movilizar','Rotación externa de hombro','Con goma elástica (o sin carga), codo pegado al cuerpo: 12 por brazo, controlando la vuelta.',60,'Ejercicio del programa de prevención de hombro OSTRC (Andersson et al., 2017).'],
-  ['Activar y movilizar','Retracción escapular en «W»','Brazos en W, junta las escápulas atrás y abajo, aguanta 2 s. 12 repeticiones.',40,'Fuerza escapular, otra parte del programa OSTRC.'],
-  ['Activar y movilizar','Muñeca y antebrazo','Círculos de muñeca y abrir y cerrar la mano con fuerza; flexión y extensión suaves.',30,'El codo es la zona que más se lesiona en pádel (Dahmen et al., 2023).'],
-  ['Potenciar','Salidas desde split-step','Split-step y 2-3 pasos explosivos a las 4 direcciones. 2 por dirección, recupera andando.',45,'Velocidad de reacción y primeros pasos.'],
-  ['Potenciar','Golpes en sombra','Sin bola: volea, bandeja, víbora y remate, de suave a casi máxima intensidad.',60,'Ensaya el gesto completo antes de cargarlo con bola.'],
-  ['Potenciar','Saltos de tobillo y de remate','10 saltos cortos de tobillo rebotando y 2 saltos de remate con caída controlada.',30,'Prepara el tobillo para los apoyos rápidos y el salto del remate.'],
-  ['Potenciar','Peloteo progresivo','Con pala: red-red, luego fondo, globos y remates, subiendo la intensidad.',120,'Ajuste fino con bola antes de empezar el partido.']
-];
+/* calentamiento de pádel por niveles, con el modelo RAMP. EJ: [nombre, cómo, para qué vale, en qué se apoya] */
+const SINE='No hay un estudio de este ejercicio en pádel: está elegido por criterio de preparación física.';
+const EJ={
+  trote:['Trote alrededor de la pista','Ritmo suave, que puedas hablar. Cambia de sentido a mitad.','Sube la temperatura, las pulsaciones y el riego del músculo, para que llegue listo a los primeros esfuerzos.','Fase «elevar» del modelo RAMP (Jeffreys).'],
+  lateral:['Pasos laterales','De pared a pared por el fondo, cadera baja y sin juntar del todo los pies.','Calienta aductores y glúteos con uno de los desplazamientos que más repites en pista.',SINE],
+  cruzado:['Pasos cruzados','De lado, un pie pasa por delante y luego por detrás. Gira la cadera, no los hombros.','Suelta la cadera y ensaya el paso que usas para llegar a las bolas lejanas y a la bandeja.',SINE],
+  skip:['Skipping','Rodillas arriba hasta la cadera, apoyos cortos con la punta del pie.','Prepara el flexor de cadera y el tobillo para los arranques.',SINE],
+  atras:['Carrera hacia atrás','De la red al fondo de espaldas, pasos cortos y mirando arriba, como tras un globo.','Ensaya la vuelta a defender, con control y sin tropezar.',SINE],
+  split:['Split-step con ajustes','Saltito, caes con los pies abiertos y das 2-3 pasos a un lado. Alterna.','Es el gesto de preparación justo antes de que golpee el rival: caer flexionado te deja salir a cualquier lado.',SINE],
+  sentadilla:['Sentadilla con brazos arriba','Baja lo que puedas con la espalda recta y los talones apoyados.','Activa piernas y cadera para las bolas bajas y moviliza la espalda para golpear por arriba.',SINE],
+  zancada:['Zancada con giro de tronco','Zancada adelante y gira el tronco con los brazos abiertos. Cambia de pierna.','Une movilidad de cadera y giro de espalda, la base de la bandeja, la víbora y el remate.',SINE],
+  zlateral:['Zancada lateral','Pies muy abiertos. Lleva el peso a una pierna y luego a la otra, con el pie entero apoyado.','Prepara los aductores para estirarte a por una bola y para frenar de lado.',SINE],
+  cadera:['Abrir y cerrar la cadera','Rodilla arriba, ábrela hacia fuera y vuelve. Agárrate a la pared si lo necesitas.','Da recorrido a la cadera para girar y salir de la pared sin forzar la espalda.',SINE],
+  talones:['Elevaciones de talones','Sube en 1 segundo y baja despacio, en 2 o 3.','Prepara el gemelo y el tendón de Aquiles, que reciben cada arranque y cada frenada.','El pie y el tobillo fueron la zona más lesionada en 364 jugadores amateur de Chile (Belmar-Arriagada, 2025). Que este ejercicio lo evite no está probado en pádel.'],
+  equilibrio:['Equilibrio a una pierna','De pie sobre una pierna, inclina el tronco y vuelve sin que baile el tobillo.','Practica el control del tobillo al pisar mal o al caer de un salto.','En una encuesta a jugadores amateur, el 57 % de los esguinces de tobillo fueron al caer (Alanazi, 2026).'],
+  torax:['Giros de tronco','De pie, gira a un lado y a otro con los brazos sueltos, cada vez un poco más.','El golpe nace en el giro del tronco: así no lo hace todo el brazo.',SINE],
+  rotext:['Rotación externa con goma','Codo pegado al cuerpo, abre el antebrazo hacia fuera y vuelve despacio. Sin goma, haz fuerza contra la otra mano.','Trabaja los músculos que frenan el brazo después de cada golpe.','En balonmano, un programa de hombro con rotación externa, 3 días por semana, bajó los problemas del 23 al 17 % (Andersson, 2017). En 14 profesionales de pádel, el 78 % tenía esa fuerza baja en relación con la rotación interna en el brazo dominante (Viera, 2025).'],
+  uve:['Escápulas en «W»','Brazos arriba y baja los codos hasta formar una W, juntando las escápulas 2 segundos.','La escápula es la base del hombro: activarla ayuda a sujetarlo al golpear.','La fuerza de la escápula es otra parte del programa de hombro de Andersson (2017), en balonmano.'],
+  aereo:['Rotación externa en alto','Codo a la altura del hombro. Lleva la mano de delante a arriba y frena la vuelta.','Lo mismo que la rotación con goma, pero en una posición más parecida a la bandeja y el remate.',SINE],
+  muneca:['Muñeca y antebrazo','Con la pala, mueve la muñeca arriba y abajo sin prisa y aprieta y suelta el puño.','Prepara los músculos del antebrazo, que se agarran al codo.','El codo es la zona que más se lesiona en pádel (Dahmen, 2023) y suele empezar poco a poco: 86 % de los casos en Chile (Belmar-Arriagada, 2025). Que este ejercicio lo evite no está probado.'],
+  plancha:['Plancha tocando hombros','En plancha alta, toca un hombro con la mano contraria sin mover la cadera.','Activa el tronco, que pasa la fuerza de las piernas al brazo.','En tenistas de 15 años, 8 semanas de un calentamiento con trabajo de tronco, hombro y saltos mejoraron más el sprint, el salto y el saque que uno dinámico (Fernandez-Fernandez, 2020).'],
+  salidas:['Salidas desde split-step','Split-step, 2-3 pasos a tope y vuelve andando. Cambia de dirección cada vez.','Los primeros pasos deciden si llegas cómodo: haz los primeros a tope aquí, no en el 0-0.','En tenistas de élite, el calentamiento dinámico mejoró el cambio de dirección más que el rodillo de espuma (Lopez-Samanes, 2021).'],
+  freno:['Sprint y frenada','Del fondo a la red a tope y frena en 2 pasos, con el cuerpo bajo. Vuelve andando.','Frenar exige mucho a los cuádriceps y al tendón de la rodilla: conviene haberlo hecho antes del partido.','Las aceleraciones y frenadas formaban parte del calentamiento de Fernandez-Fernandez (2020) en tenis.'],
+  tobillo:['Rebotes de tobillo','Saltos cortos con las rodillas casi rectas. Toca el suelo lo menos posible.','Prepara el tobillo y el tendón para devolver fuerza rápido, como un muelle.',SINE],
+  patinador:['Saltos laterales','Salta de una pierna a la otra y aguanta un segundo cada caída.','Junta fuerza lateral y caída controlada, lo que pide una defensa en la esquina.',SINE],
+  remate:['Salto de remate','Sin bola: arma el brazo, salta, remata y cae con las dos piernas flexionadas.','Ensaya el gesto más explosivo del pádel y, sobre todo, la caída.','En una encuesta a jugadores amateur, el 57 % de los esguinces de tobillo fueron al caer (Alanazi, 2026).'],
+  reaccion:['Reacción a una señal','Tu pareja señala un lado sin avisar. Split-step y sales a tope hacia allí.','Prepara la vista y la decisión, no solo las piernas: en un punto no sabes hacia dónde sales.',SINE],
+  sombra:['Golpes en sombra','Sin bola: volea y bandeja, de menos a más.','Repasa el gesto completo antes de cargarlo con la bola.',SINE],
+  pared:['Salida de pared en sombra','Imagina la bola: déjala pasar, acompaña el rebote en la pared y golpea delante del cuerpo.','Es el golpe más propio del pádel: coloca los pies y mide la distancia a la pared.',SINE],
+  volea:['Voleas suaves','Los dos en la red, sin prisa. Primero cerca y luego un paso atrás.','Ajusta la vista, el punto de impacto y el agarre con golpes de poca carga.',SINE],
+  fondo:['Peloteo de fondo','Derecha y revés cruzados, dejando pasar algunas a la pared.','Coge ritmo y mide cómo bota y sale de la pared la bola ese día.',SINE],
+  globo:['Globos y bandejas','Uno tira globos y el otro bandeja o remate. Sube la fuerza poco a poco y cambiad.','Golpear por arriba exige mucho al hombro: llega a ello lo último y de menos a más.',SINE],
+  saque:['Saques y restos','Dos o tres por lado, apuntando a la esquina y al cuerpo.','El partido empieza con un saque y un resto: que no sean los primeros del día.',SINE],
+  puntos:['Puntos a ritmo de partido','2 o 3 puntos de verdad, a la intensidad del primer juego.','Llegas al 0-0 con las pulsaciones y la cabeza ya en el partido.','En un torneo de alto nivel, los jugadores saltaban más después del partido que antes; sus autores creen que se puede calentar mejor (Carnero-Diaz, 2024).']
+};
+const NIVC={
+  principiante:['Principiante','Empiezas o juegas de vez en cuando. Pocos ejercicios, sencillos y sin saltos fuertes.',[
+    ['Elevar',[['trote',60],['lateral',40],['split',30]]],
+    ['Activar y movilizar',[['sentadilla',40,'8 repeticiones'],['torax',30,'10 por lado'],['cadera',40,'6 por pierna',1],['talones',30,'12 repeticiones'],['rotext',50,'10 por brazo',1],['muneca',30]]],
+    ['Potenciar',[['sombra',45,'Al 50-70 % de tu fuerza']]],
+    ['Con bola',[['volea',75],['fondo',90],['globo',60,'Sin rematar a tope']]]]],
+  intermedio:['Intermedio','Juegas todas las semanas. Añade equilibrio, escápulas y las primeras salidas rápidas.',[
+    ['Elevar',[['trote',60],['lateral',40],['cruzado',30],['atras',30],['split',30]]],
+    ['Activar y movilizar',[['zancada',50,'5 por pierna'],['zlateral',40,'6 por lado'],['cadera',40,'8 por pierna',1],['talones',30,'15 repeticiones'],['equilibrio',40,'5 por pierna',1],['rotext',60,'12 por brazo',1],['uve',40,'10 repeticiones'],['muneca',30]]],
+    ['Potenciar',[['salidas',45,'4 salidas'],['tobillo',20,'10 rebotes'],['sombra',45,'Hasta el 80 % de tu fuerza']]],
+    ['Con bola',[['volea',60],['fondo',90],['globo',75]]]]],
+  avanzado:['Avanzado','Compites o entrenas varios días por semana. Añade tronco, saltos laterales y hombro en alto.',[
+    ['Elevar',[['trote',60],['lateral',40],['cruzado',30],['skip',30],['atras',30],['split',30]]],
+    ['Activar y movilizar',[['zancada',50,'6 por pierna'],['zlateral',40,'6 por lado'],['cadera',40,'8 por pierna',1],['talones',50,'10 por pierna, a una sola',1],['equilibrio',40,'6 por pierna',1],['rotext',60,'12 por brazo',1],['aereo',50,'10 por brazo',1],['uve',40,'12 repeticiones'],['plancha',30,'10 toques por lado'],['muneca',30]]],
+    ['Potenciar',[['salidas',60,'6 salidas'],['tobillo',20,'15 rebotes'],['patinador',30,'5 por lado'],['pared',30,'3 por lado'],['sombra',45,'Hasta casi el 100 %'],['remate',25,'3 saltos']]],
+    ['Con bola',[['volea',60],['fondo',90],['globo',90],['saque',45]]]]],
+  pro:['Pro','El más completo, para días de torneo. Suma frenadas, reacción y puntos a ritmo real. Solo si ya entrenas fuerza y saltos.',[
+    ['Elevar',[['trote',90],['lateral',40],['cruzado',40],['skip',30],['atras',40],['split',40]]],
+    ['Activar y movilizar',[['zancada',60,'6 por pierna'],['zlateral',50,'8 por lado'],['cadera',40,'8 por pierna',1],['talones',60,'12 por pierna, a una sola',1],['equilibrio',50,'8 por pierna',1],['rotext',70,'15 por brazo',1],['aereo',60,'12 por brazo',1],['uve',40,'12 repeticiones'],['plancha',40,'12 toques por lado'],['muneca',30]]],
+    ['Potenciar',[['tobillo',40,'2 series de 10 rebotes'],['patinador',40,'6 por lado'],['salidas',70,'6 salidas'],['freno',60,'4 frenadas'],['reaccion',60,'6 señales'],['pared',40,'4 por lado'],['sombra',45,'Hasta el 100 %'],['remate',40,'4 saltos']]],
+    ['Con bola',[['volea',75],['fondo',90],['globo',90],['saque',60],['puntos',120]]]]]
+};
+const nivCal=()=>Object.hasOwn(NIVC,cfg.nivCal)?cfg.nivCal:'intermedio';
+/* lista plana: {f fase, id, s segundos, d dosis, l cambia de lado a mitad} */
+const listaCal=k=>NIVC[k][2].flatMap(([f,es])=>es.map(([id,s,d,l])=>({f,id,s,d,l})));
+const minCal=k=>Math.round(listaCal(k).reduce((t,e)=>t+e.s,0)/60);
+/* muñeco: esqueleto de ángulos (0 = hacia abajo, 90 = hacia la derecha, 180 = arriba).
+   t tronco, a/c brazo cercano/lejano [brazo, antebrazo, escala, escala], p/q pierna [muslo, tibia, punta, escala],
+   x desplazamiento, y salto, w muñeca, b bola. Cada fotograma: [ms para llegar, postura, ms de espera] */
+const LISTO={a:[42,105],c:[36,98],p:[38,-22],q:[8,-34],t:20}, FREN={a:[24,150],c:[-24,-150],p:[17,2],q:[-17,-2]};
+const cruz=o=>({...o,a:o.c,c:o.a,p:o.q,q:o.p});
+const PAS1={p:[30,6],q:[-14,-78,25],a:[-38,48],c:[34,118],t:7}, PAS2={p:[-20,-38,35],q:[46,-22],a:[4,88],c:[6,86],y:5,t:7};
+const sprint=l=>l.map((x,i)=>[130,{...(i%2?cruz:o=>o)({p:[62,8],q:[-22,-80,30],a:[-52,40],c:[50,130]}),t:22,x,y:i%2?2:3}]);
+const andar=l=>l.map((x,i)=>[420,{...(i%2?cruz:o=>o)({p:[16,2],q:[-16,-24,15],a:[-12,10],c:[14,30]}),x}]);
+const ARMA={a:[-100,-178],c:[150,168],p:[24,4],q:[-20,-26],t:-6}, PEGA={a:[-172,-188],c:[40,80],p:[16,-6],q:[-8,-24],t:8}, ACABA={a:[-296,-280],c:[20,70],p:[28,-6],q:[-18,-42,20],t:18}, VUELVE={...ACABA,a:[64,80]};
+const lado=(x,j)=>({...FREN,x,p:j?[12,-2]:[30,0],q:j?[-12,2]:[-30,0],y:j?2:0}), CRU={a:[78,88],c:[-78,-88],p:[20,4],q:[-20,-4]};
+const PLA={t:72.5,p:[-72.5,-72.5,70],q:[-72.5,-72.5,70],a:[0,0],c:[0,0]};
+const MUN={
+  trote:{s:60,f:[[150,PAS1],[150,PAS2],[150,cruz(PAS1)],[150,cruz(PAS2)]]},
+  lateral:{v:1,r:1,f:[[260,lado(-42),150],[260,lado(-24,1)],[260,lado(-6)],[260,lado(12,1)],[260,lado(38),150],[260,lado(20,1)],[260,lado(2)],[260,lado(-18,1)]]},
+  cruzado:{v:1,f:[[320,{...CRU,x:-45},200],[320,{x:-22,a:[66,92],c:[-88,-74],p:[4,8],q:[22,14]}],[320,{...CRU,x:0}],[320,{x:22,a:[88,74],c:[-66,-92],p:[8,12],q:[16,-14,0,.9]}],[320,{...CRU,x:45},200],[320,{x:22,a:[66,92],c:[-88,-74],q:[-4,-8],p:[-22,-14]}],[320,{...CRU,x:0}],[320,{x:-22,a:[88,74],c:[-66,-92],q:[-8,-12],p:[-16,14,0,.9]}]]},
+  skip:{s:35,f:[[170,{p:[88,-4,20],q:[-3,-3],a:[-36,50],c:[40,128],t:3}],[130,{p:[30,-30,20],q:[24,-40,20],a:[0,85],c:[0,85],y:5,t:3}],[170,{q:[88,-4,20],p:[-3,-3],c:[-36,50],a:[40,128],t:3}],[130,{p:[24,-40,20],q:[30,-30,20],a:[0,85],c:[0,85],y:5,t:3}]]},
+  atras:{s:-45,f:[[190,{p:[26,-14],q:[-34,-52,25],a:[-20,60],c:[120,160],t:-3}],[190,{p:[4,-16],q:[8,-46,15],a:[-10,70],c:[122,162],y:3,t:-3}],[190,{q:[26,-14],p:[-34,-52,25],a:[-20,60],c:[120,160],t:-3}],[190,{q:[4,-16],p:[8,-46,15],a:[-10,70],c:[122,162],y:3,t:-3}]]},
+  split:{v:1,r:1,k:2,f:[[420,FREN,250],[180,{...FREN,p:[12,6],q:[-12,-6],y:11}],[170,{...FREN,p:[40,-8],q:[-40,8]},160],[240,{...FREN,x:26,p:[34,8],q:[-24,-14]}],[240,{...FREN,x:36},120],[420,FREN,200],[180,{...FREN,p:[12,6],q:[-12,-6],y:11}],[170,{...FREN,p:[40,-8],q:[-40,8]},160],[240,{...FREN,x:-26,q:[-34,-8],p:[24,14]}],[240,{...FREN,x:-36},120]]},
+  sentadilla:{an:'p',f:[[900,{a:[8,14],c:[4,10],p:[2,-2],q:[0,-3]},250],[1100,{a:[158,164],c:[152,160],p:[82,-26],q:[79,-29],t:30},350]]},
+  zancada:{an:'p',x:16,k:2,f:[[700,{a:[8,20],c:[-8,10]},200],[700,{p:[84,0],q:[-18,-82,62],a:[88,90],c:[86,90]},200],[600,{p:[84,0],q:[-18,-82,62],a:[-88,-90],c:[88,90],t:-3},350],[500,{p:[84,0],q:[-18,-82,62],a:[88,90],c:[86,90]},100]]},
+  zlateral:{v:1,an:'c',f:[[700,{p:[31,31],q:[-31,-31],a:[20,140],c:[-20,-140]},150],[700,{p:[62,-8],q:[-42,-42],a:[20,140],c:[-20,-140],t:6},350],[700,{p:[31,31],q:[-31,-31],a:[20,140],c:[-20,-140]},150],[700,{q:[-62,8],p:[42,42],a:[20,140],c:[-20,-140],t:-6},350]]},
+  cadera:{v:1,an:'q',k:2,f:[[500,{a:[48,-42],c:[-48,42],q:[0,0]},150],[500,{a:[48,-42],c:[-48,42],q:[0,0],p:[10,0,0,.25]},150],[600,{a:[48,-42],c:[-48,42],q:[0,0],p:[82,8,0,1]},250],[600,{a:[48,-42],c:[-48,42],q:[0,0],p:[10,0,0,.25]},100]]},
+  talones:{m:152,f:[[1500,{a:[78,92],c:[74,90],p:[0,0],q:[-2,-2],x:18,t:3},200],[600,{a:[72,88],c:[68,86],p:[0,0,48],q:[-2,-2,48],x:18,t:3},350]]},
+  equilibrio:{an:'q',f:[[900,{q:[2,-3],p:[26,-48,10],a:[30,40],c:[-20,-10]},250],[1300,{q:[16,-10],p:[-70,-74,75],a:[62,70],c:[-20,-30],t:66},450]]},
+  torax:{v:1,f:[[650,{a:[70,60],c:[40,72],t:4,p:[14,0],q:[-14,0]},120],[650,{a:[-40,-72],c:[-70,-60],t:-4,p:[14,0],q:[-14,0]},120]]},
+  rotext:{v:1,g:34,m:34,f:[[1200,{a:[6,84,-.75],c:[-48,42],p:[10,0],q:[-10,0]},150],[800,{a:[6,84,.95],c:[-48,42],p:[10,0],q:[-10,0]},350]]},
+  uve:{v:1,f:[[900,{a:[152,166],c:[-152,-166],p:[9,0],q:[-9,0]},150],[800,{a:[52,160],c:[-52,-160],p:[9,0],q:[-9,0]},700]]},
+  aereo:{g:176,m:176,f:[[1300,{a:[90,92,1,.3],c:[-12,20],p:[8,-2],q:[-10,-10]},150],[800,{a:[90,184,1,.3],c:[-12,20],p:[8,-2],q:[-10,-10]},350]]},
+  muneca:{r:1,f:[[650,{a:[28,88],c:[-8,20],w:52}],[650,{a:[28,88],c:[-8,20],w:-38}]]},
+  plancha:{x:-10,f:[[500,PLA,350],[450,{...PLA,a:[30,-120]},350],[450,PLA,350],[450,{...PLA,c:[30,-120]},350]]},
+  salidas:{k:4,f:[[500,{...LISTO,x:-55},200],[170,{...LISTO,x:-55,p:[18,-10,15],q:[2,-16,15],y:9}],[160,{...LISTO,x:-55,p:[48,-28],q:[14,-44]},90],...sprint([-34,-8,20,46]),[230,{p:[64,16],q:[4,-62,20],a:[30,90],c:[10,70],t:2,x:58},300],...andar([24,-14,-46])]},
+  freno:{k:6,n:182,f:[[400,{...LISTO,x:-62},150],...sprint([-44,-18,8,30]),[200,{p:[66,22],q:[6,-60,20],a:[40,100],c:[-20,50],t:-8,x:44}],[220,{p:[74,-14],q:[36,-62,30],a:[50,110],c:[44,104],t:22,x:54},450],...andar([24,-12,-46])]},
+  tobillo:{f:[[150,{p:[8,-9],q:[6,-11],a:[22,80],c:[18,76]}],[190,{p:[3,-3,48],q:[1,-5,48],a:[34,92],c:[30,88],y:12}]]},
+  patinador:{v:1,f:[[260,{x:0,y:12,p:[30,18],q:[-24,-30],a:[50,40],c:[-50,-40]}],[230,{x:36,p:[24,-10],q:[-8,52,0,.8],a:[-24,-60],c:[-58,-30],t:8},480],[260,{x:0,y:12,p:[24,30],q:[-30,-18],a:[50,40],c:[-50,-40]}],[230,{x:-36,q:[-24,10],p:[8,-52,0,.8],c:[24,60],a:[58,30],t:-8},480]]},
+  remate:{r:1,k:2,f:[[450,{...LISTO,x:-6},200],[480,{...ARMA,x:-8},180],[220,{...PEGA,p:[6,-22,30],q:[-16,-52,30],y:17}],[180,{...ACABA,p:[30,-8,10],q:[10,-30,10],y:8}],[170,{...ACABA,p:[56,-26],q:[40,-40],t:28,x:4},420],[0,{...VUELVE,p:[56,-26],q:[40,-40],t:28,x:4}]]},
+  reaccion:{v:1,k:3,f:[[600,FREN,350],[180,{...FREN,p:[12,6],q:[-12,-6],y:10,se:1}],[170,{...FREN,p:[40,-8],q:[-40,8],se:1},60],[200,{a:[50,140],c:[-60,-20],x:24,p:[44,14],q:[-20,-34],t:14,se:1}],[200,{a:[-20,40],c:[40,20],x:46,p:[34,4],q:[-30,-34],t:12,se:1},150],[600,FREN,350],[180,{...FREN,p:[12,6],q:[-12,-6],y:10,se:-1}],[170,{...FREN,p:[40,-8],q:[-40,8],se:-1},60],[200,{c:[-50,-140],a:[60,20],x:-24,q:[-44,-14],p:[20,34],t:-14,se:-1}],[200,{c:[20,-40],a:[-40,-20],x:-46,q:[-34,-4],p:[30,34],t:-12,se:-1},150]]},
+  sombra:{r:1,k:4,f:[[350,LISTO,200],[260,{...LISTO,a:[10,120],x:2}],[200,{...LISTO,a:[66,104],p:[52,4],q:[-10,-44],x:8},250],[350,LISTO,100],[480,ARMA,200],[230,PEGA],[260,ACABA,250],[0,VUELVE]]},
+  pared:{r:1,m:22,k:3,f:[[300,{...LISTO,b:[192,70],x:6},100],[380,{...LISTO,a:[-20,20],b:[66,118],x:12}],[260,{...LISTO,a:[-62,-50],p:[44,-20],q:[6,-46],b:[27,104],x:18}],[330,{...LISTO,a:[-66,-58],p:[52,-24],q:[10,-52],t:26,b:[96,142],x:16}],[260,{...LISTO,a:[34,62],p:[58,-10],q:[-6,-50],t:18,b:[146,116],x:14}],[330,{...LISTO,a:[96,130],p:[52,-6],q:[-10,-46],t:10,b:[192,62],x:16},250]]},
+  volea:{r:1,n:176,k:1,f:[[420,{...LISTO,a:[14,118],x:-14,b:[192,66]}],[380,{...LISTO,a:[64,104],p:[50,2],q:[-8,-44],x:-6,b:[136,84]}],[380,{...LISTO,a:[60,98],x:-10,b:[192,62]}]]},
+  fondo:{r:1,k:2,f:[[420,{...LISTO,x:-20,b:[192,74]}],[380,{...LISTO,a:[-58,-50],p:[36,-14],q:[4,-40],x:-22,b:[142,151]}],[240,{...LISTO,a:[30,60],p:[48,-6],q:[-8,-46],t:12,x:-18,b:[112,112]}],[420,{...LISTO,a:[104,140],p:[44,-6],q:[-10,-44],t:8,x:-16,b:[192,56]},120]]},
+  globo:{r:1,k:2,f:[[500,{...LISTO,x:-10,b:[192,90]}],[560,{...ARMA,x:-20,b:[150,8]}],[330,{...PEGA,x:-16,b:[94,18]}],[330,{...ACABA,x:-10,b:[192,96]},200],[0,{...VUELVE,x:-10,b:[192,96]}]]},
+  saque:{r:1,k:3,f:[[600,{a:[-46,-34],c:[44,62],p:[18,2],q:[-16,-22],t:6,b:[127,104]},250],[320,{a:[-60,-48],c:[30,50],p:[26,-2],q:[-14,-26],t:12,b:[128,152]}],[280,{a:[-40,-20],c:[10,30],p:[30,-4],q:[-14,-30],t:12,b:[130,112]}],[170,{a:[40,62],c:[-10,20],p:[34,-4],q:[-16,-36],t:12,b:[143,112],x:2}],[380,{a:[110,150],c:[-16,16],p:[36,-2],q:[-20,-44,15],t:12,b:[192,92],x:4},300]]},
+  puntos:{r:1,n:178,k:3,f:[[300,{...LISTO,x:-16,b:[192,70]}],[170,{...LISTO,x:-16,p:[18,-10,15],q:[2,-16,15],y:8,b:[176,70]}],[160,{...LISTO,x:-14,p:[48,-28],q:[14,-44],b:[158,74]}],[200,{...LISTO,a:[64,104],p:[56,4],q:[-10,-46],x:-4,b:[138,84]}],[380,{...LISTO,a:[60,98],x:-10,b:[192,100]},150],[420,{...ARMA,x:-20,b:[150,8]}],[300,{...PEGA,x:-16,y:6,b:[94,14]}],[300,{...ACABA,x:-8,b:[192,110]},300],[0,{...VUELVE,x:-8,b:[192,110]}]]}
+};
+const quieto=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SUELO=158, rd=a=>a*Math.PI/180, r1=n=>Math.round(n*10)/10;
+function postura(m,o){
+  const j=(v,d)=>d.map((x,i)=>v?.[i]??x);
+  return{t:o.t||0,x:(o.x||0)+(m.x||0),y:o.y||0,w:o.w||0,se:o.se||0,b:o.b||null,a:j(o.a,[10,25,1,1]),c:j(o.c,[-10,15,1,1]),p:j(o.p,[3,-3,0,1]),q:j(o.q,[-3,-3,0,1])};
+}
+function enTiempo(m,ms){
+  const F=m.f;let t=ms%F.reduce((s,f)=>s+f[0]+(f[2]||0),0);
+  for(let i=0;i<F.length;i++){
+    const de=postura(m,F[(i+F.length-1)%F.length][1]), a=postura(m,F[i][1]);
+    if(t<F[i][0]){const u=t/F[i][0], k=(1-Math.cos(Math.PI*u))/2, z=(p,q)=>p+(q-p)*k, v=(p,q)=>p.map((n,l)=>z(n,q[l]));
+      return{t:z(de.t,a.t),x:z(de.x,a.x),y:z(de.y,a.y),w:z(de.w,a.w),se:a.se,b:a.b&&de.b?a.b.map((n,l)=>de.b[l]+(n-de.b[l])*u):a.b,a:v(de.a,a.a),c:v(de.c,a.c),p:v(de.p,a.p),q:v(de.q,a.q)}}
+    t-=F[i][0];if(t<(F[i][2]||0))return a;t-=F[i][2]||0}
+  return postura(m,F[0][1]);
+}
+function huesos(m,o){
+  const fr=m.v, mas=(p,l,g)=>[p[0]+l*Math.sin(rd(g)),p[1]+l*Math.cos(rd(g))];
+  const cu=[34*Math.sin(rd(o.t)),-34*Math.cos(rd(o.t))], cab=[47*Math.sin(rd(o.t)),-47*Math.cos(rd(o.t))];
+  const brazo=(v,s)=>{const h=[cu[0]+(fr?8*s:0),cu[1]+3],e=mas(h,16*v[3],v[0]);return[h,e,mas(e,15*v[2],v[1])]};
+  const pierna=(v,s)=>{const c=[fr?4*s:0,0],r=mas(c,22*v[3],v[0]),k=mas(r,22,v[1]),l=fr?5:8;return[c,r,k,[k[0]+(fr?s:1)*l*Math.cos(rd(v[2])),k[1]+l*Math.sin(rd(v[2]))]]};
+  const H={cu,cab,a:brazo(o.a,1),c:brazo(o.c,-1),p:pierna(o.p,1),q:pierna(o.q,-1),pel:[0,0]};
+  const bajo=Math.max(...[...H.p,...H.q,H.a[2],H.c[2]].map(p=>p[1]));
+  const pie=m.an==='p'?H.p[2][0]:m.an==='q'?H.q[2][0]:m.an==='c'?(H.p[2][0]+H.q[2][0])/2:0;
+  const dx=100+o.x-pie, dy=SUELO-bajo-o.y, mv=p=>[r1(p[0]+dx),r1(p[1]+dy)];
+  for(const k in H)H[k]=Array.isArray(H[k][0])?H[k].map(mv):mv(H[k]);
+  return H;
+}
+function pintaM(s,ms){
+  const m=MUN[s.dataset.m], o=enTiempo(m,ms), H=huesos(m,o), L=a=>'M'+a.map(p=>p.join(' ')).join('L'), e=k=>s.querySelector('.'+k), pon=(k,x)=>{const n=e(k);for(const y in x)n.setAttribute(y,x[y])};
+  const cuerpo=L([H.pel,H.cu])+L(H.p)+L(H.a), otro=L(H.q)+L(H.c);
+  if(m.v){pon('m1',{d:''});pon('m2',{d:otro+cuerpo+L([H.p[0],H.q[0]])+L([H.a[0],H.c[0]])})}else{pon('m1',{d:otro});pon('m2',{d:cuerpo})}
+  pon('m3',{cx:H.cab[0],cy:H.cab[1]});
+  const [x,y]=H.a[2];
+  if(m.r)pon('m4',{transform:`translate(${x} ${y}) rotate(${r1(-o.a[1]-o.w)})`});
+  if(m.g)pon('m5',{d:`M${m.g} ${s._g??=huesos(m,postura(m,m.f[0][1])).a[2][1]}L${x} ${y}`});
+  if(o.b)pon('m6',{cx:r1(o.b[0]),cy:r1(o.b[1])});
+  if(m.s)pon('m7',{'stroke-dashoffset':r1(m.s*ms/1000%26)});
+  if(e('m8'))pon('m8',{opacity:o.se?1:0,transform:o.se<0?'translate(200 0) scale(-1 1)':''});
+}
+/* con «reducir movimiento» activado en el teléfono se ven dos posturas quietas en vez de la animación */
+function muneco(id){
+  const m=MUN[id];
+  const uno=(q,t)=>`<svg class="mun" data-m="${id}" ${q==null?'':`data-q="${q}"`} viewBox="0 0 200 168" ${t?`role="img" aria-label="Muñeco haciendo el ejercicio: ${EJ[id][0]}"`:'aria-hidden="true"'}><path class="m7" d="M6 161H194" ${m.s?'stroke-dasharray="18 8"':''}/>${m.m?`<path class="mp" d="M${m.m} 20V161"/>`:''}${m.n?`<path class="mp" d="M${m.n} 118V161"/>`:''}<path class="m1"/>${m.g?'<path class="m5"/>':''}<path class="m2"/><circle class="m3" r="8.5"/>${m.r?'<g class="m4"><path d="M0 0V8"/><ellipse cy="15.5" rx="6.5" ry="8"/></g>':''}${m.f[0][1].b?'<circle class="m6" r="5"/>':''}${id==='reaccion'?'<path class="m8" d="M112 18H146M136 9L146 18L136 27"/>':''}</svg>`;
+  return `<div class="munw">${quieto()?uno(0,1)+uno(m.k||1):uno(null,1)}</div>`;
+}
+let munV=0;
+function animaM(){
+  document.querySelectorAll('svg.mun[data-q]').forEach(s=>pintaM(s,MUN[s.dataset.m].f.slice(0,+s.dataset.q+1).reduce((t,f,i,l)=>t+f[0]+(i<l.length-1?f[2]||0:0),0)));
+  if(munV)return;let ant=0;
+  const paso=ms=>{const l=document.querySelectorAll('svg.mun:not([data-q])');if(!l.length){munV=0;return}if(ms-ant>28){ant=ms;l.forEach(s=>pintaM(s,ms-(s._t??=ms)))}munV=requestAnimationFrame(paso)};
+  munV=requestAnimationFrame(paso);
+}
+
 let R=null, ctxA=null;
 const mmss=s=>Math.floor(s/60)+':'+pad(s%60);
 function pita(){try{ctxA||=new (window.AudioContext||window.webkitAudioContext)();const o=ctxA.createOscillator(),g=ctxA.createGain();o.frequency.value=880;g.gain.setValueAtTime(.25,ctxA.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctxA.currentTime+.3);o.connect(g).connect(ctxA.destination);o.start();o.stop(ctxA.currentTime+.3)}catch(e){}try{navigator.vibrate?.(150)}catch(e){}}
 function ramp(){
-  R={i:0,resta:RAMP[0][3],fin:Date.now()+RAMP[0][3]*1000,pausa:false};pita();
+  const L=listaCal(nivCal());R={L,i:0,resta:L[0].s,fin:Date.now()+L[0].s*1000,pausa:false};pita();
   $('guia').hidden=false;document.body.style.overflow='hidden';
-  try{navigator.wakeLock?.request('screen').then(l=>{if(R)R.luz=l}).catch(()=>{})}catch(e){}
+  try{navigator.wakeLock?.request('screen').then(l=>{if(R)R.luz=l;else l.release()}).catch(()=>{})}catch(e){}
   R.int=setInterval(tickR,250);pintaR();
 }
-function irR(i){R.i=i;R.resta=RAMP[i][3];R.fin=Date.now()+R.resta*1000;R.pausa=false;pintaR()}
-function tickR(){if(!R||R.pausa)return;const r=Math.max(0,Math.ceil((R.fin-Date.now())/1000));if(r!==R.resta){R.resta=r;const e=$('r-reloj');if(e)e.textContent=mmss(r)}if(r===0){pita();if(R.i<RAMP.length-1)irR(R.i+1);else finR(true)}}
+function irR(i){R.i=i;R.resta=R.L[i].s;R.fin=Date.now()+R.resta*1000;R.pausa=R.lado=false;pintaR();$('guia').scrollTop=0}
+function tickR(){if(!R||R.pausa)return;const e=R.L[R.i], r=Math.max(0,Math.ceil((R.fin-Date.now())/1000));
+  if(r!==R.resta){R.resta=r;const x=$('r-reloj');if(x)x.textContent=mmss(r)}
+  if(e.l&&!R.lado&&r>0&&r<=e.s/2){R.lado=true;pita();const x=$('r-lado');if(x)x.textContent='Cambia de lado'}
+  if(r===0){pita();if(R.i<R.L.length-1)irR(R.i+1);else finR(true)}}
 function pintaR(){
-  const [f,t,c,,p]=RAMP[R.i], sig=RAMP[R.i+1];
-  $('guia').innerHTML=`<div class="fila"><span class="fase">${f}</span><span class="crece" style="text-align:right">${R.i+1} de ${RAMP.length}</span><button class="gear" data-a="rfin" aria-label="Terminar">×</button></div>
-  <div class="wbarras">${RAMP.map((_,k)=>`<i class="${k<=R.i?'on':''}"></i>`).join('')}</div>
-  <div class="gcont"><div class="reloj" id="r-reloj" role="timer">${mmss(R.resta)}</div><h2>${t}</h2><p class="como">${c}</p><p class="tenue">${p}</p>${sig?`<p class="tenue">Después: ${sig[1]}</p>`:''}</div>
-  <div class="wnav"><button data-a="rpaso" data-n="-1" aria-label="Anterior" ${R.i?'':'disabled'}>‹</button><button data-a="rpausa">${R.pausa?'Seguir':'Pausa'}</button><button data-a="rpaso" data-n="1" aria-label="Siguiente">›</button></div>`;
+  const e=R.L[R.i], x=EJ[e.id], sig=R.L[R.i+1];
+  $('guia').innerHTML=`<div class="fila"><span class="fase">${e.f}</span><span class="crece" style="text-align:right">${R.i+1} de ${R.L.length}</span><button class="gear" data-a="rfin" aria-label="Terminar">×</button></div>
+  <div class="wbarras">${R.L.map((_,k)=>`<i class="${k<=R.i?'on':''}"></i>`).join('')}</div>
+  <div class="gcont">${muneco(e.id)}<div class="reloj" id="r-reloj" role="timer">${mmss(R.resta)}</div><div class="iw"><h2>${x[0]}</h2>${inf('ej-'+e.id)}</div>${e.d?`<p class="como">${e.d}</p>`:''}<p>${x[1]}</p>${e.l?`<p class="como" id="r-lado" aria-live="polite">${R.lado?'Cambia de lado':'Mitad del tiempo con cada lado'}</p>`:''}${sig?`<p class="tenue">Después: ${EJ[sig.id][0]}</p>`:''}</div>
+  <div class="wnav"><button data-a="rpaso" data-n="-1" aria-label="Anterior" ${R.i?'':'disabled'}>‹</button><button data-a="rpausa">${R.pausa?'Seguir':'Pausa'}</button><button data-a="rpaso" data-n="1" aria-label="${sig?'Siguiente':'Terminar'}">${sig?'›':'✓'}</button></div>`;animaM();
 }
 function finR(completo){
-  clearInterval(R.int);try{R.luz?.release()}catch(e){}const vale=completo||R.i>=Math.floor(RAMP.length/2);R=null;$('guia').hidden=true;document.body.style.overflow='';
+  clearInterval(R.int);try{R.luz?.release()}catch(e){}const vale=completo||R.i>=Math.floor(R.L.length/2);R=null;$('guia').hidden=true;$('guia').innerHTML='';document.body.style.overflow='';
   if(vale){if(!calent.some(c=>c.fecha===hoy())){calent.push({fecha:hoy()});guardaCalent()}aviso('Calentamiento apuntado')}pintar();
+}
+/* ---------- la «i»: explicaciones sencillas. [título, qué es, para qué sirve, en qué se apoya] ---------- */
+const INFO={
+  well:['¿Qué es el wellness?','Cuatro preguntas rápidas sobre cómo te has levantado. Mejor por la mañana y siempre a la misma hora. Se basa en el índice de Hooper, muy usado en deporte.','Ver si estás recuperado antes de jugar o entrenar fuerte. Un día suelto dice poco: lo útil es compararte contigo mismo durante semanas.','En una revisión de 56 estudios, las preguntas al deportista reflejaron la carga mejor que pruebas como la frecuencia cardíaca o los análisis de sangre (Saw, 2016). Otra avisa de que la relación de cada pregunta suelta con la carga suele ser de pequeña a moderada (Duignan, 2020).'],
+  s:['Sueño','Cómo de bien has dormido esta noche, no cuántas horas.','Dormir es cuando más te recuperas. Si duermes mal varios días, baja el volumen.','En 457 jugadores de pádel, el insomnio apareció asociado a haberse lesionado (Declève, 2025). Asociado no quiere decir que sea la causa.'],
+  e:['Estrés','La tensión que llevas encima por todo: exámenes, trabajo, vida y competición.','El cansancio mental también cuenta: puedes tener las piernas bien y no tener el día.','En 104 jugadores de pádel de 15 a 20 años, los lesionados tenían algo peor bienestar total que los demás, con una diferencia pequeña: 10 frente a 9 puntos (Ryman Augustsson y Durdel, 2025).'],
+  f:['Fatiga','Lo cansado que te notas en general, antes de empezar a moverte.','Decidir si hoy toca apretar o hacer algo suave o técnico.','Es una de las cuatro preguntas del índice de Hooper (1995).'],
+  a:['Agujetas','El dolor muscular repartido que sale uno o dos días después de un esfuerzo.','Saber si el músculo sigue recuperándose. No es lo mismo que un dolor en un punto concreto: ese, apúntalo abajo.','Es una de las cuatro preguntas del índice de Hooper (1995).'],
+  dolor:['Dolor y cuánto te limita','Marca la zona, cuánto duele y si te cambia la forma de jugar. Las zonas son las que más se lesionan en pádel: codo, hombro, rodilla, tobillo, pie y lumbar.','Cazar pronto una sobrecarga. Que un dolor te limite importa más que el número exacto.','Muchas lesiones de pádel empiezan poco a poco: en Chile, el 86 % de las de codo y el 77 % de las de tendón (Belmar-Arriagada, 2025). La pregunta de cuánto limita está inspirada en el cuestionario noruego OSTRC, no es el cuestionario completo.'],
+  indice:['El índice y el color','Es la suma de las cuatro respuestas: 4 es lo mejor y 28 lo peor. Con 7 o más registros se compara con tu media de las últimas 4 semanas.','El verde, naranja y rojo te dicen si hoy estás como siempre o peor. Un dolor fuerte o que te limita sube el color aunque duermas bien.','Los cortes de color son una regla práctica de esta app. No están validados y no predicen lesiones.'],
+  rpe:['RPE: esfuerzo percibido','Una nota de 0 a 10 a lo duro que ha sido todo el partido o entreno. 0 es reposo, 3 moderado, 5 duro, 7 muy duro y 10 lo máximo que puedes dar. Ponla unos 30 minutos después de acabar.','Medir la intensidad sin pulsómetro. Dos partidos de 90 minutos pueden costarte muy distinto.','Escala de esfuerzo de la sesión de Foster (2001). Se ha usado con jugadores de pádel: los partidos más largos recibieron más RPE (Carnero-Diaz, 2024).'],
+  carga:['Carga (sRPE)','Los minutos multiplicados por el RPE. Un partido de 90 minutos con RPE 6 son 540 unidades (UA). Suman partidos y entrenos.','Ver de un vistazo si esta semana haces mucho más que las anteriores. Subir poco a poco suele llevarse mejor que subir de golpe.','Método de Foster (2001). No hay un número mágico que avise de una lesión: la fórmula que se puso de moda para eso está muy criticada (Impellizzeri, 2020).'],
+  ramp:['¿Qué es un calentamiento RAMP?','Un orden de cuatro pasos: elevar pulsaciones, activar músculos, movilizar articulaciones y potenciar con gestos rápidos. Aquí se añade un final con bola.','Llegar al 0-0 listo para esprintar, frenar y golpear fuerte, en vez de usar el primer set para calentar.','En bádminton infantil, un calentamiento preventivo bajó las lesiones un 70 % en 8 semanas, en un estudio preliminar (Phomsoupha, 2025). En 317 tenistas aficionados no bajaron las lesiones en general (Render, 2026). En pádel no hay ningún ensayo.'],
+  nivcal:['¿Qué cambia entre niveles?','La dificultad, los saltos, la intensidad y el tiempo. Cada nivel añade ejercicios al anterior.','Que no te sobre ni te falte. Si dudas, elige el más fácil y sube cuando acabes fresco. Con dolor, quita los saltos.','El reparto por niveles es una propuesta de esta app con lógica de preparación física. No hemos encontrado estudios de pádel que comparen calentamientos por nivel ni rutinas publicadas por preparadores del circuito profesional.'],
+  nivel:['Nivel propio','Una nota de 0 a 7 que la app calcula con tus resultados.','Ver si progresas. Ganar a gente mejor sube más que ganar a gente peor.','No equivale al nivel de Playtomic ni está validado.'],
+  elo:['¿Qué es el Elo?','Un ranking por puntos que viene del ajedrez. Todos empiezan en 1000 y los puntos cambian en cada partido.','Ordenar al grupo de forma justa: ganar a una pareja mejor da más puntos que ganar a una peor.','Los 10 primeros partidos mueven más puntos: hasta entonces sale «provisional».'],
+  forma:['Forma de la pala','Redonda, lágrima o diamante: cambia dónde está el punto en el que la bola sale mejor.','En general, la redonda perdona más y da control; el diamante lleva el peso hacia arriba y ayuda al remate; la lágrima queda en medio.','Orientación general de los fabricantes: depende de cada pala.'],
+  balance:['Balance','El punto donde la pala queda en equilibrio, medido desde abajo. Bajo significa peso hacia la mano y alto, peso hacia la punta.','Un balance bajo hace la pala más manejable; uno alto da más inercia al remate y exige más al brazo.','Los cortes de la app son: menos de 255 mm, bajo; de 255 a 265, medio; más de 265, alto.'],
+  dureza:['Tacto de la goma','Lo blanda o dura que es la goma de dentro.','La blanda se hunde más y suele notarse más cómoda y con más salida de bola en golpes lentos. La dura responde mejor cuando pegas fuerte.','Orientación general de los fabricantes: cada marca mide a su manera.'],
+  perfil:['Perfil','Si la pala está pensada para control, para potencia o para algo intermedio.','Elegir según tu juego: control si construyes el punto, potencia si lo cierras tú.','Es lo que indica la marca o, con asterisco, lo que se deduce de sus notas de potencia y control.']
+};
+const inf=k=>`<button type="button" class="ib" data-a="info" data-k="${k}" aria-expanded="false" aria-label="Qué es y para qué sirve: ${k.startsWith('ej-')?EJ[k.slice(3)][0]:INFO[k][0]}">i</button>`;
+function panelInf(k){
+  const ej=k.startsWith('ej-')&&k.slice(3), [t,q,p,f]=ej?EJ[ej]:INFO[k];
+  return `<div class="ipan" role="note">${!ej?`<b>${t}</b><p>${q}</p>`:R?'':muneco(ej)+`<p><b>Cómo.</b> ${q}</p>`}<p><b>Para qué sirve.</b> ${p}</p><p class="ifu">${f}</p></div>`;
+}
+/* abre o cierra la explicación justo debajo de su título */
+function clicInf(k,b){
+  const h=b.closest('.iw')||b.parentElement, n=h.nextElementSibling, ab=n?.classList.contains('ipan');
+  if(ab)n.remove();else h.insertAdjacentHTML('afterend',panelInf(k));b.setAttribute('aria-expanded',!ab);animaM();
+  if(!ab)h.nextElementSibling.scrollIntoView({block:'nearest',behavior:quieto()?'auto':'smooth'});
 }
 function statCalent(){const a=jugados().slice(-10);if(!a.length)return 'Cuando hagas el calentamiento con la app, aquí verás antes de cuántos partidos lo hiciste.';const d=new Set(calent.map(c=>c.fecha));return `Lo hiciste antes de ${a.filter(x=>d.has(x.fecha)).length} de tus últimos ${a.length} partidos.`}
 
 /* wellness opcional (adaptado del índice de Hooper: 1 = muy bien, 7 = muy mal) */
-const ZD=['Codo','Hombro','Muñeca','Lumbar','Rodilla','Gemelo','Tobillo'];
+const ZD=['Codo','Hombro','Muñeca','Lumbar','Rodilla','Gemelo','Tobillo','Pie'], LIM=['Nada','Un poco','Bastante','No puedo jugar'];
 const WIT=[['s','Sueño','Muy bueno','Muy malo'],['e','Estrés','Nada','Muchísimo'],['f','Fatiga','Nada','Muchísima'],['a','Agujetas','Ninguna','Muchísimas']];
 const hi=w=>w.s+w.e+w.f+w.a;
 let wv=null;
 function formWell(w){
   wv=w?structuredClone(w):{fecha:hoy(),s:0,e:0,f:0,a:0,dolor:{}};
-  abre(`<h2>¿Cómo estás hoy?</h2><p class="mut">1 = muy bien · 7 = muy mal. Escala adaptada del índice de Hooper.</p>
-  ${WIT.map(([k,t,lo,al])=>`<h3>${t}</h3><div class="escala" role="group" aria-label="${t}">${[1,2,3,4,5,6,7].map(v=>`<button data-a="wv" data-k="${k}" data-n="${v}" aria-pressed="${wv[k]===v}">${v}</button>`).join('')}</div><div class="extremos"><span>${lo}</span><span>${al}</span></div>`).join('')}
-  <h3>¿Te duele algo?</h3><div class="chips">${ZD.map(z=>`<button data-a="wdolor" data-k="${z}" aria-pressed="${z in wv.dolor}">${z}</button>`).join('')}</div><div id="w-int">${intensidades()}</div>
+  abre(`<div class="iw"><h2>¿Cómo estás hoy?</h2>${inf('well')}</div><p class="mut">1 = muy bien · 7 = muy mal. Escala adaptada del índice de Hooper.</p>
+  ${WIT.map(([k,t,lo,al])=>`<h3 class="iw">${t}${inf(k)}</h3><div class="escala" role="group" aria-label="${t}">${[1,2,3,4,5,6,7].map(v=>`<button data-a="wv" data-k="${k}" data-n="${v}" aria-pressed="${wv[k]===v}">${v}</button>`).join('')}</div><div class="extremos"><span>${lo}</span><span>${al}</span></div>`).join('')}
+  <h3 class="iw">¿Te duele algo?${inf('dolor')}</h3><div class="chips">${ZD.map(z=>`<button data-a="wdolor" data-k="${z}" aria-pressed="${z in wv.dolor}">${z}</button>`).join('')}</div><div id="w-int">${intensidades()}</div>
   <div class="pie"><button data-a="cancelar">Cancelar</button><button class="pri" data-a="ponwell">Guardar</button></div>`);
 }
-const intensidades=()=>Object.entries(wv.dolor).map(([z,v])=>`<label>${z}: <b id="wi-${z}">${v}</b> de 10<input type="range" min="1" max="10" value="${v}" data-wz="${z}" style="padding:0;border:0;background:none;accent-color:var(--acc)"></label>`).join('');
+const intensidades=()=>Object.entries(wv.dolor).map(([z,v])=>`<label>${z}: <b id="wi-${z}">${v}</b> de 10<input type="range" min="1" max="10" value="${v}" data-wz="${z}" style="padding:0;border:0;background:none;accent-color:var(--acc)"></label>`).join('')+(Object.keys(wv.dolor).length?`<h3>¿Te limita para jugar? <span class="mut">(opcional)</span></h3><div class="chips" role="group" aria-label="Cuánto te limita el dolor">${LIM.map((t,i)=>`<button data-a="wlim" data-n="${i}" aria-pressed="${wv.lim===i}">${t}</button>`).join('')}</div>`:'');
 document.addEventListener('input',ev=>{const z=ev.target.dataset?.wz;if(z&&wv){wv.dolor[z]=+ev.target.value;const b=$('wi-'+z);if(b)b.textContent=ev.target.value}});
 function guardaWellF(){
-  if(WIT.some(([k])=>!wv[k]))return aviso('Marca las cuatro preguntas');
+  if(WIT.some(([k])=>!wv[k]))return aviso('Marca las cuatro preguntas');if(!Object.keys(wv.dolor).length)delete wv.lim;
   wellness=wellness.filter(w=>w.fecha!==wv.fecha).concat(wv).sort((a,b)=>a.fecha.localeCompare(b.fecha)).slice(-500);guardaWell();
   abre(`<h2>Hoy</h2>${informe(wv)}<div class="pie"><button data-a="wia">Preguntar a una IA</button><button class="pri" data-a="cancelar">Entendido</button></div>`);pintar();
 }
 function diasSeguidos(z,f){let n=0;for(let d=f;;d=menos(d,1)){const w=wellness.find(x=>x.fecha===d);if(w&&w.dolor[z])n++;else return n}}
 function interpreta(w){
   const prev=wellness.filter(x=>x.fecha<w.fecha&&x.fecha>=menos(w.fecha,28)), H=hi(w), fr=[];let nv=0;
-  if(prev.length>=7){const m=media(prev.map(hi)),sd=Math.sqrt(media(prev.map(x=>(hi(x)-m)**2)))||1,z=(H-m)/sd;
+  /* si siempre marcas casi lo mismo, un punto de más no debe encender la alarma: mínimo 2 puntos de margen */
+  if(prev.length>=7){const m=media(prev.map(hi)),sd=Math.max(2,Math.sqrt(media(prev.map(x=>(hi(x)-m)**2)))),z=(H-m)/sd;
     if(z>=2){nv=2;fr.push(`Tu índice (${H}) está muy por encima de tu media de las últimas 4 semanas (${num(m)}).`)}
     else if(z>=1){nv=1;fr.push(`Hoy estás peor que tu media de las últimas 4 semanas (${num(m)}).`)}
     else if(z<=-1)fr.push(`Mejor que tu media (${num(m)}): buen día para un entreno exigente.`);
@@ -1039,23 +1225,27 @@ function interpreta(w){
     else if(dz>=3){nv=2;fr.push(`Llevas ${dz} días seguidos con dolor de ${z.toLowerCase()}: conviene que lo valore un fisioterapeuta.`)}
     else if(v>=4){nv=Math.max(nv,1);fr.push(`Dolor moderado de ${z.toLowerCase()} (${v}/10): vigílalo; si sube al jugar, para.`)}
     else fr.push(`Molestia leve de ${z.toLowerCase()}: anótala si se repite.`);
-    if(z==='Codo')fr.push('El codo es la lesión más frecuente en pádel: revisa grosor del puño, peso de la pala y técnica en los golpes de fondo.')}
+    if(z==='Codo')fr.push('El codo es la zona que más se lesiona en pádel y suele empezar poco a poco: no esperes a que vaya a más. Comenta el puño, la pala y la técnica con tu entrenador o fisioterapeuta.')}
+  if(Object.keys(w.dolor).length){
+    if(w.lim===3){nv=2;fr.unshift('Has marcado que el dolor no te deja jugar: hoy descansa y, si sigue, que lo valore un fisioterapeuta o médico.')}
+    else if(w.lim===2){nv=2;fr.unshift('El dolor te limita bastante: evita el partido o baja mucho la intensidad hoy.')}
+    else if(w.lim===1){nv=Math.max(nv,1);fr.push('El dolor te limita un poco: calienta más despacio y para si aumenta.')}}
   const s=semanas(), prevC=media(s.slice(4,7).map(x=>x.v));if(nv&&prevC>0&&s[7].v>1.5*prevC)fr.push('Además llevas bastante más carga que las semanas anteriores.');
   return{nv,fr,H};
 }
-function informe(w){const r=interpreta(w);return `<div class="semaforo s${r.nv}"><b>${['Listo para jugar','Precaución','Cuidado'][r.nv]}</b><span>Índice ${r.H} de 28</span></div><ul class="frases">${r.fr.map(f=>`<li>${f}</li>`).join('')}</ul><p class="mut">Es una orientación, no un diagnóstico. Si un dolor persiste o empeora, consulta con un fisioterapeuta o médico.</p>`}
+function informe(w){const r=interpreta(w);return `<div class="semaforo iw s${r.nv}"><b>${['Listo para jugar','Precaución','Cuidado'][r.nv]}</b><span>Índice ${r.H} de 28 ${inf('indice')}</span></div><ul class="frases">${r.fr.map(f=>`<li>${f}</li>`).join('')}</ul><p class="mut">Es una orientación, no un diagnóstico. Si un dolor persiste o empeora, consulta con un fisioterapeuta o médico.</p>`}
 function textoIA(){
   const u=wellness.slice(-7), s=semanas();
   return ['Soy jugador de pádel federado. Estos son mis datos de bienestar de los últimos días (escala 1 = muy bien, 7 = muy mal; dolor de 1 a 10):',
-    ...u.map(w=>`${w.fecha}: sueño ${w.s}, estrés ${w.e}, fatiga ${w.f}, agujetas ${w.a}${Object.keys(w.dolor).length?'; dolor: '+Object.entries(w.dolor).map(([z,v])=>z.toLowerCase()+' '+v).join(', '):''}`),
+    ...u.map(w=>`${w.fecha}: sueño ${w.s}, estrés ${w.e}, fatiga ${w.f}, agujetas ${w.a}${Object.keys(w.dolor).length?'; dolor: '+Object.entries(w.dolor).map(([z,v])=>z.toLowerCase()+' '+v).join(', ')+(Number.isInteger(w.lim)?`; me limita para jugar: ${LIM[w.lim].toLowerCase()}`:''):''}`),
     `Carga (sRPE = RPE × minutos): esta semana ${s[7].v} UA; semanas anteriores: ${s.slice(0,7).map(x=>x.v).join(', ')} UA.`,
     futuros()[0]?`Próximo partido: ${futuros()[0].fecha}${futuros()[0].comp?' ('+futuros()[0].comp+')':''}.`:'',
     '¿Cómo interpretas mi estado y qué me recomiendas para hoy y los próximos días? No busco un diagnóstico médico.'].filter(Boolean).join('\n');
 }
 function cajaWell(){
-  if(!cfg.well)return '<section class="caja"><h2>Wellness diario</h2><p>Opcional. Sueño, estrés, fatiga, agujetas y dolores en 20 segundos. La app compara cada día con tu propia media.</p><button class="pri" data-a="wellon">Activarlo</button></section>';
+  if(!cfg.well)return `<section class="caja"><div class="iw"><h2>Wellness diario</h2>${inf('well')}</div><p>Opcional. Sueño, estrés, fatiga, agujetas y dolores en 20 segundos. La app compara cada día con tu propia media.</p><button class="pri" data-a="wellon">Activarlo</button></section>`;
   const w=wellness.find(x=>x.fecha===hoy()), u=wellness.slice(-14);
-  return `<section class="caja"><div class="fila"><h2 class="crece" style="margin:0">Wellness</h2><button data-a="well">${w?'Editar hoy':'Rellenar hoy'}</button></div>${w?informe(w):'<p class="mut">Aún no lo has rellenado hoy.</p>'}
+  return `<section class="caja"><div class="iw"><h2>Wellness</h2>${inf('well')}<button data-a="well" style="margin-left:auto">${w?'Editar hoy':'Rellenar hoy'}</button></div>${w?informe(w):'<p class="mut">Aún no lo has rellenado hoy.</p>'}
   ${u.length>1?`<p class="mut">Índice de los últimos ${u.length} registros (4 es lo mejor y 28 lo peor)</p>`+linea(u.map(hi)):''}
   <div class="fila" style="margin-top:8px"><button data-a="wia">Preguntar a una IA</button><button data-a="welloff">Desactivar</button></div></section>`;
 }
@@ -1063,24 +1253,43 @@ function cajaWell(){
 /* pestaña Físico */
 const filaEntreno=e=>`<button class="partido" data-a="verentreno" data-id="${e.id}" style="margin-top:8px"><div class="cab"><span>${larga(e.fecha)} · ${TIPOS[e.tipo]}</span><span>${[e.min&&e.min+' min',hay(e.rpe)&&'RPE '+num(+e.rpe)].filter(Boolean).join(' · ')}</span></div><div style="padding:8px 12px">${esc(e.contenido||'Sin descripción')}</div></button>`;
 let limE=6;
+const fuente=(t,n)=>`<li>${t} <a href="https://pubmed.ncbi.nlm.nih.gov/${n}/" target="_blank" rel="noopener">PubMed ↗</a></li>`;
 function vFisico(){
-  const ult=[...entrenos].reverse().slice(0,limE);
+  const nc=nivCal(), ult=[...entrenos].reverse().slice(0,limE);
   return `<header><h1>Físico</h1></header>${cajaWell()}
-  <section class="caja"><h2>Calentamiento</h2><p>RAMP específico de pádel, guiado con temporizador. Unos ${Math.round(RAMP.reduce((t,r)=>t+r[3],0)/60)} minutos.</p><button class="pri" data-a="ramp" style="width:100%">Empezar calentamiento</button><p class="mut">${statCalent()}</p>
-  <details><summary>Ver los ejercicios</summary>${['Elevar','Activar y movilizar','Potenciar'].map(f=>`<h3>${f}</h3><ol class="pasos">${RAMP.filter(r=>r[0]===f).map(r=>`<li><b>${r[1]}</b> · ${mmss(r[3])}<br><span class="mut">${r[2]}</span></li>`).join('')}</ol>`).join('')}<p class="mut">Sin estiramientos estáticos largos antes de jugar: estirar más de 60 s por músculo puede restar fuerza y potencia; el estiramiento dinámico no (Behm y Chaouachi, 2011).</p></details></section>
+  <section class="caja"><div class="iw"><h2>Calentamiento</h2>${inf('ramp')}</div><p>Específico de pádel, con un muñeco que hace cada ejercicio y temporizador.</p>
+  <h3 class="iw">Tu nivel${inf('nivcal')}</h3><div class="chips" role="group" aria-label="Nivel del calentamiento">${Object.entries(NIVC).map(([k,v])=>`<button data-a="nivcal" data-k="${k}" aria-pressed="${k===nc}">${v[0]}</button>`).join('')}</div>
+  <p class="mut">${NIVC[nc][1]}</p><button class="pri" data-a="ramp" style="width:100%">Empezar · ${listaCal(nc).length} ejercicios, ${minCal(nc)} min</button><p class="mut">${statCalent()}</p>
+  <details id="cejs" ${$('cejs')?.open?'open':''}><summary>Ver los ejercicios</summary><p class="mut">Toca la «i» para ver el movimiento y para qué vale.</p>${NIVC[nc][2].map(([f,es])=>`<h3>${f}</h3><ul class="cej">${es.map(([id,s,d])=>`<li><div class="iw"><span><b>${EJ[id][0]}</b><br><small>${mmss(s)}${d?' · '+d:''}</small></span>${inf('ej-'+id)}</div></li>`).join('')}</ul>`).join('')}<p class="mut">Sin estiramientos estáticos largos justo antes de jugar: 60 segundos o más por músculo restaron de media un 4,6 % de rendimiento; menos de 60, un 1,1 % (Behm, 2016).</p></details></section>
   ${cajaCarga()}
   <section class="caja"><div class="fila"><h2 class="crece" style="margin:0">Entrenos</h2><button class="pri" data-a="entreno">Apuntar</button></div>
   ${ult.map(filaEntreno).join('')||'<p class="mut">Clases, gimnasio, partidos de entreno u otros deportes: todo suma a tu carga.</p>'}${entrenos.length>limE?`<button data-a="mase" style="width:100%;margin-top:8px">Ver más (${entrenos.length-limE})</button>`:''}</section>
   <details><summary>Fuentes</summary><ul class="frases">
   <li>Jeffreys I. <i>The Warm-Up</i>. Human Kinetics (modelo RAMP, recomendado por la UKSCA).</li>
-  <li>Behm DG, Chaouachi A. A review of the acute effects of static and dynamic stretching on performance. <i>Eur J Appl Physiol</i>. 2011;111:2633-51.</li>
   <li>Andersson SH, Bahr R, Clarsen B, Myklebust G. Preventing overuse shoulder injuries among throwing athletes: a cluster-randomised controlled trial in 660 elite handball players. <i>Br J Sports Med</i>. 2017;51:1073-80.</li>
-  <li>Dahmen J, et al. Incidence, prevalence and nature of injuries in padel: a systematic review. <i>BMJ Open Sport Exerc Med</i>. 2023.</li>
-  <li>Ferreira et al. Sport-related injuries in Portuguese padel practitioners and their characteristics. <i>Medicina</i>. 2025;61:1707.</li>
+  ${fuente('Behm DG, et al. Acute effects of muscle stretching on physical performance, range of motion, and injury incidence: a systematic review. <i>Appl Physiol Nutr Metab</i>. 2016;41:1-11.',26642915)}
+  </ul><h3>Pádel</h3><ul class="frases">
+  ${fuente('Dahmen J, et al. Incidence, prevalence and nature of injuries in padel: a systematic review. <i>BMJ Open Sport Exerc Med</i>. 2023.',37337550)}
+  ${fuente('Belmar-Arriagada H, et al. Padel related injuries in Chilean amateur players. <i>BMC Sports Sci Med Rehabil</i>. 2025.',40604888)}
+  ${fuente('Declève P, et al. Prevalence and injury profiles for recreational padel players. <i>Phys Ther Sport</i>. 2025.',40644841)}
+  ${fuente('Ferreira RM, et al. Sport-related injuries in Portuguese padel practitioners. <i>Medicina</i>. 2025;61:1707.',41011098)}
+  ${fuente('Ryman Augustsson S, Durdel L. Training load, injuries and well-being in youth padel players. <i>Sports</i>. 2025.',41150491)}
+  ${fuente('Alanazi F, et al. Ankle sprain in amateur padel players. <i>Front Med</i>. 2026.',42577126)}
+  ${fuente('Viera HLS, et al. Shoulder side-asymmetry in professional padel players. <i>Sports Biomech</i>. 2025.',39989410)}
+  ${fuente('Carnero-Diaz Á, et al. Influence of competitive padel matches on physical fitness and perceptual responses. <i>J Sports Med Phys Fitness</i>. 2024.',39225022)}
+  </ul><h3>Calentamiento en otros deportes de raqueta</h3><ul class="frases">
+  ${fuente('Fernandez-Fernandez J, et al. Neuromuscular vs. dynamic warm-up in young tennis players. <i>J Strength Cond Res</i>. 2020;34:2776-84.',32986392)}
+  ${fuente('Lopez-Samanes A, et al. Dynamic versus foam rolling warm-up in elite tennis players. <i>Biol Sport</i>. 2021.',34937969)}
+  ${fuente('Phomsoupha M, et al. Injury prevention warm-up program for youth badminton. <i>J Sports Sci</i>. 2025.',39902842)}
+  ${fuente('Render A, et al. Tennis 10+ warm-up and cool-down program. <i>Sports Health</i>. 2026.',41305878)}
+  </ul><h3>Wellness y carga</h3><ul class="frases">
+  ${fuente('Saw AE, Main LC, Gastin PB. Monitoring the athlete training response. <i>Br J Sports Med</i>. 2016;50:281-91.',26423706)}
+  ${fuente('Duignan C, et al. Single-item self-report measures of team-sport athlete wellbeing. <i>J Athl Train</i>. 2020;55:944-53.',32991706)}
+  ${fuente('Clarsen B, et al. OSTRC questionnaire on health problems. <i>Br J Sports Med</i>. 2020;54:390-6.',32060142)}
   <li>Hooper SL, Mackinnon LT. Monitoring overtraining in athletes. <i>Sports Med</i>. 1995.</li>
   <li>Foster C, et al. A new approach to monitoring exercise training. <i>J Strength Cond Res</i>. 2001 (sRPE).</li>
   <li>Impellizzeri FM, et al. Acute:chronic workload ratio: conceptual issues and fundamental pitfalls. <i>Int J Sports Physiol Perform</i>. 2020;15:907-13.</li></ul>
-  <p class="mut">No hay ensayos que comparen calentamientos concretos en pádel. Este se construye con el modelo RAMP, el calentamiento dinámico, el programa de hombro OSTRC (probado en balonmano, otro deporte con gesto por encima de la cabeza) y las zonas que más se lesionan en pádel: codo, rodilla, hombro y lumbar. La carga se muestra como tendencia y no como predictor de lesión, porque esa relación está discutida (Impellizzeri et al., 2020).</p></details>`;
+  <p class="mut">No hemos encontrado ensayos que comparen calentamientos en pádel. Este se construye con el modelo RAMP, el calentamiento dinámico probado en tenis, los principios del programa de hombro OSTRC (probado en balonmano) y las zonas que más se lesionan en pádel. En una encuesta belga, calentar apareció asociado a más lesiones (Declève, 2025): puede que quien ya se ha lesionado caliente más, pero ese estudio no permite saberlo. La carga se muestra como tendencia y no como predictor de lesión, porque esa relación está discutida (Impellizzeri et al., 2020).</p></details>`;
 }
 
 /* datos de ejemplo */
@@ -1089,7 +1298,7 @@ function ejemploWell(){return [...Array(14)].map((_,i)=>({fecha:menos(hoy(),13-i
 
 function importaFase3(d){
   if(Array.isArray(d.entrenos)){const m=new Map(entrenos.map(e=>[e.id,e]));d.entrenos.filter(e=>e&&idOk(e.id)&&esFecha(e.fecha)).forEach(e=>m.set(e.id,{id:e.id,fecha:e.fecha,tipo:Object.hasOwn(TIPOS,e.tipo)?e.tipo:'otro',min:numO(e.min,0,400),rpe:numO(e.rpe,0,10),contenido:txt(e.contenido,80),golpes:strs(e.golpes,20).filter(g=>Object.hasOwn(GOLPES,g)),notas:txt(e.notas)}));entrenos=[...m.values()].sort((a,b)=>a.fecha.localeCompare(b.fecha));guardaEntrenos()}
-  if(Array.isArray(d.wellness)){const m=new Map(wellness.map(w=>[w.fecha,w]));d.wellness.filter(w=>w&&esFecha(w.fecha)&&WIT.every(([k])=>Number.isInteger(w[k])&&w[k]>=1&&w[k]<=7)).forEach(w=>m.set(w.fecha,{fecha:w.fecha,s:w.s,e:w.e,f:w.f,a:w.a,dolor:Object.fromEntries(Object.entries(w.dolor&&typeof w.dolor==='object'?w.dolor:{}).filter(([z,v])=>ZD.includes(z)&&Number.isInteger(v)&&v>=1&&v<=10))}));wellness=[...m.values()].sort((a,b)=>a.fecha.localeCompare(b.fecha));guardaWell()}
+  if(Array.isArray(d.wellness)){const m=new Map(wellness.map(w=>[w.fecha,w]));d.wellness.filter(w=>w&&esFecha(w.fecha)&&WIT.every(([k])=>Number.isInteger(w[k])&&w[k]>=1&&w[k]<=7)).forEach(w=>m.set(w.fecha,{fecha:w.fecha,s:w.s,e:w.e,f:w.f,a:w.a,dolor:Object.fromEntries(Object.entries(w.dolor&&typeof w.dolor==='object'?w.dolor:{}).filter(([z,v])=>ZD.includes(z)&&Number.isInteger(v)&&v>=1&&v<=10)),...([0,1,2,3].includes(w.lim)?{lim:w.lim}:{})}));wellness=[...m.values()].sort((a,b)=>a.fecha.localeCompare(b.fecha));guardaWell()}
   if(Array.isArray(d.calent)){const s=new Set(calent.map(c=>c.fecha));d.calent.forEach(c=>{if(c&&esFecha(c.fecha)&&!s.has(c.fecha)){s.add(c.fecha);calent.push({fecha:c.fecha})}});guardaCalent()}
 }
 
@@ -1110,7 +1319,10 @@ function clicFase3(a,k,n,id,b){
   else if(a==='ponentreno')guardaEntreno();
   else if(a==='borraentreno'){if(b.textContent!=='¿Seguro? Borrar'){b.textContent='¿Seguro? Borrar';return true}entrenos=entrenos.filter(e=>e.id!==ee.id);guardaEntrenos();cierra();pintar()}
   else if(a==='ramp')ramp();
-  else if(a==='rpaso')irR(Math.min(RAMP.length-1,Math.max(0,R.i+n)));
+  else if(a==='info')clicInf(k,b);
+  else if(a==='nivcal'){cfg.nivCal=k;pon('padel.cfg',cfg);const y=scrollY;pintar();scrollTo(0,y);document.querySelector(`[data-a=nivcal][data-k=${k}]`)?.focus({preventScroll:true})}
+  else if(a==='wlim'){if(wv.lim===n)delete wv.lim;else wv.lim=n;b.parentElement.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',+y.dataset.n===wv.lim))}
+  else if(a==='rpaso'){if(R.i+n>=R.L.length)finR(true);else irR(Math.max(0,R.i+n))}
   else if(a==='rpausa'){if(R.pausa){R.pausa=false;R.fin=Date.now()+R.resta*1000}else R.pausa=true;pintaR()}
   else if(a==='rfin')finR(false);
   else if(a==='wellon'){cfg.well=true;pon('padel.cfg',cfg);formWell()}
@@ -1256,6 +1468,7 @@ function fichaCat(id){
   const web=CATM?.marcas?.[c.marca]||{}, d=deseos.includes(c.id), m=ccmpL.includes(c.id), mia=palas.find(p=>p.cat===c.id);
   abre(`<div class="cficha">${catSVG(c,'grande')}</div><span class="mut">${esc(c.marca)}${c.anio?' · Colección '+c.anio:''}</span><h2>${esc(c.modelo)}</h2>${c.jugador?`<p class="mut" style="margin-top:-4px">La usa ${esc(c.jugador)}</p>`:''}
   <div class="tabla"><table>${filas.map(([t,v])=>`<tr><td>${t}</td><td>${esc(v)}</td></tr>`).join('')}</table></div>
+  <details><summary>¿Qué significa cada dato?</summary>${['forma','balance','dureza','perfil'].map(panelInf).join('')}</details>
   ${c.potencia||c.control?`<h3>Valoración de la marca</h3>${c.potencia?barra('Potencia',c.potencia,nota1(c.potencia)+'/5',5):''}${c.control?barra('Control',c.control,nota1(c.control)+'/5',5):''}`:''}
   <p class="mut">${c.perfilDeducido?'* Perfil deducido de la valoración de potencia y control de la marca. ':''}${esc(web.precio||'')} ${c.balance!=null?'Balance: menos de 255 mm, bajo; 255-265, medio; más de 265, alto.':''}</p>
   <p><a href="${esc(c.url)}" target="_blank" rel="noopener">Ficha oficial en ${esc(web.web||c.marca)} ↗</a></p>
@@ -1266,7 +1479,7 @@ function fichaCat(id){
 function cuerpoFiltros(){
   return Object.entries(FAC).map(([k,[t,val,ops]])=>{
     const m={},p={},r=reparte(k), suma=(l,o)=>l.forEach(c=>{const v=val(c);if(v!=null)o[v]=(o[v]||0)+1});suma(r.si,m);suma(r.duda,p);
-    return `<h3>${t}</h3><div class="chips" role="group" aria-label="${t}">${ops().map(([v,l])=>{const on=cf[k].includes(v),n=m[v]||0,d=n?0:p[v]||0;return `<button data-a="cfil" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}" ${n||d||on?'':'disabled'}>${esc(l)} <small>${d?d+'?':n}</small></button>`}).join('')}</div>`}).join('');
+    return `<h3 ${INFO[k]&&k!=='nivel'?'class="iw"':''}>${t}${INFO[k]&&k!=='nivel'?inf(k):''}</h3><div class="chips" role="group" aria-label="${t}">${ops().map(([v,l])=>{const on=cf[k].includes(v),n=m[v]||0,d=n?0:p[v]||0;return `<button data-a="cfil" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}" ${n||d||on?'':'disabled'}>${esc(l)} <small>${d?d+'?':n}</small></button>`}).join('')}</div>`}).join('');
 }
 const textoVer=()=>{const {si,duda}=reparte();return si.length?'Ver '+nPalas(si.length):duda.length?'Ver '+duda.length+(duda.length===1?' posible':' posibles'):'Ninguna coincide'};
 function filtrosCat(){
@@ -1621,7 +1834,7 @@ function vLiga(g){
   const L=ligas[g.id], chip=m=>`<span style="border:1px solid var(--linea);border-radius:20px;padding:4px 11px;font-size:14px;overflow-wrap:anywhere">${esc(m.nombre)}${m.id===g.yo?' (tú)':m.invitado?' · invitado':''}</span>`;
   if(!L||!L.total)return `<div class="chips">${g.miembros.map(chip).join('')}</div><p class="mut" style="margin-top:10px">El ranking empieza con el primer partido: apúntalo con 4 personas del grupo y contará solo.</p>`;
   const con=L.ranking.filter(r=>r.n), sin=g.miembros.filter(m=>!con.some(r=>r.id===m.id));
-  return `<ol class="rk">${con.map((r,i)=>{const m=g.miembros.find(q=>q.id===r.id);return `<li class="${r.id===g.yo?'yo':''}"><b>${i&&con[i-1].elo===r.elo?'=':i+1}</b><span>${esc(nomL(g.id,r.id))}${r.id===g.yo?' (tú)':''}<small>${r.g} de ${r.n} ganados${r.n<10?' · provisional':''}${m?.invitado?' · invitado':''}</small></span><b>${r.elo}</b></li>`}).join('')}</ol>
+  return `<div class="iw mut"><span>Ranking por Elo</span>${inf('elo')}</div><ol class="rk">${con.map((r,i)=>{const m=g.miembros.find(q=>q.id===r.id);return `<li class="${r.id===g.yo?'yo':''}"><b>${i&&con[i-1].elo===r.elo?'=':i+1}</b><span>${esc(nomL(g.id,r.id))}${r.id===g.yo?' (tú)':''}<small>${r.g} de ${r.n} ganados${r.n<10?' · provisional':''}${m?.invitado?' · invitado':''}</small></span><b>${r.elo}</b></li>`}).join('')}</ol>
   ${sin.length?`<p class="mut" style="margin-top:8px">Sin partidos: ${esc(sin.map(m=>m.nombre).join(', '))}</p>`:''}
   <button style="width:100%;margin-top:10px" data-a="lglista" data-id="${esc(g.id)}">Partidos del grupo (${L.total})</button>`;
 }
