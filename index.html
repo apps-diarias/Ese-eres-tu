@@ -24,7 +24,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .caja{background:var(--card);border-radius:20px;padding:14px;border:1px solid var(--linea)}
 .hero{background:var(--acc);color:var(--sobre);border-radius:26px;padding:20px;position:relative;overflow:hidden}
 .hero svg.pista{position:absolute;right:-44px;top:-22px;width:150px;opacity:.1}
-.hero .d{font-size:min(80px,17.5vw);line-height:.95;text-transform:uppercase;margin:4px 0}.hero p{position:relative}
+.hero .d{font-size:min(80px,17.5vw);line-height:.95;text-transform:uppercase;margin:4px 0}.hero .jug{padding-bottom:.22em}.hero p{position:relative}
 .hero button{background:var(--sobre);border-color:var(--sobre);color:var(--acc)}.hero .sec{background:none;border-color:transparent;color:var(--sobre);text-decoration:underline;text-underline-offset:3px}
 .una,.una .fila{flex-wrap:nowrap}.una h1{font-size:clamp(26px,8.4vw,34px)}
 .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -419,8 +419,8 @@ function vInicio(){
   const j=jugados(), f=futuros()[0], falta=sinResultado(), m=hoy().slice(0,7), rm=resumen(j.filter(x=>x.fecha.startsWith(m))), ra=racha(j);
   return `<header class="una">${saludo(j,rm,ra)}<div class="fila">${!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone?'<button data-a="instalar">Instalar</button>':''}<button class="gear" data-a="tab" data-k="ajustes" aria-label="Ajustes">${ico('ajustes')}</button></div></header>
   <section class="hero">${PISTA}${f?`<p>Próximo partido · ${larga(f.fecha)}${f.hora?' · '+f.hora:''}</p><div class="d">${cuentaAtras(f)}</div><p>${f.companero?'Con '+esc(f.companero):'Sin compañero'}${rivales(f).length?' contra '+esc(juntaY(rivales(f))):''}${f.club?' · '+esc(f.club):''}</p>${sinConf(f).length||faltan(f)?`<p><b>${esc(estadoGente(f))}</b></p>`:''}${f.objetivo?`<p><b>Objetivo:</b> ${esc(f.objetivo)}</p>`:''}<div class="fila">${f.fecha===hoy()?`<button data-a="cerrar" data-id="${f.id}">Cerrar partido</button><button class="sec" data-a="marcador" data-id="${f.id}">Abrir marcador</button><button class="sec" data-a="ver" data-id="${f.id}">Ver previa</button>`:`<button data-a="ver" data-id="${f.id}">Ver previa</button><button class="sec" data-a="ics" data-id="${f.id}">Al calendario</button>`}</div>`
-    :esNuevo()?`<p>Tu diario de pádel</p><div class="d">¿Jugamos?</div><p>Cuatro preguntas rápidas y la app se adapta a ti.</p><div class="fila" style="margin-top:10px"><button data-a="hola">Empezar</button><button class="sec" data-a="demo">Ver un ejemplo</button></div>`
-    :`<p>Sin partidos a la vista</p><div class="d">¿Jugamos?</div><div class="fila" style="margin-top:10px"><button data-a="prepara">Preparar partido</button><button class="sec" data-a="directo">Ya he jugado</button></div>`}</section>
+    :esNuevo()?`<p>Tu diario de pádel</p><div class="d jug">¿Jugamos?</div><p>Cuatro preguntas rápidas y la app se adapta a ti.</p><div class="fila" style="margin-top:10px"><button data-a="hola">Empezar</button><button class="sec" data-a="demo">Ver un ejemplo</button></div>`
+    :`<p>Sin partidos a la vista</p><div class="d jug">¿Jugamos?</div><div class="fila" style="margin-top:10px"><button data-a="prepara">Preparar partido</button><button class="sec" data-a="directo">Ya he jugado</button></div>`}</section>
   ${falta.length?`<h3 style="margin:0">Por cerrar</h3>${falta.map(x=>`<div class="porc">${tarjeta(x)}<button class="pri" data-a="cerrar" data-id="${x.id}">Cerrar partido</button></div>`).join('')}`:''}
   ${MC&&MC.p?`<button class="wbtn" data-a="marcador"><b>Partido en marcha</b><span>${setsMC(simula(MC.p,MC.c)).map(s=>s.join('-')).join(' ')||'Primer juego'} · toca para seguir o apuntarlo</span></button>`:''}
   ${esNuevo()?cajaHola():''}${cajaSemana()}${cajaRecuerdo()}${cajaCopia()}
