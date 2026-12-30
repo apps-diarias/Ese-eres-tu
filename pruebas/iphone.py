@@ -45,12 +45,27 @@ def filtros():
     return [b,c,d,js("return $('ccount').textContent"),js('return errs')]
 def oscuro():
     js("document.activeElement.blur();cfg.tema='brasa';tema();tab='inicio';pintar();scrollTo(0,0)"); foto('30-oscuro'); js("formulario()"); foto('31-oscuro-form'); js("cierra();cfg.tema='laser';tema()"); return 'ok'
+def liga():
+    js("cierra();if(demo)document.querySelector('[data-a=salirdemo]')?.click();xs=[];tab='grupos';pintar()")
+    a=jsa(r'''const P=ms=>new Promise(r=>setTimeout(r,ms)),K=s=>document.querySelector(s).click();
+formCrear();$("g-n").value="Prueba iPhone";$("g-yo").value="Ana";K("[data-a=grcrearok]");for(let i=0;i<80&&!misGr.length;i++)await P(200);await P(800);cierra();
+const g=misGr[0];for(const n of ["Berto","Carla","Dario"])await rpc("g_invitado",{p_grupo:g.id,p_nombre:n});await traeGr();
+formulario();$("f-comp1").value="Berto";$("f-r1").value="Carla";$("f-r2").value="Dario";$("f-r2").dispatchEvent(new Event("input",{bubbles:true}));
+["s00","s01","s10","s11"].forEach((i,n)=>$(i).value=[6,3,6,4][n]);return $("f-gr").innerText''')
+    foto('40-liga-form')
+    b=jsa(r'''const P=ms=>new Promise(r=>setTimeout(r,ms));document.querySelector("[data-a=guardar]").click();for(let i=0;i<60&&!/Elo/.test(TOAST.textContent);i++)await P(200);return TOAST.textContent''')
+    js("tab='grupos';pintar();scrollTo(0,0)"); time.sleep(2); foto('41-ranking'); m=js("return mira($('vista'))")
+    p={}
+    for n,c in [('42-lista',"lgLista(misGr[0].id)"),('43-detalle',"lgDet(misGr[0].id,ligas[misGr[0].id].partidos[0].id)"),('44-corregir',"lgCorr(misGr[0].id,ligas[misGr[0].id].partidos[0].id)"),('45-ficha',"cierra();ficha(xs[0].id)")]:
+        js(c); foto(n); p[n]=js("return mira(dlg)")
+    z=jsa("cierra();await rpc('g_borrarme');guardaSes(null);guardaRecu('');misGr=[];return 'borrado'")
+    return {'casilla':a,'aviso':b,'ranking':m,'ventanas':p,'limpieza':z,'errs':js('return errs')}
 def real():
     ve('https://apps-diarias.github.io/Ese-eres-tu/'); time.sleep(5)
     a=jsa("const r=await navigator.serviceWorker.getRegistration();return {sw:r&&(r.active||r.installing||{}).state,caches:await caches.keys()}")
     g=jsa("const P=ms=>new Promise(r=>setTimeout(r,ms));tab='grupos';pintar();formCrear();$('g-n').value='Prueba';$('g-yo').value='Prueba';document.querySelector('[data-a=grcrearok]').click();for(let i=0;i<20&&!misGr.length;i++)await P(500);const n=misGr.length;await P(600);await rpc('g_borrarme');guardaSes(null);guardaRecu('');cierra();return {creado:n,errs}")
     return {'sin_conexion':a,'grupos':g}
-for n,f in [('arranque',arranque),('avisos',avisos),('demo',demo),('capturas',capturas),('filtros',filtros),('oscuro',oscuro),('web_real',real)]: paso(n,f)
+for n,f in [('arranque',arranque),('avisos',avisos),('demo',demo),('capturas',capturas),('filtros',filtros),('oscuro',oscuro),("liga",liga),('web_real',real)]: paso(n,f)
 json.dump(R,open(OUT+'/resultado.json','w'),ensure_ascii=False,indent=1)
 try: ped('DELETE',P)
 except Exception: pass
