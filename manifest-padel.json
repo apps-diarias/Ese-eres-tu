@@ -1,0 +1,22 @@
+{
+ "name": "Pádel",
+ "short_name": "Pádel",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#fff3e3",
+ "theme_color": "#ff5a1f",
+ "icons": [
+  {
+   "src": "icono-padel-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icono-padel-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
