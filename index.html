@@ -96,7 +96,7 @@ input[type=color]{width:64px;height:44px;border:0;background:none;padding:0}
 .caja.des{border-radius:20px;padding:0 14px;margin:0}.caja.des>summary{font-size:25px;line-height:1.08;padding:12px 0;min-height:44px}.caja.des[open]{padding-bottom:14px}.caja.des .elist{gap:0}.caja.des .erow{border-width:1px 0 0;border-radius:0;background:none;padding:12px 0}
 header:not(.una){flex-wrap:wrap}.rk .yo small{color:inherit}
 #elista>.des+.des{margin-top:8px}
-.sub{display:flex;border-bottom:1.5px solid var(--linea)}.sub button{flex:1;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mut);margin-bottom:-1.5px}.sub button[aria-current]{color:var(--ink);border-bottom-color:var(--acc)}
+.sub{display:flex;border-bottom:1.5px solid var(--linea)}.sub button{flex:1;padding-inline:6px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mut);margin-bottom:-1.5px}.sub button[aria-current]{color:var(--ink);border-bottom-color:var(--acc)}
 .hola{min-width:0;flex:1}.hola h1{line-height:1.2;overflow-wrap:anywhere}.hola p{margin:2px 0 0}.enl{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;font-size:14px}
 .busq{display:flex;gap:8px;align-items:stretch}.busq label{flex:1;min-width:0;margin:0}.busq input{margin:0;min-height:46px}
 #toast:has(button){display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;text-align:left}#toast[hidden]{display:none}#toast button{background:none;color:inherit;border-color:currentColor;border-radius:24px;flex:none}
@@ -409,7 +409,7 @@ let tab='inicio', mes=hoy().slice(0,7), dia='', periodo='todo';
 const SITIO={stats:'stats',progreso:'stats',entrenador:'entrenador',fisico:'entrenador',partidos:'partidos',diario:'partidos',torneo:'partidos'};
 const sitio=(t,l,extra='')=>`<header><h1>${t}</h1>${extra}</header><div class="sub" role="group" aria-label="${t}">${l.map(([k,n])=>`<button data-a="tab" data-k="${k}" ${tab===k?'aria-current="true"':''}>${n}</button>`).join('')}</div>`;
 const cabPartidos=()=>sitio('Partidos',[['partidos','Calendario'],['diario','Diario']],'<button data-a="marcador">Marcador</button>');
-const cabJuego=()=>sitio('Tu juego',[['stats','Estadísticas'],['progreso','Progreso']]), cabEntrena=x=>sitio('Entrenar',[['entrenador','Ejercicios'],['fisico','Físico']],x);
+const cabJuego=()=>sitio('Tu juego',[['stats','Estadísticas'],['progreso','Progreso']]), cabEntrena=x=>sitio('Entrenar',[['entrenador','Modo entrenador'],['fisico','Físico']],x);
 /* bienvenida: el nombre y, debajo, cómo va el mes en una frase */
 function saludo(j,rm,ra){
   const n=(cfg.nombre||'').trim(), f=!j.length?'':rm.n?`Este mes llevas ${rm.n} ${rm.n===1?'partido':'partidos'}${rm.d?` y ${rm.g} ${rm.g===1?'victoria':'victorias'}`:''}.${ra.tipo==='g'&&ra.act>2?` ¡${ra.act} seguidas!`:''}`:`Tu último partido fue el ${larga(j.at(-1).fecha)}.`;
@@ -1053,7 +1053,7 @@ function losMenus(){
   return `<h3 class="tl">También tienes</h3><div class="lis">${[arriba&&gr,
     (jugados().length||entrenos.length)&&f('data-a="dir" data-k="mes"','Tu diario',nR?`${nR} ${nR===1?'reflexión escrita':'reflexiones escritas'}`:'Lo que te llevas de cada partido'),
     u&&n.h.length<3&&f(ir('progreso'),'Tu nivel',`Último partido: ${u.d>=0?'+':''}${dec(u.d)}`,dec(n.R)),
-    (mt.includes('mejorar')||mt.includes('clase'))&&f(ir('entrenador'),'Ejercicios',sesiones.length?sesiones.length+(sesiones.length===1?' sesión montada':' sesiones montadas'):'Más de 120, con dibujo animado'),
+    (mt.includes('mejorar')||mt.includes('clase'))&&f(ir('entrenador'),'Modo entrenador',sesiones.length?sesiones.length+(sesiones.length===1?' sesión montada':' sesiones montadas'):'Más de 120 ejercicios, con dibujo animado'),
     mt.includes('cuerpo')&&f(ir('fisico'),'Calentamiento','Guiado, antes de jugar'),
     p?f(ir('palas'),esc(nombrePala(p)),grip?`Toca cambiar el overgrip: ${num(s.gripH)} h`:'La pala que usas ahora',s.r.d?s.r.pc+' %':''):f(ir('palas'),'Palas','Mira con cuál juegas mejor'),
     f(ir('gastos'),'Gastos',todosGastos().length?'Este mes':'Cuánto te cuesta jugar',todosGastos().length?Math.round(gm)+' €':''),
