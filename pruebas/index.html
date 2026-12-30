@@ -25,6 +25,14 @@ try{
   es('formato por los sets',[[[6,4],[6,3]],[[6,4],[3,6],[10,8]],[[6,4]],[[9,7]]].map(s=>fmtDeSets(s)),['','stb','uno','largo']);
   es('mensaje en 10-7',/súper tie-break/.test(R([[6,4],[3,6],[10,7]]).t),true);
 
+  /* diario: periodos y batería de preguntas */
+  const d=/\/\* @diario-inicio[\s\S]*?@diario-fin \*\//.exec(html)[0], {PREG,preguntasDe:Q,rangoD:P,mueveD:V}=new Function(d+';return{PREG,preguntasDe,rangoD,mueveD}')();
+  es('semana con cambio de año',P('sem','2026-12-31'),{i:'2026-12-28',f:'2027-01-03'});es('semana en domingo',P('sem','2027-01-03'),{i:'2026-12-28',f:'2027-01-03'});es('semana en lunes',P('sem','2026-12-28').i,'2026-12-28');
+  es('febrero bisiesto',P('mes','2028-02-10'),{i:'2028-02-01',f:'2028-02-29'});es('temporada en agosto',P('temp','2026-08-31'),{i:'2025-09-01',f:'2026-08-31'});es('temporada en septiembre',P('temp','2026-09-01'),{i:'2026-09-01',f:'2027-08-31'});
+  for(const p of ['sem','mes','temp']){let f='2026-12-31';for(let i=0;i<60;i++){const a=P(p,f),b=P(p,V(p,f,-1));const q=new Date(b.f+'T12:00');q.setDate(q.getDate()+1);es(p+' sin huecos '+f,[q.getFullYear(),q.getMonth()+1,q.getDate()].map(x=>String(x).padStart(2,'0')).join('-'),a.i);es(p+' ida y vuelta '+f,V(p,b.i,1),a.i);f=b.i}}
+  for(const r of ['g','p','e'])for(let g=0;g<12;g++){const L=Q({r,obj:'Subir'},[],g);es('pregunta única '+r,new Set(L).size,L.length);es('objetivo '+r,L.filter(t=>t.includes('«Subir»')).length,1);const u=[];for(let i=0;i<L.length;i++)u.push(Q({r,obj:'O'+i},u,g)[0]);es('no repite hasta agotarlas '+r+g,new Set(u.map(t=>t.startsWith('Querías')?'o':t)).size,L.length)}
+  for(const t of ['clase','entreno','otro','dada'])es('batería '+t,Q({tipo:t}).length,PREG[t].length);es('gimnasio usa la general',Q({tipo:'gym'}),PREG.otro);
+
   /* ejercicios: los mismos campos, tipos y vocabulario que lee la app */
   const L=(await (await fetch('../ejercicios-padel.json')).json()).ej, ids=new Set(), noms=new Set();
   const txt=v=>typeof v==='string'&&v.trim()===v&&v.length>0, lis=(v,a,b)=>Array.isArray(v)&&v.length>=a&&v.length<=b&&v.every(txt), de=(v,ok)=>Array.isArray(v)&&v.length>0&&new Set(v).size===v.length&&v.every(x=>ok.includes(x));
