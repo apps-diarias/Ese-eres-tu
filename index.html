@@ -92,6 +92,12 @@ input[type=color]{width:64px;height:44px;border:0;background:none;padding:0}
 .pasos{padding-left:22px;margin:8px 0 4px}.pasos li{margin:6px 0}dialog h2:focus{outline:none}
 .escala{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.escala button{padding:0}.extremos{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:3px}
 .semaforo{border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0 4px}.s0{background:var(--ok);color:var(--bg)}.s1{background:var(--acc);color:var(--sobre)}.s2{background:var(--ko);color:var(--bg)}.frases{padding-left:18px;margin:6px 0}.frases li{margin:4px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.cbusca input{font-size:16px}.cmarcas{display:flex;gap:6px;overflow-x:auto;margin:10px -16px 0;padding:0 16px 4px;scrollbar-width:none}.cmarcas button{flex:none}.ctools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ctools button{flex:1 1 auto}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ccard{background:var(--card);border:1px solid var(--linea);border-radius:18px;padding:8px;position:relative;display:flex;flex-direction:column;gap:6px}.cimg{border:0;border-radius:14px;padding:10px 0 6px;background:var(--bg);display:flex;justify-content:center}.cimg svg{width:76px;height:114px}
+.cora{position:absolute;top:12px;right:12px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;font-size:19px;line-height:1;background:var(--card)}.cora[aria-pressed=true]{background:var(--acc);color:var(--sobre);border-color:var(--acc)}.cinfo{display:flex;flex-direction:column;gap:1px;padding:0 4px;flex:1}.cinfo b{font-size:15px;line-height:1.2}.cinfo .mut{font-size:12px}.cprecio{font-weight:800;margin-top:2px}.ccmp{font-size:13px;padding:6px}
+.cbar{position:fixed;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:6;max-width:496px;margin:0 auto;display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border-radius:18px;padding:8px 8px 8px 14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}.cbar span{flex:1;font-weight:700}.cbar button{background:none;color:inherit;border-color:currentColor}.cbar button.pri{background:var(--acc);color:var(--sobre);border-color:var(--acc)}
+.cficha{display:flex;justify-content:center;background:var(--card);border-radius:18px;padding:14px 0;margin-bottom:10px}.cficha svg{width:110px;height:165px}.ccompara{display:grid;gap:8px;text-align:center;margin-bottom:8px}.ccompara div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px}.ccompara svg{width:52px;height:78px}
+.cfila{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:8px;padding:8px 12px}.cfila svg{width:48px;height:72px}.cfila>span{display:flex;flex-direction:column;gap:2px}
 #guia{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 20px calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);overflow:auto}#guia[hidden]{display:none}#guia button{background:none;border-color:currentColor;color:inherit}#guia button:disabled{opacity:.3}
 #guia .fase{background:var(--acc);color:var(--sobre);border-radius:20px;padding:3px 10px;font-weight:800;font-size:13px}.gcont{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:480px;width:100%;margin:auto}.gcont h2{font-size:26px;margin:12px 0 6px}.reloj{font:800 min(112px,27vw)/1 Ancha,system-ui;font-variant-numeric:tabular-nums}.como{font-size:17px;font-weight:600}.tenue{opacity:.8;font-size:14px}
 header h1{min-width:0}
@@ -220,7 +226,7 @@ function tarjeta(x){
   const fila=(n,i)=>`<span>${esc(n)}</span>`+(s.length?s.map(y=>`<b class="${+y[i]> +y[1-i]?'w':''}">${esc(y[i])}</b>`).join(''):'<b></b>');
   return `<button class="partido" data-a="ver" data-id="${x.id}"><div class="cab"><span>${larga(x.fecha)}${x.hora?' · '+x.hora:''}${x.club?' · '+esc(x.club):''}</span><span class="res ${r}">${r==='g'?'Victoria':r==='p'?'Derrota':r==='e'?'Sin terminar':x.fecha<hoy()?'Falta resultado':esc(x.comp||'Próximo')}</span></div><div class="marc" style="--n:${s.length||1}">${fila(nos,0)}${fila(ell,1)}</div></button>`;
 }
-const barra=(n,v,t,max=100)=>`<div class="barra"><span>${esc(n)}</span><i><u style="width:${max?v/max*100:0} %"></u></i><b>${t}</b></div>`;
+const barra=(n,v,t,max=100)=>`<div class="barra"><span>${esc(n)}</span><i><u style="width:${max?v/max*100:0}%"></u></i><b>${t}</b></div>`;
 const cuentaAtras=x=>{const d=Math.round((fecha(x.fecha)-fecha(hoy()))/864e5);return d===0?'Hoy':d===1?'Mañana':d+' días'};
 function previa(x){
   const r=rivales(x).map(n=>n.trim().toLowerCase());if(!r.length)return '';
@@ -300,7 +306,7 @@ function vPalas(){
   h+=orden2.map(p=>{const s=statsPala(p),lim=cfg.gripH||10;
     return `<section class="caja"><div class="pala">${imgPala(p)}<div>${p.id===cfg.pala?'<span class="tag">En uso</span>':p.retirada?'<span class="mut">Retirada</span>':''}<h2>${esc(nombrePala(p))}</h2><p class="mut">${[p.forma,p.peso&&p.peso+' g',p.balance&&'balance '+p.balance.toLowerCase(),p.goma&&'goma '+p.goma.toLowerCase()].filter(Boolean).map(esc).join(' · ')}</p><p class="mut">Overgrip: ${num(s.gripH)} h${s.gripH>=lim?' · toca cambiarlo':''}</p></div></div>
     <div class="kpis" style="margin-top:10px"><div><b>${s.r.n?s.r.pc+' %':'–'}</b><span class="mut">${s.r.g} de ${s.r.n}</span></div><div><b>${num(s.h)}</b><span class="mut">horas</span></div><div><b>${s.coste!==null?num(s.coste)+' €':'–'}</b><span class="mut">por hora</span></div></div>
-    <div class="acciones">${p.id!==cfg.pala?`<button class="pri" data-a="usar" data-id="${p.id}">Usar esta</button>`:''}<button data-a="verpala" data-id="${p.id}">Análisis</button><button data-a="grip" data-id="${p.id}">Overgrip nuevo</button><button data-a="palaed" data-id="${p.id}">Editar</button></div></section>`}).join('');
+    <div class="acciones">${p.id!==cfg.pala?`<button class="pri" data-a="usar" data-id="${p.id}">Usar esta</button>`:''}<button data-a="verpala" data-id="${p.id}">Análisis</button><button data-a="grip" data-id="${p.id}">Overgrip nuevo</button><button data-a="parecidas" data-id="${p.id}">Parecidas</button><button data-a="palaed" data-id="${p.id}">Editar</button></div></section>`}).join('');
   const c=palas.map(p=>({p,s:statsPala(p)})).filter(o=>o.s.r.n);
   if(c.length>1){
     const fila=(t,f,fmt,mejor=1)=>{const v=c.map(o=>f(o.s));if(v.every(x=>x===null))return '';const ok=v.filter(x=>x!==null),top=mejor>0?Math.max(...ok):Math.min(...ok);return `<tr><td>${t}</td>${v.map(x=>`<td class="${x!==null&&ok.length>1&&x===top&&new Set(ok).size>1?'top':''}">${x===null?'–':fmt(x)}</td>`).join('')}</tr>`};
@@ -324,11 +330,11 @@ function verPala(id){
   <div class="pie"><button class="pri" data-a="cancelar">Cerrar</button></div>`);
 }
 let pe=null;
-function formPala(p){
-  pe=p?{...p}:{id:'r'+Date.now().toString(36),marca:'',modelo:'',forma:'Diamante',peso:'',balance:'',goma:'',desde:hoy(),precio:'',color:'#ff5a1f',foto:'',notas:'',retirada:false,grip:''};
+function formPala(p,pre){
+  pe=p?{...p}:{id:'r'+Date.now().toString(36),marca:'',modelo:'',forma:'Diamante',peso:'',balance:'',goma:'',desde:hoy(),precio:'',color:'#ff5a1f',foto:'',notas:'',retirada:false,grip:'',...(pre||{})};
   nuevasFotos=[];borradas=[];
   const sin=xs.filter(x=>!x.pala).length;
-  abre(`<h2>${p?'Editar pala':'Nueva pala'}</h2><div class="dos">${campo('p-marca','Marca',pe.marca,'maxlength="20"')}${campo('p-modelo','Modelo',pe.modelo,'maxlength="30"')}</div>
+  abre(`<h2>${p?'Editar pala':'Nueva pala'}</h2>${p?'':pre?'<p class="mut">Datos rellenados con la ficha oficial. Pon el día del estreno y lo que te costó; el peso es el centro del rango de la marca: si la pesas, cámbialo.</p>':'<p class="mut">¿Es una pala de las principales marcas? <button data-a="palanueva" style="min-height:36px;padding:4px 10px">Búscala en el catálogo</button></p>'}<div class="dos">${campo('p-marca','Marca',pe.marca,'maxlength="20"')}${campo('p-modelo','Modelo',pe.modelo,'maxlength="30"')}</div>
   <div class="dos"><label>Forma<select id="p-forma">${opciones(Object.keys(FORMAS),pe.forma)}</select></label>${campo('p-peso','Peso (g)',pe.peso,'type="number" inputmode="numeric" min="300" max="420"')}</div>
   <div class="dos"><label>Balance<select id="p-balance">${opciones(['','Bajo','Medio','Alto'],pe.balance)}</select></label><label>Goma<select id="p-goma">${opciones(['','Blanda','Media','Dura'],pe.goma)}</select></label></div>
   <div class="dos">${campo('p-desde','Estreno',pe.desde,'type="date"')}${campo('p-precio','Precio (€)',pe.precio,'type="number" inputmode="decimal" min="0"')}</div>
@@ -359,7 +365,7 @@ function vAjustes(){
   <button data-a="instalar">Crear acceso directo</button>`;
 }
 function pintar(){
-  $('vista').innerHTML=(demo?'<div class="aviso"><span>Estás viendo datos de ejemplo.</span><button data-a="salirdemo">Salir</button></div>':'')+({inicio:vInicio,partidos:vPartidos,stats:vStats,palas:vPalas,progreso:vProgreso,gastos:vGastos,ajustes:vAjustes,fisico:vFisico})[tab]();
+  $('vista').innerHTML=(demo?'<div class="aviso"><span>Estás viendo datos de ejemplo.</span><button data-a="salirdemo">Salir</button></div>':'')+({inicio:vInicio,partidos:vPartidos,stats:vStats,palas:vPalas,progreso:vProgreso,gastos:vGastos,ajustes:vAjustes,fisico:vFisico,catalogo:vCatalogo})[tab]();
   $('nav').innerHTML=[['inicio','Inicio'],['partidos','Partidos'],['mas','Apuntar'],['stats','Stats'],['fisico','Físico']].map(([k,t])=>`<button ${k==='mas'?'class="mas" data-a="nuevo"':`data-a="tab" data-k="${k}"`} ${tab===k?'aria-current="page"':''}>${ico(k==='partidos'?'lista':k)}${t}</button>`).join('');
 }
 
@@ -482,7 +488,7 @@ async function tarjetaImagen(id){
 }
 async function exportar(){
   const fotos={};for(const f of [...xs.flatMap(x=>x.fotos),...palas.map(p=>p.foto).filter(Boolean)]){const u=await daFoto(f);if(u)fotos[f]=u}
-  const b=new Blob([JSON.stringify({app:'padel',v:1,partidos:xs,palas,gastos,retos,niveles,cfg,mochila,entrenos,wellness,calent,fotos})],{type:'application/json'});
+  const b=new Blob([JSON.stringify({app:'padel',v:1,partidos:xs,palas,gastos,retos,niveles,cfg,mochila,entrenos,wellness,calent,deseos,fotos})],{type:'application/json'});
   abre(`<h2>Copia preparada</h2><p>Guárdala en Archivos.</p><div class="pie"><button class="izq" data-a="cancelar">Cerrar</button><button class="pri" id="enviar">Guardar archivo</button></div>`);$('enviar').onclick=()=>comparte(b,'copia-padel-'+hoy()+'.json');
 }
 const idOk=s=>typeof s==='string'&&/^[a-z0-9]+$/i.test(s);
@@ -507,7 +513,7 @@ $('copia').onchange=async ev=>{
   try{const d=JSON.parse(await ev.target.files[0].text());if(d.app!=='padel'||!Array.isArray(d.partidos)||!d.partidos.every(x=>idOk(x.id)&&/^\d{4}-\d\d-\d\d$/.test(x.fecha)&&Array.isArray(x.fotos)&&x.fotos.every(idOk)&&(!x.pala||idOk(x.pala)))||!(d.palas||[]).every(p=>idOk(p.id)&&(!p.foto||idOk(p.foto))&&(!p.desde||/^\d{4}-\d\d-\d\d$/.test(p.desde)))||!(d.gastos||[]).every(g=>idOk(g.id)&&/^\d{4}-\d\d-\d\d$/.test(g.fecha)&&Number.isFinite(g.importe))||!(d.retos?.propios||[]).every(t=>idOk(t.id)&&Number.isFinite(t.meta)&&Number.isFinite(t.val)))throw 0;
     for(const [k,u] of Object.entries(d.fotos||{}))if(idOk(k)&&String(u).startsWith('data:image/'))await ponFoto(k,u);
     const m=new Map(xs.map(x=>[x.id,x]));d.partidos.forEach(x=>m.set(x.id,limpiaPartido(x)));xs=[...m.values()];
-    const mp=new Map(palas.map(p=>[p.id,p]));(d.palas||[]).forEach(p=>mp.set(p.id,p));palas=[...mp.values()];guardaPalas();const mg=new Map(gastos.map(g=>[g.id,g]));(d.gastos||[]).forEach(g=>mg.set(g.id,g));gastos=[...mg.values()];guardaGastos();importaFase3(d);if(d.retos&&typeof d.retos==='object'){retos=limpiaRetos(d.retos);guardaRetos()}if(Array.isArray(d.niveles))niveles=d.niveles.filter(n=>n&&esFecha(n.f)&&Number.isFinite(n.v)&&n.v>=0&&n.v<=7);if(Array.isArray(d.mochila))mochila=strs(d.mochila,30);cfg={...cfg,...limpiaCfg(d.cfg)};guardar();pon('padel.niveles',niveles);pon('padel.mochila',mochila);pon('padel.cfg',cfg);tema();pintar();aviso('Copia restaurada')
+    const mp=new Map(palas.map(p=>[p.id,p]));(d.palas||[]).forEach(p=>mp.set(p.id,p));palas=[...mp.values()];guardaPalas();const mg=new Map(gastos.map(g=>[g.id,g]));(d.gastos||[]).forEach(g=>mg.set(g.id,g));gastos=[...mg.values()];guardaGastos();importaFase3(d);if(Array.isArray(d.deseos)){deseos=[...new Set([...deseos,...d.deseos.filter(x=>typeof x==='string'&&/^[a-z0-9-]{3,80}$/.test(x))])];guardaDeseos()}if(d.retos&&typeof d.retos==='object'){retos=limpiaRetos(d.retos);guardaRetos()}if(Array.isArray(d.niveles))niveles=d.niveles.filter(n=>n&&esFecha(n.f)&&Number.isFinite(n.v)&&n.v>=0&&n.v<=7);if(Array.isArray(d.mochila))mochila=strs(d.mochila,30);cfg={...cfg,...limpiaCfg(d.cfg)};guardar();pon('padel.niveles',niveles);pon('padel.mochila',mochila);pon('padel.cfg',cfg);tema();pintar();aviso('Copia restaurada')
   }catch(e){aviso('Ese archivo no es una copia válida')}ev.target.value='';
 };
 
@@ -1029,11 +1035,239 @@ function clicFase3(a,k,n,id,b){
 }
 const real3={};
 
+/* ---------- catálogo de palas ---------- */
+let CAT=null,CATM=null,catCarga=null,catErr=false;
+let deseos=lee('padel.deseos',[]);if(!Array.isArray(deseos))deseos=[];
+const guardaDeseos=()=>pon('padel.deseos',deseos);
+const CF0=()=>({q:'',marca:[],anio:[],forma:[],balance:[],dureza:[],perfil:[],nivel:[],pmax:'',orden:'nuevas',deseos:false,lim:40});
+let cf=CF0(), ccmpL=[], creco=null;
+const FN={diamante:'Diamante',lagrima:'Lágrima',redonda:'Redonda',hibrida:'Híbrida'};
+const DUR={blanda:0,'media-blanda':1,media:2,'media-dura':3,dura:4};
+const DURT={blanda:'Blanda','media-blanda':'Media-blanda',media:'Media','media-dura':'Media-dura',dura:'Dura'};
+const NIV={iniciacion:0,intermedio:1,avanzado:2,profesional:3};
+const NIVT={iniciacion:'Iniciación',intermedio:'Intermedio',avanzado:'Avanzado',profesional:'Profesional'};
+const PERT={control:'Control',polivalente:'Polivalente',potencia:'Potencia'};
+const sinTilde=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+const euros=v=>v.toLocaleString('es-ES',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+'\u00a0€';
+const balCat=mm=>mm==null?null:mm<255?'Bajo':mm<=265?'Medio':'Alto';
+const gomaCat=d=>d==null?null:DUR[d]<=1?'Blanda':DUR[d]===2?'Media':'Dura';
+function normCat(c){
+  const ps=String(c.peso||'').match(/\d{3}/g)||[], pmin=ps.length?+ps[0]:null, pmx=ps.length?+ps[ps.length-1]:null;
+  const col=Array.isArray(c.colores)?c.colores.map(x=>/^#[0-9a-f]{6}$/i.test(x||'')?x:null):[null,null];
+  return {...c,pmin,pmx,pmed:pmin?Math.round((pmin+pmx)/2):null,col,bcat:balCat(c.balance),txt:sinTilde([c.marca,c.modelo,c.jugador,c.anio].join(' '))};
+}
+function cargaCat(){
+  if(CAT||catCarga)return catCarga||Promise.resolve();
+  catErr=false;
+  catCarga=fetch('catalogo-palas.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+    CATM=d;CAT=(Array.isArray(d.palas)?d.palas:[]).filter(c=>c&&typeof c.id==='string'&&/^[a-z0-9-]{3,80}$/.test(c.id)&&c.marca&&c.modelo&&Number.isInteger(c.anio)).map(normCat);
+  }).catch(()=>{catErr=true}).finally(()=>{catCarga=null});
+  return catCarga;
+}
+const catDe=id=>CAT&&CAT.find(c=>c.id===id);
+
+/* dibujo propio: forma real, colores aproximados de la marca, sin logos */
+const lumC=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
+function catSVG(c,cls=''){
+  const base=c.col[0]||'#2b2523', claro=lumC(base)>.6, acc=c.col[1]||(claro?'#1c1715':null);
+  const id='g'+c.id.replace(/[^a-z0-9]/g,'');
+  const forma=FORMAS[FN[c.forma]]||FORMAS['Híbrida'];
+  const agu=claro?'rgba(0,0,0,.22)':'rgba(255,255,255,.22)';
+  return `<svg class="${cls}" viewBox="0 0 64 96" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${base}"/><stop offset="1" stop-color="${base}" stop-opacity=".78"/></linearGradient><clipPath id="k${id}"><path d="${forma}"/></clipPath></defs>
+  <path d="${forma}" fill="#1c1715" transform="translate(1.5 2)" opacity=".18"/><path d="${forma}" fill="url(#${id})"/>
+  <g clip-path="url(#k${id})"><path d="M-4 50L70 14V24L-4 60Z" ${acc?`fill="${acc}"`:'style="fill:var(--acc)"'} opacity=".95"/><path d="M-4 64L70 28V31L-4 67Z" ${acc?`fill="${acc}"`:'style="fill:var(--acc)"'} opacity=".6"/></g>
+  <g fill="${agu}">${[16,23,30,37,44].map((y,i)=>[18,25,32,39,46].filter(x=>!(i===4&&(x===18||x===46))).map(x=>`<circle cx="${x}" cy="${y}" r="1.6"/>`).join('')).join('')}</g>
+  <path d="${forma}" fill="none" stroke="#1c1715" stroke-opacity=".55" stroke-width="1.4"/>
+  <rect x="27.5" y="67" width="9" height="26" rx="3" fill="#1c1715"/><rect x="28.5" y="70" width="7" height="20" rx="2" fill="#e9dfd3" opacity=".9"/></svg>`;
+}
+
+function filtra(){
+  if(!CAT)return [];
+  const q=sinTilde(cf.q).split(/\s+/).filter(Boolean);
+  let l=CAT.filter(c=>(!q.length||q.every(w=>c.txt.includes(w)))&&(!cf.marca.length||cf.marca.includes(c.marca))&&(!cf.anio.length||cf.anio.includes(String(c.anio)))
+    &&(!cf.forma.length||cf.forma.includes(c.forma))&&(!cf.balance.length||cf.balance.includes(c.bcat))&&(!cf.dureza.length||cf.dureza.includes(gomaCat(c.dureza)))
+    &&(!cf.perfil.length||cf.perfil.includes(c.perfil))&&(!cf.nivel.length||cf.nivel.includes(c.nivel))&&(!cf.pmax||c.pvp!=null&&c.pvp<=+cf.pmax)&&(!cf.deseos||deseos.includes(c.id)));
+  const o={nuevas:(a,b)=>b.anio-a.anio||a.marca.localeCompare(b.marca)||a.modelo.localeCompare(b.modelo),barata:(a,b)=>(a.pvp??1e9)-(b.pvp??1e9),cara:(a,b)=>(b.pvp??-1)-(a.pvp??-1),ligera:(a,b)=>(a.pmed??1e9)-(b.pmed??1e9)}[cf.orden]||(()=>0);
+  return l.sort(o);
+}
+const nFiltros=()=>['anio','forma','balance','dureza','perfil','nivel'].reduce((t,k)=>t+cf[k].length,0)+(cf.pmax?1:0);
+function tarjetaC(c){
+  const d=deseos.includes(c.id), m=ccmpL.includes(c.id);
+  return `<article class="ccard"><button class="cimg" data-a="catver" data-id="${c.id}" aria-label="Ver ${esc(c.marca+' '+c.modelo)}">${catSVG(c)}</button>
+  <button class="cora" data-a="deseo" data-id="${c.id}" aria-pressed="${d}" aria-label="Lista de deseos">${d?'♥':'♡'}</button>
+  <div class="cinfo"><span class="mut">${esc(c.marca)} · ${c.anio}</span><b>${esc(c.modelo)}</b><span class="mut">${[FN[c.forma],c.peso&&c.peso.replace('-','–')+' g'].filter(Boolean).join(' · ')}</span>${c.pvp!=null?`<span class="cprecio">${euros(c.pvp)}</span>`:''}</div>
+  <button class="ccmp" data-a="ccomp" data-id="${c.id}" aria-pressed="${m}">${m?'✓ Comparando':'Comparar'}</button></article>`;
+}
+function rejilla(){
+  if(catErr)return '<div class="caja"><p>No he podido cargar el catálogo. Comprueba la conexión y vuelve a entrar (la primera vez necesita internet; después funciona sin conexión).</p><button data-a="catreintenta">Reintentar</button></div>';
+  if(!CAT)return '<div class="caja"><p class="mut">Cargando catálogo…</p></div>';
+  const l=filtra();
+  if(!l.length)return `<div class="caja"><p>${cf.deseos&&!deseos.length?'Aún no tienes palas en tu lista de deseos. Toca ♡ en las que te interesen.':'Ninguna pala cumple esos filtros.'}</p>${nFiltros()||cf.q||cf.marca.length?'<button data-a="cfborra">Quitar filtros</button>':''}</div>`;
+  return `<div class="cgrid">${l.slice(0,cf.lim).map(tarjetaC).join('')}</div>${l.length>cf.lim?`<button data-a="cmas" style="width:100%;margin-top:10px">Ver más (${l.length-cf.lim})</button>`:''}`;
+}
+const barraComp=()=>ccmpL.length?`<div class="cbar"><span>${ccmpL.length} para comparar</span><button data-a="cvacia" aria-label="Vaciar comparación">×</button><button class="pri" data-a="cverc" ${ccmpL.length<2?'disabled':''}>${ccmpL.length<2?'Elige otra':'Comparar ›'}</button></div>`:'';
+function vCatalogo(){
+  if(!CAT&&!catErr)cargaCat().then(()=>{if(tab==='catalogo')pintar()});
+  const marcas=CAT?[...new Set(CAT.map(c=>c.marca))].sort():[], n=CAT?filtra().length:0, nf=nFiltros();
+  return `<header><div class="fila"><button class="gear" data-a="tab" data-k="palas" aria-label="Volver">‹</button><h1>Catálogo</h1></div></header>
+  <label class="cbusca"><span class="sr">Buscar pala</span><input id="cq" type="search" enterkeyhint="search" placeholder="Busca modelo, marca o jugador" value="${esc(cf.q)}" autocomplete="off"></label>
+  <div class="cmarcas" role="group" aria-label="Marcas">${marcas.map(m=>`<button data-a="cmarca" data-k="${esc(m)}" aria-pressed="${cf.marca.includes(m)}">${esc(m)}</button>`).join('')}</div>
+  <div class="ctools"><button data-a="cfiltros">Filtros${nf?` (${nf})`:''}</button><button data-a="cdeseos" aria-pressed="${cf.deseos}">♥ Deseos${deseos.length?` (${deseos.length})`:''}</button><button class="pri" data-a="creco">¿Cuál me va?</button></div>
+  <p class="mut" id="ccount">${CAT?`${n} ${n===1?'pala':'palas'} · colecciones 2025-2027`:''}</p>
+  <div id="cgrid">${rejilla()}</div>
+  <p class="mut" style="margin-top:14px">Datos sacados de la web oficial de cada marca (${CATM?esc(CATM.fecha.split('-').reverse().join('-')):''}). El dibujo es propio y orientativo: forma real, colores aproximados. Por ahora hay ${marcas.length} marcas; iré añadiendo más.</p>
+  <section class="caja" style="margin-top:12px"><h2>¿No está tu pala?</h2><p class="mut">Puede ser de otra marca o de una temporada anterior. Apúntala a mano con sus datos.</p><button data-a="palamanual">Escribirla a mano</button></section>
+  <div id="cbarw">${barraComp()}</div>`;
+}
+function refrescaCat(){
+  const g=$('cgrid');if(!g)return;g.innerHTML=rejilla();
+  const c=$('ccount');if(c&&CAT){const n=filtra().length;c.textContent=`${n} ${n===1?'pala':'palas'} · colecciones 2025-2027`}
+  const w=$('cbarw');if(w)w.innerHTML=barraComp();
+}
+function fichaCat(id){
+  const c=catDe(id);if(!c)return;
+  const filas=[['Forma',FN[c.forma]],['Peso',c.peso&&c.peso.replace('-','–')+' g'],['Balance',c.balance!=null?`${c.balance} mm (${c.bcat.toLowerCase()})`:null],['Tacto',DURT[c.dureza]],['Núcleo',c.nucleo],['Cara',c.cara],['Marco',c.marco],['Perfil',c.perfil&&PERT[c.perfil]+(c.perfilDeducido?' *':'')],['Nivel',NIVT[c.nivel]],['Segmento',c.segmento],['Precio',c.pvp!=null&&euros(c.pvp)]].filter(f=>f[1]);
+  const web=CATM?.marcas?.[c.marca]||{}, d=deseos.includes(c.id), m=ccmpL.includes(c.id), mia=palas.find(p=>p.cat===c.id);
+  abre(`<div class="cficha">${catSVG(c,'grande')}</div><span class="mut">${esc(c.marca)} · Colección ${c.anio}</span><h2>${esc(c.modelo)}</h2>${c.jugador?`<p class="mut" style="margin-top:-4px">La usa ${esc(c.jugador)}</p>`:''}
+  <div class="tabla"><table>${filas.map(([t,v])=>`<tr><td>${t}</td><td>${esc(v)}</td></tr>`).join('')}</table></div>
+  ${c.potencia||c.control?`<h3>Valoración de la marca</h3>${c.potencia?barra('Potencia',c.potencia,nota1(c.potencia)+'/5',5):''}${c.control?barra('Control',c.control,nota1(c.control)+'/5',5):''}`:''}
+  <p class="mut">${c.perfilDeducido?'* Perfil deducido de la valoración de potencia y control de la marca. ':''}${esc(web.precio||'')} ${c.balance!=null?'Balance: menos de 255 mm, bajo; 255-265, medio; más de 265, alto.':''}</p>
+  <p><a href="${esc(c.url)}" target="_blank" rel="noopener">Ficha oficial en ${esc(web.web||c.marca)} ↗</a></p>
+  <div class="acciones">${mia?'<button disabled>Ya está en tus palas</button>':`<button class="pri" data-a="esmia" data-id="${c.id}">Es la mía</button>`}<button data-a="deseo" data-id="${c.id}" aria-pressed="${d}">${d?'♥ En deseos':'♡ Deseo'}</button><button data-a="ccomp" data-id="${c.id}" aria-pressed="${m}">${m?'✓ Comparando':'Comparar'}</button><button data-a="cparecidas" data-id="${c.id}">Parecidas</button></div>
+  <div class="pie"><button data-a="cancelar">Cerrar</button></div>`);
+}
+function filtrosCat(){
+  const g=(k,t,ops)=>`<h3>${t}</h3><div class="chips" role="group" aria-label="${t}">${ops.map(([v,l])=>`<button data-a="cfil" data-k="${k}" data-v="${esc(v)}" aria-pressed="${cf[k].includes(v)}">${l}</button>`).join('')}</div>`;
+  abre(`<h2>Filtros</h2>
+  ${g('anio','Colección',[['2027','2027'],['2026','2026'],['2025','2025']])}
+  ${g('forma','Forma',Object.entries(FN))}
+  ${g('balance','Balance',[['Bajo','Bajo'],['Medio','Medio'],['Alto','Alto']])}
+  ${g('dureza','Tacto de la goma',[['Blanda','Blanda'],['Media','Media'],['Dura','Dura']])}
+  ${g('perfil','Perfil',Object.entries(PERT))}
+  ${g('nivel','Nivel que indica la marca',Object.entries(NIVT))}
+  <div class="dos"><label>Precio máximo<select id="cpmax">${[['','Sin límite'],['100','100 €'],['150','150 €'],['200','200 €'],['250','250 €'],['300','300 €'],['350','350 €']].map(([v,t])=>`<option value="${v}" ${cf.pmax===v?'selected':''}>${t}</option>`).join('')}</select></label>
+  <label>Ordenar<select id="corden">${[['nuevas','Más nuevas'],['barata','Precio: menor'],['cara','Precio: mayor'],['ligera','Más ligeras']].map(([v,t])=>`<option value="${v}" ${cf.orden===v?'selected':''}>${t}</option>`).join('')}</select></label></div>
+  <p class="mut">Si una marca no publica un dato, esa pala no aparece al filtrar por él.</p>
+  <div class="pie"><button class="izq" data-a="cfborra">Quitar todo</button><button class="pri" data-a="cancelar" id="cver">Ver ${filtra().length} palas</button></div>`);
+}
+function compara(){
+  const l=ccmpL.map(catDe).filter(Boolean);if(l.length<2)return;
+  const f=(t,fn)=>`<tr><td>${t}</td>${l.map(c=>`<td>${esc(fn(c)??'–')}</td>`).join('')}</tr>`;
+  abre(`<h2>Comparar</h2><div class="ccompara" style="grid-template-columns:repeat(${l.length},1fr)">${l.map(c=>`<div>${catSVG(c)}<b>${esc(c.modelo)}</b><span class="mut">${esc(c.marca)} ${c.anio}</span></div>`).join('')}</div>
+  <div class="tabla"><table>${f('Forma',c=>FN[c.forma])}${f('Peso',c=>c.peso&&c.peso.replace('-','–')+' g')}${f('Balance',c=>c.balance!=null?c.balance+' mm':null)}${f('Tacto',c=>DURT[c.dureza])}${f('Núcleo',c=>c.nucleo)}${f('Cara',c=>c.cara)}${f('Perfil',c=>PERT[c.perfil])}${f('Nivel',c=>NIVT[c.nivel])}${f('Potencia (marca)',c=>c.potencia&&nota1(c.potencia)+'/5')}${f('Control (marca)',c=>c.control&&nota1(c.control)+'/5')}${f('Precio',c=>c.pvp!=null?euros(c.pvp):null)}</table></div>
+  <p class="mut">Las valoraciones de potencia y control solo existen donde la marca las publica, y cada marca usa su propia escala: no compares valoraciones entre marcas distintas.</p>
+  <div class="pie"><button data-a="cvacia">Vaciar</button><button class="pri" data-a="cancelar">Cerrar</button></div>`);
+}
+
+/* parecidas: distancia por forma, peso, balance, tacto y perfil */
+const PARF={'lagrima|hibrida':.4,'diamante|hibrida':.6,'hibrida|redonda':.6,'diamante|lagrima':.7};
+const rasgos=c=>({forma:c.forma,peso:c.pmed,bal:c.balance,dur:c.dureza!=null?DUR[c.dureza]:null,per:c.perfil});
+function rasgosPala(p){
+  const c=p.cat&&catDe(p.cat);if(c)return rasgos(c);
+  const fk=Object.keys(FN).find(k=>FN[k]===p.forma);
+  return {forma:fk||null,peso:+p.peso||null,bal:{Bajo:250,Medio:260,Alto:270}[p.balance]??null,dur:{Blanda:0,Media:2,Dura:4}[p.goma]??null,per:null,est:true};
+}
+function distancia(a,b){
+  const fd=!a.forma||!b.forma?.5:a.forma===b.forma?0:PARF[[a.forma,b.forma].sort().join('|')]??1;
+  const pd=a.peso&&b.peso?Math.abs(a.peso-b.peso)/5:.8, bd=a.bal!=null&&b.bal!=null?Math.abs(a.bal-b.bal)/5:.8, dd=a.dur!=null&&b.dur!=null?Math.abs(a.dur-b.dur):.8;
+  const ed=!a.per||!b.per?.4:a.per===b.per?0:(a.per==='polivalente'||b.per==='polivalente')?.5:1;
+  return fd*3+pd+bd+dd+ed*1.5;
+}
+function porque(a,b){
+  const r=[];if(a.forma&&a.forma===b.forma)r.push('misma forma');
+  if(a.peso&&b.peso){const d=Math.abs(a.peso-b.peso);r.push(d<=2?'mismo peso':'±'+d+' g')}
+  if(a.bal!=null&&b.bal!=null){if(a.est){if(balCat(a.bal)===balCat(b.bal))r.push('balance '+balCat(b.bal).toLowerCase())}else{const d=Math.abs(a.bal-b.bal);r.push(d<=2?'mismo balance':'balance ±'+d+' mm')}}
+  if(a.dur!=null&&b.dur!=null&&(a.est?Math.abs(a.dur-b.dur)<=1:a.dur===b.dur))r.push(a.est?'tacto parecido':'mismo tacto');return r.join(' · ');
+}
+function parecidas(ref,excluye,titulo){
+  const l=CAT.filter(c=>c.id!==excluye).map(c=>({c,d:distancia(ref,rasgos(c))})).sort((x,y)=>x.d-y.d).slice(0,5);
+  abre(`<h2>${titulo}</h2><p class="mut">Ordenadas por parecido en forma, peso, balance, tacto y perfil, con los datos que publica cada marca. Parecida en la ficha no garantiza que la notes igual en pista.</p>
+  ${l.map(({c})=>`<button class="cfila" data-a="catver" data-id="${c.id}">${catSVG(c)}<span><b>${esc(c.marca)} ${esc(c.modelo)} ${c.anio}</b><span class="mut">${esc(porque(ref,rasgos(c))||'parecida en conjunto')}</span>${c.pvp!=null?`<span class="cprecio">${euros(c.pvp)}</span>`:''}</span></button>`).join('')}
+  <div class="pie"><button class="pri" data-a="cancelar">Cerrar</button></div>`);
+}
+
+/* recomendador: reglas explicadas, como orientación */
+function codoReciente(){
+  const desde=menos(hoy(),365);
+  return xs.some(x=>x.fecha>=desde&&(x.dolor||[]).includes('Codo'))||wellness.some(w=>w.fecha>=desde&&w.dolor&&w.dolor.Codo);
+}
+function recoForm(){
+  const p=palaDe(cfg.pala);
+  creco=creco||{nivel:'',juego:'',codo:codoReciente()?'si':'no',peso:'igual',pmax:''};
+  const g=(k,t,ops)=>`<h3>${t}</h3><div class="chips" role="group" aria-label="${t}">${ops.map(([v,l])=>`<button data-a="crec" data-k="${k}" data-v="${v}" aria-pressed="${creco[k]===v}">${l}</button>`).join('')}</div>`;
+  abre(`<h2>¿Qué pala me va?</h2><p class="mut">Cinco preguntas. Te sugiero palas del catálogo y te explico por qué.</p>
+  ${g('nivel','Tu nivel',[['iniciacion','Iniciación'],['intermedio','Intermedio'],['avanzado','Avanzado'],['profesional','Competición']])}
+  ${g('juego','Qué buscas',[['control','Control'],['polivalente','Equilibrio'],['potencia','Potencia']])}
+  ${g('codo','¿Molestias de codo o brazo este año?',[['si','Sí'],['no','No']])}${codoReciente()?'<p class="mut" style="margin-top:4px">Lo he marcado porque lo tienes apuntado en partidos o wellness.</p>':''}
+  ${g('peso','Peso',[['ligera','Ligera (≤360 g)'],['media','Media (360-370 g)'],['igual','Me da igual']])}${p&&p.peso?`<p class="mut" style="margin-top:4px">Tu pala actual pesa ${p.peso} g.</p>`:''}
+  <label>Presupuesto máximo<select id="crpmax">${[['','Sin límite'],['100','100 €'],['150','150 €'],['200','200 €'],['250','250 €'],['300','300 €']].map(([v,t])=>`<option value="${v}" ${creco.pmax===v?'selected':''}>${t}</option>`).join('')}</select></label>
+  <div class="pie"><button data-a="cancelar">Cancelar</button><button class="pri" data-a="crecver">Ver sugerencias</button></div>`);
+}
+function puntua(c,r){
+  let s=0;const y=[],n=[];
+  if(r.nivel&&c.nivel){const d=Math.abs(NIV[r.nivel]-NIV[c.nivel]);s-=d*1.5;if(!d)y.push('nivel '+NIVT[c.nivel].toLowerCase())}else if(r.nivel)s-=1;
+  if(r.juego&&c.perfil){if(c.perfil===r.juego){s+=2;y.push('perfil '+PERT[c.perfil].toLowerCase())}else if(c.perfil==='polivalente'||r.juego==='polivalente')s+=.4;else s-=2}
+  if(r.juego==='control'){if(c.forma==='redonda'||c.forma==='hibrida')s+=1;if(c.forma==='diamante')s-=1}
+  if(r.juego==='potencia'){if(c.forma==='diamante')s+=1;if(c.forma==='redonda')s-=1}
+  if(r.juego==='polivalente'&&(c.forma==='lagrima'||c.forma==='hibrida'))s+=.5;
+  if(c.forma&&r.juego)y.push(FN[c.forma].toLowerCase());
+  if(r.codo==='si'){const d=c.dureza!=null?DUR[c.dureza]:null;if(d!=null&&d<=1){s+=1.5;y.push('goma blanda')}else if(d!=null&&d>=3){s-=1.5;n.push('goma dura')}
+    if(c.balance!=null&&c.balance>265){s-=1;n.push('balance alto')}if(c.pmx&&c.pmx>375)s-=.5}
+  if(r.peso==='ligera'&&c.pmed){if(c.pmed<=360){s+=1;y.push(c.peso+' g')}else if(c.pmed>365)s-=1}
+  if(r.peso==='media'&&c.pmed&&c.pmed>=360&&c.pmed<=370)s+=.5;
+  s+=(c.anio-2025)*.1;
+  return {s,y,n};
+}
+function recoVer(){
+  const r=creco, sel=$('crpmax');if(sel)r.pmax=sel.value;
+  if(!r.nivel||!r.juego)return aviso('Dime tu nivel y qué buscas');
+  const l=CAT.filter(c=>!r.pmax||c.pvp!=null&&c.pvp<=+r.pmax).map(c=>({c,...puntua(c,r)})).sort((a,b)=>b.s-a.s);
+  const vistos=new Set(),top=[];for(const o of l){const k=o.c.marca+o.c.modelo;if(vistos.has(k))continue;vistos.add(k);top.push(o);if(top.length===6)break}
+  abre(`<h2>Te pueden ir</h2>
+  ${top.length?top.map(({c,y,n})=>`<button class="cfila" data-a="catver" data-id="${c.id}">${catSVG(c)}<span><b>${esc(c.marca)} ${esc(c.modelo)} ${c.anio}</b><span class="mut">${esc(y.join(' · ')||'encaja en conjunto')}${n.length?' · ojo: '+esc(n.join(', ')):''}</span>${c.pvp!=null?`<span class="cprecio">${euros(c.pvp)}</span>`:''}</span></button>`).join(''):'<p>Ninguna pala del catálogo entra en ese presupuesto.</p>'}
+  <p class="mut">Es una orientación con reglas sencillas, sacadas de los datos de cada marca. No hay estudios que digan qué pala es mejor para cada jugador: pruébala antes de comprar.${r.codo==='si'?' Con molestias de codo se suele aconsejar una goma más blanda y un balance que no sea alto, pero la evidencia es limitada; si te dura, ve al fisio.':''}</p>
+  <div class="pie"><button data-a="creco">Cambiar respuestas</button><button class="pri" data-a="cancelar">Cerrar</button></div>`);
+}
+function esMia(id){
+  const c=catDe(id);if(!c)return;
+  const color=c.col[1]||c.col[0]||'#ff5a1f';
+  formPala(null,{marca:c.marca,modelo:`${c.modelo} ${c.anio}`,forma:FN[c.forma]||'Diamante',peso:c.pmed||'',balance:c.bcat||'',goma:gomaCat(c.dureza)||'',color:colorOk(color),cat:c.id});
+}
+function clicCat(a,k,n,id,b){
+  if(a==='palanueva'){cf.lim=40;tab='catalogo';pintar();scrollTo(0,0);if(dlg.open)cierra()}
+  else if(a==='palamanual'){formPala()}
+  else if(a==='catreintenta'){catErr=false;pintar()}
+  else if(a==='catver')fichaCat(id);
+  else if(a==='deseo'){const i=deseos.indexOf(id);if(i<0)deseos.push(id);else deseos.splice(i,1);guardaDeseos();const on=i<0;
+    document.querySelectorAll(`[data-a="deseo"][data-id="${id}"]`).forEach(x=>{x.setAttribute('aria-pressed',on);x.textContent=x.classList.contains('cora')?(on?'♥':'♡'):(on?'♥ En deseos':'♡ Deseo')});
+    const t=document.querySelector('[data-a="cdeseos"]');if(t)t.textContent='♥ Deseos'+(deseos.length?` (${deseos.length})`:'');if(cf.deseos&&!on)refrescaCat()}
+  else if(a==='ccomp'){const i=ccmpL.indexOf(id);if(i<0){if(ccmpL.length>=3){aviso('Compara hasta 3 palas');return true}ccmpL.push(id)}else ccmpL.splice(i,1);const on=i<0;
+    document.querySelectorAll(`[data-a="ccomp"][data-id="${id}"]`).forEach(x=>{x.setAttribute('aria-pressed',on);x.textContent=on?'✓ Comparando':'Comparar'});const w=$('cbarw');if(w)w.innerHTML=barraComp()}
+  else if(a==='cverc')compara();
+  else if(a==='cvacia'){ccmpL=[];if(dlg.open)cierra();refrescaCat()}
+  else if(a==='cfiltros')filtrosCat();
+  else if(a==='cfil'){const v=b.dataset.v,l=cf[k],i=l.indexOf(v);if(i<0)l.push(v);else l.splice(i,1);b.setAttribute('aria-pressed',i<0);cf.lim=40;refrescaCat();const c=$('cver');if(c)c.textContent=`Ver ${filtra().length} palas`;const f=document.querySelector('[data-a="cfiltros"]');if(f){const nf=nFiltros();f.textContent='Filtros'+(nf?` (${nf})`:'')}}
+  else if(a==='cfborra'){const q=cf.q;cf={...CF0(),orden:cf.orden};if(dlg.open)cierra();cf.q=q;pintar()}
+  else if(a==='cmarca'){const i=cf.marca.indexOf(k);if(i<0)cf.marca.push(k);else cf.marca.splice(i,1);b.setAttribute('aria-pressed',i<0);cf.lim=40;refrescaCat()}
+  else if(a==='cdeseos'){cf.deseos=!cf.deseos;b.setAttribute('aria-pressed',cf.deseos);cf.lim=40;refrescaCat()}
+  else if(a==='cmas'){cf.lim+=40;refrescaCat()}
+  else if(a==='esmia')esMia(id);
+  else if(a==='cparecidas'){const c=catDe(id);if(c)parecidas(rasgos(c),c.id,'Parecidas a la '+c.modelo)}
+  else if(a==='parecidas'){const p=palaDe(id);if(!p)return true;cargaCat().then(()=>{if(!CAT)return aviso('No he podido cargar el catálogo');parecidas(rasgosPala(p),p.cat,'Parecidas a tu '+nombrePala(p))})}
+  else if(a==='creco'){if(!CAT)return true;recoForm()}
+  else if(a==='crec'){creco[k]=b.dataset.v;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+  else if(a==='crecver')recoVer();
+  else return false;
+  return true;
+}
+document.addEventListener('input',ev=>{if(ev.target.id==='cq'){cf.q=ev.target.value;cf.lim=40;refrescaCat()}});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='cpmax'||t.id==='corden'){cf[t.id==='cpmax'?'pmax':'orden']=t.value;cf.lim=40;refrescaCat();const c=$('cver');if(c)c.textContent=`Ver ${filtra().length} palas`;const f=document.querySelector('[data-a="cfiltros"]');if(f){const nf=nFiltros();f.textContent='Filtros'+(nf?` (${nf})`:'')}}else if(t.id==='crpmax'&&creco)creco.pmax=t.value});
+
 /* ---------- eventos ---------- */
 let real;
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-a]');if(!b){if(W&&ev.target.closest('.wcont,#wrap')){W.i=Math.min(W.S.length,W.i+1);pintaW()}return}const a=b.dataset.a,k=b.dataset.k,n=+b.dataset.n,id=b.dataset.id;
-  if(clicFase3(a,k,n,id,b)||clicFase2(a,k,n,id))return;
+  if(clicCat(a,k,n,id,b)||clicFase3(a,k,n,id,b)||clicFase2(a,k,n,id))return;
   if(a==='tab'){tab=k;dia='';pintar();scrollTo(0,0)}
   else if(a==='nuevo'){avisado='';formulario()}
   else if(a==='ver')ficha(id);
