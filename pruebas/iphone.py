@@ -53,6 +53,13 @@ def calentar():
     js("irR(R.L.findIndex(e=>e.id==='rotext'))"); time.sleep(1); foto('53-goma'); toca('#guia .ib'); foto('54-goma-i'); js("irR(R.L.findIndex(e=>e.id==='globo'))"); time.sleep(1); foto('55-globo'); toca('[data-a=rfin]')
     js("formWell()"); toca('dialog [data-k=dolor]'); js("document.querySelectorAll('[data-a=wdolor]')[7].click();$('w-int').scrollIntoView()"); foto('56-dolor'); w=js("return mira(dlg)"); js("cierra()")
     return {'panel':i,'se_mueve':a!=b,'no_cabe':m,'wellness':w,'errs':js('return errs')}
+def entrenador():
+    js("cierra();if(demo)document.querySelector('[data-a=salirdemo]')?.click();document.activeElement.blur();cfg.tema='laser';tema();tab='inicio';pintar();scrollTo(0,0)"); toca('[data-a=tab][data-k=entrenador]'); jsa('await cargaEj()'); time.sleep(1); foto('60-ejercicios'); n=js("return [EJE.length,mira($('vista'))]")
+    toca('[data-a=epara][data-k=nino]'); foto('61-ninos'); toca('[data-a=ever]'); time.sleep(1.5); foto('62-ficha'); a=js("return document.querySelector('.pcap').textContent+document.querySelector('.ba').getAttribute('cx')+document.querySelector('[data-j=A]').getAttribute('transform')"); time.sleep(1); b=js("return document.querySelector('.pcap').textContent+document.querySelector('.ba').getAttribute('cx')+document.querySelector('[data-j=A]').getAttribute('transform')")
+    f=js("cierra();const m=[];for(const e of EJE){fichaEj(e.id);const x=mira(dlg);if(x&&x.length)m.push([e.id,x])}cierra();return m.slice(0,8)")
+    js("filtrosEj()"); foto('63-filtros'); js("cierra();ef=EF0();pintar();scrollTo(0,0)"); toca('[data-a=emas]'); foto('64-barra'); toca('[data-a=evista][data-k=montar]'); escribe('#snom','Prueba'); foto('65-montar'); js("document.activeElement.blur()"); toca('[data-a=spista]'); time.sleep(1); toca('#pt-go'); time.sleep(2); foto('66-pista'); t=js("return [$('pt-reloj').textContent,$('pt-go').textContent,$('guia').scrollWidth<=$('guia').clientWidth]")
+    toca('#guia .wnav [data-a=ptfin]'); foto('67-notas'); toca('[data-a=nguarda]'); s=js("return JSON.stringify(sesiones)"); foto('68-sesiones'); js("['padel.ejfav','padel.sesiones','padel.sesborr','padel.pista'].forEach(k=>localStorage.removeItem(k));leeEntr()")
+    return {'lista':n,'se_mueve':a!=b,'fichas_mal':f,'reloj':t,'guardada':s,'errs':js('return errs')}
 def liga():
     js("cierra();if(demo)document.querySelector('[data-a=salirdemo]')?.click();xs=[];tab='grupos';pintar()")
     a=jsa(r'''const P=ms=>new Promise(r=>setTimeout(r,ms)),K=s=>document.querySelector(s).click();
@@ -73,7 +80,7 @@ def real():
     a=jsa("const r=await navigator.serviceWorker.getRegistration();return {sw:r&&(r.active||r.installing||{}).state,caches:await caches.keys()}")
     g=jsa("const P=ms=>new Promise(r=>setTimeout(r,ms));tab='grupos';pintar();formCrear();$('g-n').value='Prueba';$('g-yo').value='Prueba';document.querySelector('[data-a=grcrearok]').click();for(let i=0;i<20&&!misGr.length;i++)await P(500);const n=misGr.length;await P(600);await rpc('g_borrarme');guardaSes(null);guardaRecu('');cierra();return {creado:n,errs}")
     return {'sin_conexion':a,'grupos':g}
-for n,f in [('arranque',arranque),('avisos',avisos),('demo',demo),('capturas',capturas),('filtros',filtros),('oscuro',oscuro),("calentar",calentar),("liga",liga),('web_real',real)]: paso(n,f)
+for n,f in [('arranque',arranque),('avisos',avisos),('demo',demo),('capturas',capturas),('filtros',filtros),('oscuro',oscuro),("calentar",calentar),("entrenador",entrenador),("liga",liga),('web_real',real)]: paso(n,f)
 json.dump(R,open(OUT+'/resultado.json','w'),ensure_ascii=False,indent=1)
 try: ped('DELETE',P)
 except Exception: pass

@@ -132,7 +132,19 @@ header h1{min-width:0}
 .wcont{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:480px;width:100%;margin:auto;min-height:0}.wcont p{font-size:19px;font-weight:700;animation:sube .4s both}.wcont button{align-self:flex-start;margin-top:14px}
 .wg{font:800 min(96px,calc(105vw / var(--l,5)))/1.15 Ancha,system-ui;overflow-wrap:anywhere;animation:pop .6s cubic-bezier(.2,1.3,.4,1) both}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
-.wnav{display:flex;justify-content:space-between}.wnav button{width:30%;font-size:20px}
+.wnav{display:flex;justify-content:space-between}.wnav button{width:30%;font-size:20px;padding-inline:4px;white-space:nowrap}
+/* entrenador */
+.pis{display:block;fill:none;stroke-linecap:round;stroke-linejoin:round;--pl:color-mix(in srgb,var(--ink) 45%,var(--card))}.pis .s{fill:color-mix(in srgb,var(--acc) 13%,var(--card))}.pis .l{stroke:var(--pl);stroke-width:.9}.pis .n{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:1.5 2.5}.pis .g{stroke:var(--ink);stroke-width:2.6}.pis .r{stroke:var(--pl);stroke-width:1.6;stroke-dasharray:2 3}
+.pis .z{fill:color-mix(in srgb,var(--ink) 12%,transparent);stroke:var(--ink);stroke-width:.8;stroke-dasharray:3 2.5}.pis .k{fill:var(--ink)}.pis .o{stroke:var(--ink);stroke-width:1.6}.pis .q{stroke:var(--ink);stroke-width:1.4}.pis .c rect{fill:var(--card);stroke:var(--ink);stroke-width:1.3}.pis .c circle{fill:var(--ink)}
+.pis .j circle,.pis .j rect{stroke:var(--ink);stroke-width:1.5}.pis .u>*{fill:var(--acc)}.pis .v>*{fill:var(--card)}.pis .e>*{fill:var(--ink)}.pis text{font:800 9px system-ui;text-anchor:middle}.pis .u text{fill:var(--sobre)}.pis .v text{fill:var(--ink)}.pis .e text{fill:var(--card)}
+.pis .t{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 2.5}.pis .t2{opacity:.35}.pis .b{fill:#e4f222;stroke:#1c1715;stroke-width:1}.pis .so{fill:#000;opacity:.22}.pis .bo{stroke:var(--ink);stroke-width:1.3}
+.pisw{display:flex;flex-direction:column;align-items:center;gap:4px;margin:8px 0}.pisw .pis{height:min(52vh,380px);width:auto;max-width:100%;background:var(--card);border-radius:14px}.pcap{min-height:1.5em;margin:0;font-weight:800;font-size:16px;text-align:center}.pmov{font-size:13px;padding:4px 12px}
+.mini{width:49px;height:92px;flex:none;pointer-events:none}.mini .t{stroke-width:2.2;stroke-dasharray:none}.elist,.slist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.erow,.slist li{background:var(--card);border:1px solid var(--linea);border-radius:18px;padding:8px;display:flex;gap:6px}.slist li{flex-direction:column;padding:10px 10px 10px 12px}
+.erv{flex:1;min-width:0;display:flex;gap:10px;text-align:left;align-items:flex-start;border:0;background:none;padding:0;border-radius:12px;font-weight:500}.erv>span{display:flex;flex-direction:column;gap:3px;min-width:0}.erv b{font-size:16px;line-height:1.2}.eo{font-size:14px;line-height:1.35}.ej{font-size:13px;font-weight:700}.caja>.erv{width:100%;margin-bottom:6px}
+.erb{display:flex;flex-direction:column;gap:6px;flex:none}.erb button{width:44px;padding:0;font-size:20px;line-height:1}.eseg button{flex:1}.slist button:disabled{opacity:.3}.slist .fila{flex-wrap:nowrap;gap:5px}.smin{min-width:54px;text-align:center;font-variant-numeric:tabular-nums}#ebarw:not(:empty){height:56px}
+.eobj,.ejue{background:color-mix(in srgb,var(--acc) 16%,var(--card));border-radius:14px;padding:10px 12px;margin:0 0 10px}.eobj p,.ejue p{margin:2px 0 0}.ejue{background:none;border:2px solid var(--acc);margin-top:12px}
+.edl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}.edl dt{color:var(--mut)}.edl dd{margin:0}#guia details{background:none;border-color:currentColor}.ptc{justify-content:flex-start}.ptc .reloj,.ptc>h2,.ptc>.como{text-align:center;margin-block:0}
+#guia .pis{height:min(42vh,340px)}@media(max-height:700px){#guia .pis{height:34vh}.ptc .reloj{font-size:52px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <main id="vista"></main>
@@ -400,7 +412,7 @@ function vAjustes(){
   <button data-a="instalar">Crear acceso directo</button>`;
 }
 function pintar(){
-  $('vista').innerHTML=(demo?'<div class="aviso"><span>Estás viendo datos de ejemplo.</span><button data-a="salirdemo">Salir</button></div>':'')+({inicio:vInicio,partidos:vPartidos,stats:vStats,palas:vPalas,progreso:vProgreso,gastos:vGastos,ajustes:vAjustes,fisico:vFisico,catalogo:vCatalogo,grupos:vGrupos})[tab]();
+  $('vista').innerHTML=(demo?'<div class="aviso"><span>Estás viendo datos de ejemplo.</span><button data-a="salirdemo">Salir</button></div>':'')+({inicio:vInicio,partidos:vPartidos,stats:vStats,palas:vPalas,progreso:vProgreso,gastos:vGastos,ajustes:vAjustes,fisico:vFisico,catalogo:vCatalogo,grupos:vGrupos,entrenador:vEntrenador})[tab]();
   $('nav').innerHTML=[['inicio','Inicio'],['partidos','Partidos'],['mas','Apuntar'],['stats','Stats'],['fisico','Físico']].map(([k,t])=>`<button ${k==='mas'?'class="mas" data-a="nuevo"':`data-a="tab" data-k="${k}"`} ${(tab===k||k==='inicio'&&!['partidos','stats','fisico'].includes(tab))?'aria-current="page"':''}>${ico(k==='partidos'?'lista':k)}${t}</button>`).join('');
 }
 
@@ -585,7 +597,7 @@ async function tarjetaImagen(id){
 }
 async function exportar(){
   const fotos={};for(const f of [...xs.flatMap(x=>x.fotos),...palas.map(p=>p.foto).filter(Boolean)]){const u=await daFoto(f);if(u)fotos[f]=u}
-  const b=new Blob([JSON.stringify({app:'padel',v:1,partidos:xs,palas,gastos,retos,niveles,cfg,mochila,entrenos,wellness,calent,deseos,fotos})],{type:'application/json'});
+  const b=new Blob([JSON.stringify({app:'padel',v:1,partidos:xs,palas,gastos,retos,niveles,cfg,mochila,entrenos,wellness,calent,deseos,ejfav,sesiones,fotos})],{type:'application/json'});
   abre(`<h2>Copia preparada</h2><p>Guárdala en Archivos.</p><div class="pie"><button class="izq" data-a="cancelar">Cerrar</button><button class="pri" id="enviar">Guardar archivo</button></div>`);$('enviar').onclick=()=>comparte(b,'copia-padel-'+hoy()+'.json');
 }
 const idOk=s=>typeof s==='string'&&/^[a-z0-9]+$/i.test(s);
@@ -610,7 +622,7 @@ $('copia').onchange=async ev=>{
   try{const d=JSON.parse(await ev.target.files[0].text());if(d.app!=='padel'||!Array.isArray(d.partidos)||!d.partidos.every(x=>idOk(x.id)&&/^\d{4}-\d\d-\d\d$/.test(x.fecha)&&Array.isArray(x.fotos)&&x.fotos.every(idOk)&&(!x.pala||idOk(x.pala)))||!(d.palas||[]).every(p=>idOk(p.id)&&(!p.foto||idOk(p.foto))&&(!p.desde||/^\d{4}-\d\d-\d\d$/.test(p.desde)))||!(d.gastos||[]).every(g=>idOk(g.id)&&/^\d{4}-\d\d-\d\d$/.test(g.fecha)&&Number.isFinite(g.importe))||!(d.retos?.propios||[]).every(t=>idOk(t.id)&&Number.isFinite(t.meta)&&Number.isFinite(t.val)))throw 0;
     for(const [k,u] of Object.entries(d.fotos||{}))if(idOk(k)&&String(u).startsWith('data:image/'))await ponFoto(k,u);
     const m=new Map(xs.map(x=>[x.id,x]));d.partidos.forEach(x=>m.set(x.id,limpiaPartido(x)));xs=[...m.values()];
-    const mp=new Map(palas.map(p=>[p.id,p]));(d.palas||[]).forEach(p=>mp.set(p.id,p));palas=[...mp.values()];guardaPalas();const mg=new Map(gastos.map(g=>[g.id,g]));(d.gastos||[]).forEach(g=>mg.set(g.id,g));gastos=[...mg.values()];guardaGastos();importaFase3(d);if(Array.isArray(d.deseos)){deseos=[...new Set([...deseos,...d.deseos.filter(x=>typeof x==='string'&&/^[a-z0-9-]{3,80}$/.test(x))])];guardaDeseos()}if(d.retos&&typeof d.retos==='object'){retos=limpiaRetos(d.retos);guardaRetos()}if(Array.isArray(d.niveles))niveles=d.niveles.filter(n=>n&&esFecha(n.f)&&Number.isFinite(n.v)&&n.v>=0&&n.v<=7);if(Array.isArray(d.mochila))mochila=strs(d.mochila,30);cfg={...cfg,...limpiaCfg(d.cfg)};guardar();pon('padel.niveles',niveles);pon('padel.mochila',mochila);pon('padel.cfg',cfg);tema();pintar();aviso('Copia restaurada')
+    const mp=new Map(palas.map(p=>[p.id,p]));(d.palas||[]).forEach(p=>mp.set(p.id,p));palas=[...mp.values()];guardaPalas();const mg=new Map(gastos.map(g=>[g.id,g]));(d.gastos||[]).forEach(g=>mg.set(g.id,g));gastos=[...mg.values()];guardaGastos();importaFase3(d);importaEntr(d);if(Array.isArray(d.deseos)){deseos=[...new Set([...deseos,...d.deseos.filter(x=>typeof x==='string'&&/^[a-z0-9-]{3,80}$/.test(x))])];guardaDeseos()}if(d.retos&&typeof d.retos==='object'){retos=limpiaRetos(d.retos);guardaRetos()}if(Array.isArray(d.niveles))niveles=d.niveles.filter(n=>n&&esFecha(n.f)&&Number.isFinite(n.v)&&n.v>=0&&n.v<=7);if(Array.isArray(d.mochila))mochila=strs(d.mochila,30);cfg={...cfg,...limpiaCfg(d.cfg)};guardar();pon('padel.niveles',niveles);pon('padel.mochila',mochila);pon('padel.cfg',cfg);tema();pintar();aviso('Copia restaurada')
   }catch(e){aviso('Ese archivo no es una copia válida')}ev.target.value='';
 };
 
@@ -759,7 +771,7 @@ function retoMetas(){abre(`<h2>Metas del mes</h2><p class="mut">Pon 0 para ocult
 function menuInicio(){
   const n=nivelPropio(), r=retosMes(hoy().slice(0,7)), l=logros(), gm=total(todosGastos().filter(g=>g.fecha.startsWith(hoy().slice(0,7)))), m=+hoy().slice(5,7), anio=m===1?+hoy().slice(0,4)-1:+hoy().slice(0,4);
   return `${cfg.well&&!wellness.some(w=>w.fecha===hoy())?'<button class="wbtn" data-a="well"><b>¿Cómo estás hoy?</b><span>Wellness en 20 segundos ›</span></button>':''}${jugados().some(x=>x.fecha.startsWith(String(anio)))?`<button class="wbtn" data-a="wrapped" data-n="${anio}"><b>Tu ${anio} en pista</b><span>${m===12||m===1?'El wrapped ya está listo':'Wrapped provisional, hasta hoy'} ›</span></button>`:''}
-  <div class="menu"><button data-a="tab" data-k="grupos" style="grid-column:1/-1"><span class="mut">Grupos</span><b style="font-size:18px;overflow-wrap:anywhere">${demo||!misGr.length?'Juega con tu gente':esc(misGr.map(g=>g.nombre).join(' · '))}</b></button><button data-a="tab" data-k="progreso"><span class="mut">Nivel propio</span><b>${dec(n.R)}</b></button><button data-a="tab" data-k="progreso"><span class="mut">Retos del mes</span><b>${r.filter(x=>x.v>=x.m).length}/${r.length}</b></button><button data-a="tab" data-k="progreso"><span class="mut">Logros</span><b>${l.filter(x=>x.f).length}/${l.length}</b></button><button data-a="tab" data-k="gastos"><span class="mut">Gasto del mes</span><b>${Math.round(gm)} €</b></button><button data-a="tab" data-k="palas"><span class="mut">Palas</span><b>${palas.filter(p=>!p.retirada).length}</b></button><button data-a="tab" data-k="fisico"><span class="mut">Entrenos del mes</span><b>${entrenos.filter(e=>e.fecha.startsWith(hoy().slice(0,7))).length}</b></button></div>`;
+  <div class="menu"><button data-a="tab" data-k="grupos" style="grid-column:1/-1"><span class="mut">Grupos</span><b style="font-size:18px;overflow-wrap:anywhere">${demo||!misGr.length?'Juega con tu gente':esc(misGr.map(g=>g.nombre).join(' · '))}</b></button><button data-a="tab" data-k="entrenador" style="grid-column:1/-1"><span class="mut">Entrenador</span><b style="font-size:18px">${sesiones.length?sesiones.length+(sesiones.length===1?' sesión montada':' sesiones montadas'):'Ejercicios y sesiones'}</b></button><button data-a="tab" data-k="progreso"><span class="mut">Nivel propio</span><b>${dec(n.R)}</b></button><button data-a="tab" data-k="progreso"><span class="mut">Retos del mes</span><b>${r.filter(x=>x.v>=x.m).length}/${r.length}</b></button><button data-a="tab" data-k="progreso"><span class="mut">Logros</span><b>${l.filter(x=>x.f).length}/${l.length}</b></button><button data-a="tab" data-k="gastos"><span class="mut">Gasto del mes</span><b>${Math.round(gm)} €</b></button><button data-a="tab" data-k="palas"><span class="mut">Palas</span><b>${palas.filter(p=>!p.retirada).length}</b></button><button data-a="tab" data-k="fisico"><span class="mut">Entrenos del mes</span><b>${entrenos.filter(e=>e.fecha.startsWith(hoy().slice(0,7))).length}</b></button></div>`;
 }
 
 /* wrapped */
@@ -1172,6 +1184,7 @@ const INFO={
   forma:['Forma de la pala','Redonda, lágrima o diamante: cambia dónde está el punto en el que la bola sale mejor.','En general, la redonda perdona más y da control; el diamante lleva el peso hacia arriba y ayuda al remate; la lágrima queda en medio.','Orientación general de los fabricantes: depende de cada pala.'],
   balance:['Balance','El punto donde la pala queda en equilibrio, medido desde abajo. Bajo significa peso hacia la mano y alto, peso hacia la punta.','Un balance bajo hace la pala más manejable; uno alto da más inercia al remate y exige más al brazo.','Los cortes de la app son: menos de 255 mm, bajo; de 255 a 265, medio; más de 265, alto.'],
   dureza:['Tacto de la goma','Lo blanda o dura que es la goma de dentro.','La blanda se hunde más y suele notarse más cómoda y con más salida de bola en golpes lentos. La dura responde mejor cuando pegas fuerte.','Orientación general de los fabricantes: cada marca mide a su manera.'],
+  entr:['¿De dónde salen los ejercicios?','Son 60 fichas escritas para esta app con situaciones habituales del pádel. Cada una tiene un objetivo, claves para corregir y formas de hacerla más fácil o más difícil.','Montar entrenamientos con sentido: elige primero el objetivo y después el ejercicio. En «Niños» salen juegos y, en los ejercicios compartidos con adultos, una versión de juego.','Donde hay estudios de partidos o de aprendizaje, la ficha los cita. Apoyan el objetivo, no ese ejercicio concreto: ninguna ficha se ha probado en un ensayo.'],
   perfil:['Perfil','Si la pala está pensada para control, para potencia o para algo intermedio.','Elegir según tu juego: control si construyes el punto, potencia si lo cierras tú.','Es lo que indica la marca o, con asterisco, lo que se deduce de sus notas de potencia y control.']
 };
 const inf=k=>`<button type="button" class="ib" data-a="info" data-k="${k}" aria-expanded="false" aria-label="Qué es y para qué sirve: ${k.startsWith('ej-')?EJ[k.slice(3)][0]:INFO[k][0]}">i</button>`;
@@ -1915,11 +1928,363 @@ setTimeout(()=>{if(misGr.length)sincLiga().catch(()=>{})},1500);
 
 setTimeout(()=>{const m=/^#g=([A-Za-z0-9]{8})$/.exec(location.hash);if(m){history.replaceState(null,'',location.pathname+location.search);if(!misGr.some(g=>g.codigo===m[1].toUpperCase()))formUnir(m[1].toUpperCase());else{tab='grupos';pintar()}}},0);
 
+/* ---------- Entrenador: ejercicios, favoritos, sesiones y modo pista ----------
+   Los ejercicios están en ejercicios-padel.json. Coordenadas de la pista: 100 x 200 (10 x 20 m), red en y = 100. */
+let EJE=null, EJS={}, ejCarga=null, ejErr=false;
+const ejOk=s=>typeof s==='string'&&/^[a-z-]{3,40}$/.test(s);
+const OBJT={tec:'Técnico',tac:'Táctico',fis:'Físico',jue:'Juego'}, NIVT4={1:'Iniciación',2:'Intermedio',3:'Avanzado',4:'Competición'};
+const GOLT={d:'Derecha',r:'Revés',v:'Volea',b:'Bandeja',i:'Víbora',m:'Remate',l:'Globo',s:'Saque',t:'Resto',p:'Salida de pared',x:'Desplazamiento',c:'Control y coordinación'};
+const CART={no:'Sin carro',op:'Carro opcional',si:'Con carro'};
+/* en qué se apoya cada objetivo: [frase, cita, PubMed] */
+const EVI={
+  E1:['En partidos profesionales, casi el 90 % de las bandejas dieron continuidad al punto. El remate plano y el liftado rondaron el 60 % de puntos ganados, y menos cuanto más lejos de la red.','Sánchez-Alcaraz, 2020',32992940],
+  E2:['En 1.527 puntos de profesionales, el 40 % de los errores no forzados llegó en los primeros 4 segundos.','Courel-Ibáñez, 2017',28210348],
+  E3:['En profesionales, el ataque se juega con voleas y golpes altos por el centro, y la defensa con las paredes de la esquina y el globo.','Courel-Ibáñez, 2019',28723819],
+  E4:['En jugadores italianos por debajo de la élite, el 65 % de los puntos vino de errores no forzados del rival y uno de cada cinco saques fue fallo.','Ungureanu, 2022',35886239],
+  E5:['En profesionales masculinos, la dirección de saque preferida fue el cristal: 65 % de los saques.','Mauro, 2026',40632516],
+  E6:['En profesionales, hay bandeja en el 50-60 % de los puntos, una o dos veces por punto.','Martín-Miguel, 2024',39195594],
+  E7:['El análisis de 4.829 puntos profesionales destaca la importancia de dominar la red.','Escudero-Tena, 2024',39322206],
+  E8:['En un estudio muy pequeño de tenis, con 8 niños de unos 8 años, las bolas blandas y la pista reducida mejoraron el control y el acierto de la derecha.','Larson y Guggenheimer, 2013',24149812],
+  E9:['En 16 tenistas de hasta 10 años, bajar la red llevó a un juego más atacante. Con la red más baja de todas, los peloteos se acortaron.','Limpens, 2018',29351506],
+  E10:['En tenis, practicar la derecha con objetivos variados funcionó mejor que repetir siempre el mismo.','Douvis, 2005',16383091],
+  E11:['Tras sacar, los jugadores de más nivel llegaron antes a la posición de ataque que los principiantes.','Ramón-Llin, 2021',34705848],
+  E12:['En 1.534 puntos de menores de élite, los más decisivos fueron 40-40, 30-40, 30-30 y 15-30. Es un estudio aún sin revisar por otros científicos.','Sánchez-Alcaraz, 2026',''],
+  E13:['En profesionales, el 73 % de las bajadas de pared dio continuidad al punto y el 21,5 % lo ganó.','Martín-Miguel, 2024',38400722]
+};
+function cargaEj(){
+  if(EJE||ejCarga)return ejCarga||Promise.resolve();
+  ejErr=false;
+  ejCarga=fetch('ejercicios-padel.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{EJE=d.ej.filter(e=>ejOk(e.id));EJS=Object.fromEntries(EJE.map(e=>[e.id,e]))}).catch(()=>{ejErr=true}).finally(()=>{ejCarga=null});
+  return ejCarga;
+}
+/* datos guardados */
+const limpiaSes=s=>s&&typeof s==='object'&&Array.isArray(s.ej)?{id:idOk(s.id)?s.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),nombre:txt(s.nombre,60),
+  ej:s.ej.filter(x=>x&&ejOk(x.e)).slice(0,40).map(x=>({e:x.e,m:Math.round(numO(x.m,1,90)||10)})),notas:(Array.isArray(s.notas)?s.notas:[]).filter(n=>n&&esFecha(n.f)).slice(-200).map(n=>({f:n.f,v:['bien','regular','mal'].includes(n.v)?n.v:'',t:txt(n.t,600)}))}:null;
+const leeEntr=()=>{const f=lee('padel.ejfav',[]), s=lee('padel.sesiones',[]);ejfav=Array.isArray(f)?f.filter(ejOk):[];sesiones=(Array.isArray(s)?s:[]).map(limpiaSes).filter(Boolean);sesA=limpiaSes(lee('padel.sesborr',null))||sesNueva()};
+const sesNueva=()=>({id:'',nombre:'',ej:[],notas:[]});
+let ejfav=[], sesiones=[], sesA=sesNueva();leeEntr();
+const guardaFav=()=>pon('padel.ejfav',ejfav), guardaSesis=()=>pon('padel.sesiones',sesiones), guardaSesB=()=>pon('padel.sesborr',sesA);
+const sesDe=id=>sesiones.find(s=>s.id===id), ejDe=s=>s.ej.filter(x=>EJS[x.e]||!EJE), minSes=s=>ejDe(s).reduce((t,x)=>t+x.m,0), nEj=n=>n+(n===1?' ejercicio':' ejercicios');
+
+/* ---- pista animada ---- */
+function compEj(e){
+  if(e._s)return e._s;
+  const ini={};e.p.replace(/([A-E])([\d.]+),([\d.]+)/g,(_,k,x,y)=>{ini[k]=[+x,+y]});
+  const mano=p=>[p[0]+5,p[1]+(p[1]>100?-5:5)], lej=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  let pos=ini, bola=null, S=[];
+  for(const s of e.z.split(' / ')){
+    const lab=/"([^"]*)"/.exec(s)?.[1]||'', [ac,mv='']=s.replace(/"[^"]*"/,'').split('+'), pa={...pos};
+    mv.replace(/([A-E]) ([\d.]+),([\d.]+)/g,(_,k,x,y)=>{pa[k]=[+x,+y]});
+    const m=/^(\^?)([nhbwp]) ?(\S*)/.exec(ac.trim()), t=m[2], alto=!!m[1];
+    let de=bola, a=bola;
+    if(t==='n'){de=mano(pos[m[3]]);a=mano(pa[m[3]])}else if(t==='h')a=mano(pa[m[3]]);else if(t!=='p')a=m[3].split(',').map(Number);
+    let d=t==='n'?500:t==='p'?+m[3]:Math.max(280,lej(de,a)/(alto?70:100)*1000);
+    for(const k in pa)d=Math.max(d,lej(pos[k],pa[k])/70*1000);
+    S.push({d,de,a,alto,po:pos,pa,lab,t});pos=pa;bola=a;
+  }
+  /* que dé tiempo a leer cada rótulo */
+  for(let i=0;i<S.length;i++)if(S[i].lab){let j=i+1;while(j<S.length&&!S[j].lab)j++;const T=S.slice(i,j).reduce((t,s)=>t+s.d,0), min=900+S[i].lab.length*35;if(T<min)S.slice(i,j).forEach(s=>s.d*=min/T)}
+  S.push({d:900,de:bola,a:bola,po:pos,pa:pos,lab:'',t:'p',mant:1},{d:700,de:null,a:null,po:pos,pa:ini,lab:'',t:'p'});
+  let t=0;for(const s of S){s.i=t;t+=s.d}
+  return e._s={S,ini,T:t};
+}
+const marcasP=e=>(e.m||'').split(';').map(m=>{const [t,v='']=m.trim().split(' '), n=v.split(',').map(Number);
+  if(t==='zona')return `<rect class="z" x="${n[0]}" y="${n[1]}" width="${n[2]}" height="${n[3]}"/>`;
+  if(t==='cono')return `<path class="k" d="M${n[0]} ${n[1]-4}l3 6h-6z"/>`;
+  if(t==='aro')return `<circle class="o" cx="${n[0]}" cy="${n[1]}" r="5"/>`;
+  if(t==='torre')return `<path class="k" d="M${n[0]} ${n[1]-8}l2.500 5h-5zM${n[0]} ${n[1]-4}l3.500 7h-7z"/>`;
+  if(t==='carro')return `<g class="c"><rect x="${n[0]-5}" y="${n[1]-4}" width="10" height="8" rx="1.5"/><circle cx="${n[0]-2}" cy="${n[1]}" r="1.500"/><circle cx="${n[0]+2}" cy="${n[1]}" r="1.500"/></g>`;
+  if(t==='bolas')return [[-4,-2],[0,-3],[4,-1],[-2,2],[3,3]].map(p=>`<circle class="b" cx="${n[0]+p[0]}" cy="${n[1]+p[1]}" r="2.200"/>`).join('');
+  if(t==='cuerda')return n.length===4?`<path class="q" d="M${n[0]} ${n[1]}L${n[2]} ${n[3]}"/>`:'<path class="q" data-q="1"/>';return ''}).join('');
+const SUELOP='<rect class="s" x="0" y="0" width="100" height="200"/>', LINP='<path class="l" d="M0 30.500h100M0 169.500h100M50 30.500v139"/><path class="g" d="M0 40V0h100v40M0 160v40h100v-40"/><path class="r" d="M0 40v120M100 40v120"/><path class="n" d="M-3 100h106"/>';
+const jugP=(k,p,x=1)=>`<g class="j ${k==='E'?'e':'AB'.includes(k)?'u':'v'}" data-j="${k}" transform="translate(${p[0]} ${p[1]})">${k==='E'?'<rect x="-6" y="-6" width="12" height="12" rx="3"/>':'<circle r="'+(x?6.5:9)+'"/>'}${x?`<text y="3.200">${k}</text>`:''}</g>`;
+/* miniatura fija: posiciones de salida y primeros vuelos de la bola */
+function pistaMini(e){
+  const c=compEj(e), v=[];let n=0;for(const s of c.S){if(s.t==='p'||!s.a)continue;if(s.t==='n'){if(v.length&&n>=2)break;v.push(`M${s.a[0]} ${s.a[1]}`)}else{if(++n>4)break;v.push(`L${s.a[0]} ${s.a[1]}`)}}
+  return `<svg class="pis mini" viewBox="-6 -6 112 212" aria-hidden="true">${SUELOP}${marcasP(e).replace('<path class="q" data-q="1"/>',c.ini.B?`<path class="q" d="M${c.ini.A}L${c.ini.B}"/>`:'')}${LINP}<path class="t" d="${v.join('')}"/>${Object.entries(c.ini).map(([k,p])=>jugP(k,p,0)).join('')}</svg>`;
+}
+const pistaViva=e=>`<div class="pisw"><svg class="pis" data-viva="${e.id}" viewBox="-6 -6 112 212" role="img" aria-label="Pista vista desde arriba. ${esc(e.n)}">${SUELOP}${marcasP(e)}${LINP}<path class="t t2"/><path class="t t1"/><circle class="bo" r="5"/>${Object.entries(compEj(e).ini).map(([k,p])=>jugP(k,p)).join('')}<ellipse class="so" rx="2.600" ry="2"/><circle class="b ba" r="2.800"/></svg><p class="pcap" aria-hidden="true"></p><button type="button" class="pmov" data-a="emov">${quieto()?'Siguiente paso ›':'Parar'}</button></div>`;
+function pintaPis(s,ms){
+  const e=EJS[s.dataset.viva];if(!e)return;const {S,T}=compEj(e), q=x=>s.querySelector(x);let t=ms%T, i=S.findIndex(x=>t<x.i+x.d);if(i<0)i=S.length-1;
+  const g=S[i], u=Math.min(1,(t-g.i)/g.d), k=(1-Math.cos(Math.PI*u))/2, P={};
+  for(const j in g.pa){P[j]=[0,1].map(n=>r1(g.po[j][n]+(g.pa[j][n]-g.po[j][n])*k));q(`[data-j="${j}"]`).setAttribute('transform',`translate(${P[j][0]} ${P[j][1]})`)}
+  const cu=q('[data-q]');if(cu&&P.B)cu.setAttribute('d',`M${P.A}L${P.B}`);
+  const ba=q('.ba'), so=q('.so'), bo=q('.bo'), t1=q('.t1'), t2=q('.t2'), hay=!!g.a;
+  for(const x of [ba,so])x.style.display=hay?'':'none';
+  if(hay){const v=g.t==='n'?k:u, x=r1(g.de[0]+(g.a[0]-g.de[0])*v), y=r1(g.de[1]+(g.a[1]-g.de[1])*v), z=['n','p'].includes(g.t)?0:Math.sin(Math.PI*u)*(g.alto?1:.25);
+    ba.setAttribute('cx',x);ba.setAttribute('cy',r1(y-z*7));ba.setAttribute('r',r1(2.8+z*2.6));so.setAttribute('cx',x);so.setAttribute('cy',y+1);
+    const vu=['h','b','w'].includes(g.t);t1.setAttribute('d',vu?`M${g.de}L${x} ${y}`:'')}else t1.setAttribute('d','');
+  const pr=S[i-1], de=pr&&['h','b','w'].includes(pr.t);t2.setAttribute('d',de&&hay&&g.t!=='n'?`M${pr.de}L${pr.a}`:'');
+  const bote=pr&&(pr.t==='b'||pr.t==='w')&&t-g.i<420;bo.style.display=bote?'':'none';if(bote){bo.setAttribute('cx',pr.a[0]);bo.setAttribute('cy',pr.a[1]);bo.setAttribute('r',r1(3+(t-g.i)/420*6));bo.style.opacity=r1(1-(t-g.i)/420)}
+  let j=i;while(j>=0&&!S[j].lab)j--;const l=g.a||i<S.length-1?(j>=0?S[j].lab:''):'', c=s.nextElementSibling;if(c&&c.textContent!==l)c.textContent=l;
+}
+let pisV=0;
+function animaP(){
+  const l=[...document.querySelectorAll('svg.pis[data-viva]')];l.forEach(s=>{if(s._m==null){s._m=0;s._q=quieto();pintaPis(s,quieto()?finPaso(s,0):0)}});
+  if(pisV||!l.some(s=>!s._q))return;let ant=0;
+  const paso=ms=>{const v=[...document.querySelectorAll('svg.pis[data-viva]')].filter(s=>!s._q);if(!v.length){pisV=0;return}
+    const d=ant?Math.min(100,ms-ant):0;if(!ant||d>=28){ant=ms;v.forEach(s=>{s._m+=d;pintaPis(s,s._m)})}pisV=requestAnimationFrame(paso)};
+  pisV=requestAnimationFrame(paso);
+}
+/* con «reducir movimiento» no se anima: se avanza paso a paso */
+function finPaso(s,ms){const {S,T}=compEj(EJS[s.dataset.viva]), t=ms%T, g=S.find(x=>x.t!=='n'&&!x.mant&&t<x.i+x.d-2);s._m=g?g.i+g.d-1:0;return s._m}
+function muevePis(b){
+  const s=b.closest('.pisw').querySelector('svg');
+  if(quieto()){pintaPis(s,finPaso(s,s._m+2));return}
+  s._q=!s._q;b.textContent=s._q?'Mover':'Parar';if(!s._q)animaP();
+}
+
+/* ---- lista y filtros ---- */
+const ES=e=>({nino:e.e.includes(4)||e.e.includes(8),adulto:e.e.includes(18)});
+const JUGF=[['1','1'],['2','2'],['3','3'],['4','4'],['5','5 o más']];
+const FAE={
+  e:['Edad',e=>[...new Set(e.e.map(x=>x>=13?'13':String(x)))],()=>[['4','4 a 7 años'],['8','8 a 12 años'],['13','Desde 13 años']]],
+  v:['Nivel',e=>e.v.map(String),()=>Object.entries(NIVT4)],
+  t:['Objetivo',e=>e.t,()=>Object.entries(OBJT)],
+  g:['Golpe o contenido',e=>e.g,()=>Object.entries(GOLT)],
+  a:['Jugadores',e=>JUGF.map(j=>j[0]).filter(n=>+n===5?e.a[1]>=5:e.a[0]<=+n&&e.a[1]>=+n),()=>JUGF],
+  w:['Material',e=>matDe(e).length?matDe(e):['nada'],()=>[['nada','Solo palas y bolas'],...[...new Set((EJE||[]).flatMap(matDe))].sort().map(x=>[x,x[0].toUpperCase()+x.slice(1)])]],
+  c:['Carro de bolas',e=>e.c==='op'?['si','no']:[e.c],()=>[['no','No tengo carro'],['si','Tengo carro']]]
+};
+const matDe=e=>e.w.filter(x=>x!=='carro');
+const EF0=()=>({q:'',para:'',fav:false,...Object.fromEntries(Object.keys(FAE).map(k=>[k,[]]))});
+let ef=EF0(), entV='lista', ejAtras=null;
+const sinT=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const nEF=()=>Object.keys(FAE).reduce((n,k)=>n+ef[k].length,0);
+function ejLista(salvo){
+  const q=sinT(ef.q.trim()).split(/\s+/).filter(Boolean);
+  return (EJE||[]).filter(e=>{
+    if(ef.para&&!ES(e)[ef.para]||ef.fav&&!ejfav.includes(e.id))return false;
+    if(q.length){const t=e._t??=sinT([e.n,e.o,e.j||'',...e.g.map(g=>GOLT[g]),...e.t.map(t=>OBJT[t]),...e.w].join(' '));if(!q.every(p=>t.includes(p)))return false}
+    return Object.entries(FAE).every(([k,[,val]])=>k===salvo||!ef[k].length||val(e).some(v=>ef[k].includes(v)));
+  });
+}
+const jugT=e=>e.a[0]===e.a[1]?e.a[0]+' jugadores':e.a[0]+' a '+e.a[1]+' jugadores';
+const quien=e=>{const s=ES(e);return s.nino&&s.adulto?'Niños y adultos':s.nino?'Niños':'Adultos'};
+const edadT=e=>e.e.includes(18)?(e.e.includes(8)?'desde 8 años':'desde 13 años'):e.e.includes(8)&&e.e.includes(4)?'de 4 a 12 años':e.e.includes(8)?'de 8 a 12 años':'de 4 a 7 años';
+const nivT4=e=>e.v.length===4?'Todos':e.v.map(v=>NIVT4[v]).join(', ');
+const tipoT=e=>e.t.map((t,i)=>(i?i===e.t.length-1?' y ':', ':'')+(i?OBJT[t].toLowerCase():OBJT[t])).join('');
+const juegoT=e=>(/«([^»]+)»/.exec(e.j||'')||[])[1]||'';
+function filaEj(e){
+  const f=ejfav.includes(e.id), n=sesA.ej.some(x=>x.e===e.id);
+  return `<li class="erow"><button class="erv" data-a="ever" data-k="${e.id}">${pistaMini(e)}<span><b>${esc(e.n)}</b><span class="eo">${esc(e.o)}</span>${ef.para==='nino'&&e.j?`<span class="ej">En juego: «${esc(juegoT(e))}»</span>`:''}<span class="mut">${tipoT(e)} · ${e.k} min · ${jugT(e)}${ef.para?'':' · '+quien(e)}</span></span></button>
+  <div class="erb"><button data-a="efav" data-k="${e.id}" aria-pressed="${f}" aria-label="Favorito: ${esc(e.n)}">${f?'♥':'♡'}</button><button data-a="emas" data-k="${e.id}" aria-label="Añadir a la sesión: ${esc(e.n)}">${n?'✓':'+'}</button></div></li>`;
+}
+function rejEj(){
+  if(!EJE)return ejErr?'<section class="caja"><p>No he podido cargar los ejercicios. Comprueba la conexión.</p><button data-a="ereint">Reintentar</button></section>':'<p class="mut" role="status">Cargando ejercicios…</p>';
+  const l=ejLista(), ul=x=>`<ul class="elist">${x.map(filaEj).join('')}</ul>`;
+  if(!l.length)return `<section class="caja"><p>${ef.fav&&!ejfav.length?'Aún no tienes favoritos. Toca el corazón de un ejercicio para guardarlo.':'Ningún ejercicio cumple todo lo que has marcado.'}</p><button data-a="eftodo">Quitar filtros</button></section>`;
+  if(ef.para!=='nino')return ul(l);
+  const s=l.filter(e=>!ES(e).adulto), c=l.filter(e=>ES(e).adulto);
+  return (s.length?`<h3>Juegos solo para niños (${s.length})</h3>${ul(s)}`:'')+(c.length?`<h3>También para adultos, con versión de juego (${c.length})</h3>${ul(c)}`:'');
+}
+const resumenSes=s=>`${nEj(ejDe(s).length)} · ${minSes(s)} min`;
+const barraSes=()=>sesA.ej.length&&entV==='lista'?`<div class="cbar"><span>${resumenSes(sesA)}</span><button class="pri" data-a="evista" data-k="montar">Ver sesión</button></div>`:'';
+const cuentaEj=()=>EJE?nEj(ejLista().length):'';
+const favT=()=>'♥ Favoritos'+(ejfav.length?` (${ejfav.length})`:''), filT=()=>'Filtros'+(nEF()?` (${nEF()})`:'');
+function refrescaEj(){
+  const g=$('elista');if(!g)return;g.innerHTML=rejEj();$('ecount').textContent=cuentaEj();$('ebarw').innerHTML=barraSes();
+  document.querySelector('[data-a="efiltros"]').textContent=filT();
+  const f=document.querySelector('[data-a="esolofav"]');f.setAttribute('aria-pressed',ef.fav);f.textContent=favT();
+  document.querySelectorAll('[data-a="epara"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===ef.para));
+}
+function vEntrenador(){
+  if(!EJE&&!ejErr)cargaEj().then(()=>{if(tab==='entrenador')pintar()});
+  const mo=entV==='montar', cab=`<header><div class="fila"><button class="gear" data-a="${mo?'evista':'tab'}" data-k="${mo?'lista':'inicio'}" aria-label="Volver">‹</button><h1>${mo?(sesA.id?'Editar sesión':'Nueva sesión'):'Entrenador'}</h1></div></header>`;
+  if(mo)return cab+vMontar();
+  const seg=`<div class="seg eseg" role="group" aria-label="Sección"><button data-a="evista" data-k="lista" aria-pressed="${entV==='lista'}">Ejercicios</button><button data-a="evista" data-k="sesiones" aria-pressed="${entV==='sesiones'}">Mis sesiones${sesiones.length?` (${sesiones.length})`:''}</button></div>`;
+  if(entV==='sesiones')return cab+seg+vSesiones();
+  return `${cab}${seg}
+  <label class="cbusca" style="margin:0"><span class="sr">Buscar ejercicio</span><input id="eq" type="search" enterkeyhint="search" placeholder="Busca: globo, volea, conos…" value="${esc(ef.q)}" autocomplete="off"></label>
+  <div class="seg eseg" role="group" aria-label="Para quién">${[['','Todos'],['nino','Niños'],['adulto','Adultos']].map(([k,t])=>`<button data-a="epara" data-k="${k}" aria-pressed="${ef.para===k}">${t}</button>`).join('')}</div>
+  <div class="ctools" style="margin:0"><button data-a="efiltros">${filT()}</button><button data-a="esolofav" aria-pressed="${ef.fav}">${favT()}</button></div>
+  <div><div class="iw"><b id="ecount" role="status">${cuentaEj()}</b>${inf('entr')}</div></div>
+  <div id="elista">${rejEj()}</div><div id="ebarw">${barraSes()}</div>`;
+}
+/* el número de cada opción es lo que saldría al tocarla con el resto de filtros puestos */
+function cuerpoEF(){
+  return Object.entries(FAE).map(([k,[t,val,ops]])=>{const m={};ejLista(k).forEach(e=>val(e).forEach(v=>m[v]=(m[v]||0)+1));
+    return `<h3>${t}</h3><div class="chips" role="group" aria-label="${t}">${ops().map(([v,l])=>{const on=ef[k].includes(v), n=m[v]||0;return `<button data-a="efil" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}" ${n||on?'':'disabled'}>${esc(l)} <small>${n}</small></button>`}).join('')}</div>`}).join('');
+}
+const verEF=()=>{const n=ejLista().length;return n?'Ver '+nEj(n):'Ninguno coincide'};
+function filtrosEj(){if(!EJE)return;abre(`<h2>Filtros</h2><p class="mut">Puedes marcar varias opciones de cada grupo.</p><div id="efcuerpo">${cuerpoEF()}</div><div class="pie"><button data-a="efborra" id="efq" ${nEF()?'':'disabled'}>Quitar todos</button><button class="pri" data-a="efver" id="efver">${verEF()}</button></div>`)}
+function refrescaEF(k,v){refrescaEj();const z=$('efcuerpo');if(!z)return;z.innerHTML=cuerpoEF();$('efver').textContent=verEF();$('efq').disabled=!nEF();if(k)[...z.querySelectorAll('button')].find(b=>b.dataset.k===k&&b.dataset.v===v)?.focus({preventScroll:true})}
+
+/* ---- ficha ---- */
+const listaT=l=>l.map(x=>`<li>${esc(x)}</li>`).join('');
+const cuerpoEj=e=>`${e.u?`<h3>Puntuación</h3><p>${esc(e.u)}</p>`:''}<h3>Claves para corregir</h3><ul class="pasos">${listaT(e.q)}</ul><h3>Errores típicos</h3><ul class="pasos">${listaT(e.x)}</ul>
+  <h3>Ajustar la dificultad</h3><p><b>Más fácil.</b> ${esc(e.f)}</p><p><b>Más difícil.</b> ${esc(e.d)}</p>`;
+const versionJ=e=>e.j?`<div class="ejue"><b>Versión para niños</b><p>${esc(e.j)}</p></div>`:'';
+function fichaEj(id){
+  const e=EJS[id];if(!e)return;const f=ejfav.includes(id), nj=ef.para==='nino';
+  const filas=[['Para',`${quien(e)}, ${edadT(e)}`],['Tipo',tipoT(e)],['Nivel',nivT4(e)],['Trabaja',e.g.map(g=>GOLT[g]).join(', ')],['Jugadores',jugT(e)],['Duración',e.k+' min'],['Material',matDe(e).join(', ')||'Solo palas y bolas'],['Carro de bolas',CART[e.c]]];
+  const ev=(e.y||[]).filter(y=>EVI[y]);
+  abre(`<h2>${esc(e.n)}</h2><div class="eobj"><b>Objetivo</b><p>${esc(e.o)}</p></div>${pistaViva(e)}${compEj(e).ini.E?`<p class="mut" style="text-align:center">E es el entrenador</p>`:""}
+  ${nj?versionJ(e):''}<h3>Cómo se hace</h3><ol class="pasos">${listaT(e.h)}</ol>${nj?'':versionJ(e)}
+  <h3>Datos</h3><dl class="edl">${filas.map(([t,v])=>`<dt>${t}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${cuerpoEj(e)}
+  ${ev.length?`<details><summary>¿Por qué entrenar esto?</summary>${ev.map(y=>{const [t,c,n]=EVI[y];return `<p>${t} <span class="mut">${c}${n?` · <a href="https://pubmed.ncbi.nlm.nih.gov/${n}/" target="_blank" rel="noopener">PubMed ↗</a>`:''}</span></p>`}).join('')}<p class="mut">Los estudios apoyan el objetivo. El ejercicio concreto es una propuesta de esta app.</p></details>`:''}
+  <div class="pie">${ejAtras?'<button data-a="eatras">‹ Volver</button>':'<button data-a="cancelar">Cerrar</button>'}<button data-a="efav" data-k="${id}" data-t="1" aria-pressed="${f}">${f?'♥':'♡'} Favorito</button><button class="pri" data-a="emas" data-k="${id}" data-t="1">${sesA.ej.some(x=>x.e===id)?'✓ En la sesión':'Añadir a sesión'}</button></div>`);
+  animaP();
+}
+
+/* ---- sesiones ---- */
+function vMontar(){
+  if(!EJE)return rejEj();
+  const l=sesA.ej;
+  return `<label style="margin:0">Nombre<input id="snom" maxlength="60" placeholder="Ej.: Globo y red, nivel intermedio" value="${esc(sesA.nombre)}" autocomplete="off"></label>
+  <div class="fila"><b class="crece" id="stot" role="status">${l.length?resumenSes(sesA):'Todavía sin ejercicios'}</b><button data-a="evista" data-k="lista">+ Ejercicios</button></div>
+  ${l.length?`<ol class="slist">${l.map((x,i)=>{const n=EJS[x.e]?esc(EJS[x.e].n):'Ejercicio retirado';return `<li><div class="fila"><b class="crece">${i+1}. ${n}</b><button class="gear" data-a="squita" data-n="${i}" aria-label="Quitar ${n}">×</button></div>
+   <div class="fila"><button class="gear" data-a="smueve" data-n="${i}" data-k="-1" aria-label="Subir ${n}" ${i?'':'disabled'}>↑</button><button class="gear" data-a="smueve" data-n="${i}" data-k="1" aria-label="Bajar ${n}" ${i<l.length-1?'':'disabled'}>↓</button><span class="crece"></span><button class="gear" data-a="smin" data-n="${i}" data-k="-1" aria-label="Un minuto menos">−</button><b class="smin">${x.m} min</b><button class="gear" data-a="smin" data-n="${i}" data-k="1" aria-label="Un minuto más">+</button></div></li>`}).join('')}</ol>
+  <p class="mut">El tiempo es solo de ejercicio. Cuenta aparte el calentamiento, las explicaciones y recoger bolas.</p>
+  <div class="acciones"><button class="pri" data-a="sguarda">Guardar</button><button data-a="spista">Guardar y empezar</button><button data-a="svacia">${sesA.id?'Descartar cambios':'Vaciar'}</button></div>`
+   :'<section class="caja"><p>Toca «+ Ejercicios» y añade los que quieras con el botón +. Puedes filtrar o usar tus favoritos.</p></section>'}`;
+}
+function vSesiones(){
+  return `<button class="pri" data-a="snueva">${sesA.ej.length?'Seguir con la sesión a medias':'Montar una sesión'}</button>
+  ${sesiones.length?[...sesiones].reverse().map(s=>{const u=s.notas.at(-1);return `<section class="caja"><button class="erv" data-a="sver" data-id="${s.id}"><span><b>${esc(s.nombre)}</b><span class="mut">${resumenSes(s)}${u?` · última nota, ${larga(u.f)}`:''}</span></span></button><div class="fila"><button class="pri crece" data-a="sempieza" data-id="${s.id}">Empezar</button><button data-a="scomparte" data-id="${s.id}">Compartir</button></div></section>`}).join('')
+   :'<section class="caja"><p>Aquí se guardan tus sesiones para repetirlas, compartirlas y apuntar cómo fueron.</p></section>'}
+  <button data-a="spegar">Pegar una sesión que me han pasado</button>`;
+}
+const VAL={bien:'Fue bien',regular:'Regular',mal:'No funcionó'};
+function fichaSes(id){
+  const s=sesDe(id);if(!s)return;ejAtras=null;
+  abre(`<h2>${esc(s.nombre)}</h2><p class="mut">${resumenSes(s)}</p><ol class="slist">${ejDe(s).map(x=>{const e=EJS[x.e];return e?`<li><button class="erv" data-a="everdes" data-k="${e.id}" data-id="${id}"><span><b>${esc(e.n)}</b><span class="eo">${esc(e.o)}</span><span class="mut">${x.m} min${e.w.length?' · '+esc(e.w.join(', ')):''}</span></span></button></li>`:''}).join('')}</ol>
+  ${s.notas.length?`<h3>Notas</h3>${[...s.notas].reverse().slice(0,20).map(n=>`<p><b>${larga(n.f)}</b>${n.v?' · '+VAL[n.v]:''}${n.t?`<br>${esc(n.t)}`:''}</p>`).join('')}`:''}
+  <div class="acciones"><button class="pri" data-a="sempieza" data-id="${id}">Empezar en pista</button><button data-a="seditar" data-id="${id}">Editar</button><button data-a="scomparte" data-id="${id}">Compartir</button><button data-a="sduplica" data-id="${id}">Duplicar</button><button data-a="sborra" data-id="${id}">Borrar</button></div>
+  <div class="pie"><button data-a="cancelar">Cerrar</button></div>`);
+}
+function guardaSesion(){
+  if(!sesA.ej.length){aviso('Añade al menos un ejercicio');return null}
+  const s=limpiaSes({...sesA,nombre:sesA.nombre.trim()||'Sesión del '+larga(hoy())}), i=sesiones.findIndex(x=>x.id===s.id);
+  if(i<0)sesiones.push(s);else sesiones[i]={...s,notas:sesiones[i].notas};
+  guardaSesis();sesA=sesNueva();guardaSesB();return s.id;
+}
+/* compartir: texto para WhatsApp y enlace que abre la sesión en la app. Las notas no salen */
+const codSes=s=>b64(JSON.stringify([1,s.nombre,ejDe(s).map(x=>[x.e,x.m])]));
+function textoSes(s){
+  const l=ejDe(s), mat=[...new Set(l.flatMap(x=>EJS[x.e].w))];
+  return `${s.nombre} (${minSes(s)} min)\n\n${l.map((x,i)=>`${i+1}. ${EJS[x.e].n} (${x.m} min)\n${EJS[x.e].o}`).join('\n\n')}${mat.length?'\n\nMaterial: '+mat.join(', '):''}\n\nCon dibujos y explicación: ${location.origin+location.pathname}#s=${codSes(s)}`;
+}
+async function comparteSes(id){
+  const s=sesDe(id);if(!s||!EJE)return;const t=textoSes(s);
+  if(navigator.share){try{await navigator.share({title:s.nombre,text:t});return}catch(e){if(e.name==='AbortError')return}}
+  copia(t);
+}
+let sesRec=null;
+async function recibeSes(c){
+  let s;try{const j=JSON.parse(deb64(c));if(j[0]!==1)throw 0;s=limpiaSes({nombre:txt(j[1],60)||'Sesión recibida',ej:j[2].map(x=>({e:x[0],m:x[1]}))})}catch(e){return aviso('Ese enlace de sesión no es válido')}
+  await cargaEj();if(!EJE)return aviso('No he podido cargar los ejercicios');s.ej=s.ej.filter(x=>EJS[x.e]);if(!s.ej.length)return aviso('Ese enlace de sesión no es válido');
+  const safari=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone;
+  sesRec=s;abre(`<h2>Te han pasado una sesión</h2><p><b>${esc(s.nombre)}</b> · ${minSes(s)} min</p><ol class="pasos">${s.ej.map(x=>`<li>${esc(EJS[x.e].n)} (${x.m} min)</li>`).join('')}</ol>${safari?'<p class="mut">Si usas la app desde la pantalla de inicio, copia el enlace y pégalo allí (Entrenador → Mis sesiones → Pegar sesión): Safari y la app guardan los datos por separado.</p>':''}<div class="pie"><button data-a="cancelar">Ahora no</button><button class="pri" data-a="srec">Guardarla en mis sesiones</button></div>`);
+}
+setTimeout(()=>{const m=/^#s=([A-Za-z0-9_-]+)$/.exec(location.hash);if(m){history.replaceState(null,'',location.pathname+location.search);recibeSes(m[1])}},0);
+async function pegaSes(){
+  let t='';try{t=await navigator.clipboard.readText()}catch(e){}
+  const m=/#s=([A-Za-z0-9_-]+)/.exec(t);if(m)return recibeSes(m[1]);
+  abre(`<h2>Pegar sesión</h2><label>Mensaje o enlace que te han pasado<textarea id="spegado" rows="4"></textarea></label><div class="pie"><button data-a="cancelar">Cancelar</button><button class="pri" data-a="spegado">Abrir</button></div>`);
+}
+
+/* ---- modo pista ---- */
+let PT=null;
+async function empiezaSes(id){
+  const s=sesDe(id);if(!s||PT)return;await cargaEj();if(!EJE)return aviso('No he podido cargar los ejercicios');
+  const L=ejDe(s);if(!L.length)return aviso('Esta sesión no tiene ejercicios');if(dlg.open)cierra();
+  const g=lee('padel.pista',null), i=!demo&&g&&g.s===id&&g.f===hoy()&&g.i>0&&g.i<L.length?g.i:0;
+  PT={id,L,i,resta:L[i].m*60,fin:0,anda:false};$('guia').hidden=false;document.body.style.overflow='hidden';
+  luzPT();PT.int=setInterval(tickPT,250);pintaPT();if(i)aviso('Sigues por el ejercicio '+(i+1));
+}
+/* pantalla encendida; el móvil la suelta al salir de la app, así que se vuelve a pedir al regresar */
+function luzPT(){try{navigator.wakeLock?.request('screen').then(l=>{if(PT)PT.luz=l;else l.release()}).catch(()=>{})}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(PT&&!document.hidden)luzPT()});
+function irPT(i){PT.i=i;PT.resta=PT.L[i].m*60;PT.anda=false;pon('padel.pista',{s:PT.id,i,f:hoy()});pintaPT();$('guia').scrollTop=0}
+/* al acabar el tiempo pita y espera: el entrenador decide cuándo se pasa al siguiente */
+function tickPT(){if(!PT||!PT.anda)return;const r=Math.max(0,Math.ceil((PT.fin-Date.now())/1000));if(r!==PT.resta){PT.resta=r;relojPT()}if(r===0){PT.anda=false;pita();setTimeout(pita,450);relojPT()}}
+function relojPT(){const x=$('pt-reloj');if(!x)return;x.textContent=PT.resta?mmss(PT.resta):'¡Tiempo!';$('pt-go').textContent=PT.anda?'Pausa':!PT.resta?'+1 min':PT.resta<PT.L[PT.i].m*60?'Seguir':'Empezar'}
+function pintaPT(){
+  const x=PT.L[PT.i], e=EJS[x.e], sig=PT.L[PT.i+1], es=sig&&EJS[sig.e];
+  $('guia').innerHTML=`<div class="fila"><span class="fase">${tipoT(e)}</span><span class="crece" style="text-align:right">${PT.i+1} de ${PT.L.length}</span><button class="gear" data-a="ptfin" data-k="x" aria-label="Terminar la sesión">×</button></div>
+  <div class="wbarras">${PT.L.map((_,k)=>`<i class="${k<=PT.i?'on':''}"></i>`).join('')}</div>
+  <div class="gcont ptc"><h2>${esc(e.n)}</h2><div class="reloj" id="pt-reloj" role="timer"></div><p class="como">${esc(e.o)}</p>${pistaViva(e)}<ol class="pasos">${listaT(e.h)}</ol>${versionJ(e)}
+  <details><summary>Claves, errores y dificultad</summary>${cuerpoEj(e)}</details>${es?`<p class="tenue">Después: ${esc(es.n)}${es.w.length?' (prepara: '+esc(es.w.join(', '))+')':''}</p>`:''}</div>
+  <div class="wnav"><button data-a="ptpaso" data-n="-1" aria-label="Anterior" ${PT.i?'':'disabled'}>‹</button><button data-a="ptgo" id="pt-go"></button><button data-a="${sig?'ptpaso':'ptfin'}" data-n="1" aria-label="${sig?'Siguiente':'Terminar'}">${sig?'›':'✓'}</button></div>`;relojPT();animaP();
+}
+function goPT(){
+  if(PT.anda){PT.resta=Math.max(1,Math.ceil((PT.fin-Date.now())/1000));PT.anda=false}
+  else{if(!PT.resta)PT.resta=60;PT.fin=Date.now()+PT.resta*1000;PT.anda=true;pita()}relojPT();
+}
+let notaS=null;
+function finPT(){
+  const id=PT.id, algo=PT.i>0||PT.resta<PT.L[0].m*60;clearInterval(PT.int);try{PT.luz?.release()}catch(e){}PT=null;$('guia').hidden=true;$('guia').innerHTML='';document.body.style.overflow='';
+  pon('padel.pista',null);entV='sesiones';tab='entrenador';pintar();if(!algo)return;notaS={id,v:''};
+  abre(`<h2>¿Cómo ha ido?</h2><div class="chips" role="group" aria-label="Valoración">${Object.entries(VAL).map(([k,t])=>`<button data-a="nval" data-k="${k}" aria-pressed="false">${t}</button>`).join('')}</div><label>Notas (opcional)<textarea id="ntxt" rows="4" maxlength="600" placeholder="Qué repetir, qué cambiar, qué ejercicio se quedó corto"></textarea></label><p class="mut">No escribas nombres ni datos de alumnos.</p><div class="pie"><button data-a="cancelar">No apuntar</button><button class="pri" data-a="nguarda">Guardar</button></div>`);
+}
+
+function importaEntr(d){
+  if(Array.isArray(d.ejfav)){ejfav=[...new Set([...ejfav,...d.ejfav.filter(ejOk)])];guardaFav()}
+  if(Array.isArray(d.sesiones)){const m=new Map(sesiones.map(s=>[s.id,s]));d.sesiones.filter(s=>s&&idOk(s.id)).map(limpiaSes).filter(Boolean).forEach(s=>m.set(s.id,s));sesiones=[...m.values()];guardaSesis()}
+}
+function masEj(k,b){
+  const e=EJS[k];if(!e)return;
+  if(sesA.ej.some(x=>x.e===k)&&!b.dataset.rep){b.dataset.rep='1';return aviso('Ya está en la sesión. Toca otra vez para repetirlo')}
+  if(sesA.ej.length>=40)return aviso('Máximo 40 ejercicios');
+  sesA.ej.push({e:k,m:e.k});guardaSesB();delete b.dataset.rep;
+  document.querySelectorAll(`[data-a="emas"][data-k="${k}"]`).forEach(x=>{x.textContent=x.dataset.t?'✓ En la sesión':'✓'});
+  const w=$('ebarw');if(w)w.innerHTML=barraSes();if(!w||dlg.open)aviso('Añadido. '+resumenSes(sesA));
+}
+function favEj(k){
+  const i=ejfav.indexOf(k), f=i<0;if(f)ejfav.push(k);else ejfav.splice(i,1);guardaFav();
+  document.querySelectorAll(`[data-a="efav"][data-k="${k}"]`).forEach(x=>{x.setAttribute('aria-pressed',f);x.textContent=(f?'♥':'♡')+(x.dataset.t?' Favorito':'')});
+  if(ef.fav)refrescaEj();else{const x=document.querySelector('[data-a="esolofav"]');if(x)x.textContent=favT()}
+}
+const vaEntr=v=>{entV=v;tab='entrenador';pintar();scrollTo(0,0)};
+function clicEntr(a,k,n,id,b){
+  if(a==='evista')vaEntr(k);
+  else if(a==='ereint'){ejErr=false;pintar()}
+  else if(a==='epara'){ef.para=k;refrescaEj()}
+  else if(a==='esolofav'){ef.fav=!ef.fav;refrescaEj()}
+  else if(a==='efiltros')filtrosEj();
+  else if(a==='efil'){const l=ef[k],v=b.dataset.v,i=l.indexOf(v);if(i<0)l.push(v);else l.splice(i,1);refrescaEF(k,v)}
+  else if(a==='efborra'){for(const f in FAE)ef[f]=[];refrescaEF()}
+  else if(a==='eftodo'){ef=EF0();vaEntr('lista')}
+  else if(a==='efver'){cierra();const c=$('ecount');if(c)scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-12)})}
+  else if(a==='ever'){ejAtras=null;fichaEj(k)}
+  else if(a==='everdes'){ejAtras=()=>fichaSes(id);fichaEj(k)}
+  else if(a==='eatras')ejAtras?.();
+  else if(a==='emov')muevePis(b);
+  else if(a==='efav')favEj(k);
+  else if(a==='emas')masEj(k,b);
+  else if(a==='squita'){sesA.ej.splice(n,1);guardaSesB();pintar()}
+  else if(a==='smueve'){const j=n+ +k,[x]=sesA.ej.splice(n,1);sesA.ej.splice(j,0,x);guardaSesB();pintar();const f=[...document.querySelectorAll(`[data-a="smueve"][data-n="${j}"]:not(:disabled)`)];(f.find(y=>y.dataset.k===k)||f[0])?.focus({preventScroll:true})}
+  else if(a==='smin'){const x=sesA.ej[n];x.m=Math.min(90,Math.max(1,x.m+ +k));guardaSesB();b.parentElement.querySelector('.smin').textContent=x.m+' min';$('stot').textContent=resumenSes(sesA)}
+  else if(a==='svacia'){if(!confirma(b,'¿Seguro?'))return true;const v=sesA.id;sesA=sesNueva();guardaSesB();vaEntr(v?'sesiones':'lista')}
+  else if(a==='snueva'){const v=sesA.ej.length;vaEntr(v?'montar':'lista');if(!v)aviso('Elige ejercicios con el botón +')}
+  else if(a==='sguarda'||a==='spista'){const i=guardaSesion();if(!i)return true;vaEntr('sesiones');if(a==='spista')empiezaSes(i);else aviso('Sesión guardada')}
+  else if(a==='sver')cargaEj().then(()=>EJE?fichaSes(id):aviso('No he podido cargar los ejercicios'));
+  else if(a==='sempieza')empiezaSes(id);
+  else if(a==='scomparte')comparteSes(id);
+  else if(a==='seditar'){const s=sesDe(id);if(!s||sesA.ej.length&&sesA.id!==id&&!confirma(b,'¿Perder la sesión a medias?'))return true;if(sesA.id!==id)sesA=structuredClone(s);guardaSesB();cierra();vaEntr('montar')}
+  else if(a==='sduplica'){const s=sesDe(id);if(!s)return true;sesiones.push(limpiaSes({nombre:s.nombre.slice(0,52)+' (copia)',ej:s.ej}));guardaSesis();cierra();pintar();aviso('Sesión duplicada')}
+  else if(a==='sborra'){if(!confirma(b))return true;sesiones=sesiones.filter(s=>s.id!==id);guardaSesis();if(sesA.id===id){sesA=sesNueva();guardaSesB()}cierra();pintar();aviso('Sesión borrada')}
+  else if(a==='srec'){if(sesRec){sesiones.push(sesRec);sesRec=null;guardaSesis()}cierra();vaEntr('sesiones');aviso('Sesión guardada')}
+  else if(a==='spegar')pegaSes();
+  else if(a==='spegado'){const m=/#s=([A-Za-z0-9_-]+)/.exec($('spegado').value);if(m)recibeSes(m[1]);else aviso('Ahí no hay ningún enlace de sesión')}
+  else if(a==='ptpaso')irPT(PT.i+n);
+  else if(a==='ptgo')goPT();
+  else if(a==='ptfin'){if(k==='x'&&PT.i<PT.L.length-1&&!b.dataset.ok){b.dataset.ok='1';aviso('Toca otra vez para terminar la sesión');return true}finPT()}
+  else if(a==='nval'){notaS.v=notaS.v===k?'':k;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===notaS.v))}
+  else if(a==='nguarda'){const s=sesDe(notaS.id);if(s){s.notas.push({f:hoy(),v:notaS.v,t:$('ntxt').value.trim().slice(0,600)});guardaSesis()}cierra();pintar();aviso('Apuntado en la sesión')}
+  else if(a==='demo'){ejfav=['globo-y-red','bandeja-recupera','nino-torre'];sesA=sesNueva();sesiones=[{id:'demos1',nombre:'Quitar la red con el globo',ej:[['volea-red-red',8],['globo-altura',10],['globo-y-red',15],['conquista-red',15]].map(([e,m])=>({e,m})),notas:[{f:menos(hoy(),6),v:'bien',t:'El globo cruzado, mucho mejor. Repetir con más ritmo.'}]}];return false}
+  else if(a==='salirdemo'){leeEntr();return false}
+  else return false;
+  return true;
+}
+document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='eq'){ef.q=t.value;refrescaEj()}else if(t.id==='snom'){sesA.nombre=t.value.slice(0,60);guardaSesB()}});
+
 /* ---------- eventos ---------- */
 let real;
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-a]');if(!b){if(W&&ev.target.closest('.wcont,#wrap')){W.i=Math.min(W.S.length,W.i+1);pintaW()}return}const a=b.dataset.a,k=b.dataset.k,n=+b.dataset.n,id=b.dataset.id;
-  if(clicGr(a,k,n,id,b)||clicLiga(a,k,n,id,b)||clicCat(a,k,n,id,b)||clicFase3(a,k,n,id,b)||clicFase2(a,k,n,id,b))return;
+  if(clicEntr(a,k,n,id,b)||clicGr(a,k,n,id,b)||clicLiga(a,k,n,id,b)||clicCat(a,k,n,id,b)||clicFase3(a,k,n,id,b)||clicFase2(a,k,n,id,b))return;
   if(a==='gente')tocaGente(k);
   else if(a==='tab'){tab=k;pq='';limG=40;dia='';pintar();scrollTo(0,0)}
   else if(a==='nuevo'){avisado='';formulario()}
