@@ -361,11 +361,11 @@ function vAjustes(){
   <div class="fila" style="margin-top:12px"><span class="crece">Color principal</span><input type="color" data-c="acc" value="${acc}" aria-label="Color principal"></div><div class="fila"><span class="crece">Fondo</span><input type="color" data-c="bg" value="${bg}" aria-label="Color de fondo"></div></section>
   <section class="caja"><h2>Tu nombre</h2><label style="margin:0">Aparece en marcadores y tarjetas<input id="minombre" maxlength="20" value="${esc(cfg.nombre||'')}" placeholder="Yo"></label></section>
   <section class="caja"><h2>Mochila</h2>${mochila.map((m,i)=>`<div class="fila"><span class="crece">${esc(m)}</span><button data-a="quitam" data-i="${i}">Quitar</button></div>`).join('')}<div class="fila" style="margin-top:8px"><input id="nuevam" class="crece" maxlength="30" placeholder="Añadir objeto" style="min-height:44px;border-radius:12px;border:1.5px solid var(--linea);padding:8px;background:var(--card);font-size:16px"><button data-a="pontm">Añadir</button></div></section>
-  <section class="caja"><h2>Copia de seguridad</h2><p class="mut">Los datos y las fotos están solo en este móvil. Guarda una copia de vez en cuando.</p><div class="fila"><button class="pri" data-a="exportar">Guardar copia</button><button data-a="importar">Restaurar</button></div></section>
+  <section class="caja"><h2>Copia de seguridad</h2><p class="mut">Los datos y las fotos están solo en este móvil (a los grupos solo van nombres). Guarda una copia de vez en cuando.</p><div class="fila"><button class="pri" data-a="exportar">Guardar copia</button><button data-a="importar">Restaurar</button></div></section>
   <button data-a="instalar">Crear acceso directo</button>`;
 }
 function pintar(){
-  $('vista').innerHTML=(demo?'<div class="aviso"><span>Estás viendo datos de ejemplo.</span><button data-a="salirdemo">Salir</button></div>':'')+({inicio:vInicio,partidos:vPartidos,stats:vStats,palas:vPalas,progreso:vProgreso,gastos:vGastos,ajustes:vAjustes,fisico:vFisico,catalogo:vCatalogo})[tab]();
+  $('vista').innerHTML=(demo?'<div class="aviso"><span>Estás viendo datos de ejemplo.</span><button data-a="salirdemo">Salir</button></div>':'')+({inicio:vInicio,partidos:vPartidos,stats:vStats,palas:vPalas,progreso:vProgreso,gastos:vGastos,ajustes:vAjustes,fisico:vFisico,catalogo:vCatalogo,grupos:vGrupos})[tab]();
   $('nav').innerHTML=[['inicio','Inicio'],['partidos','Partidos'],['mas','Apuntar'],['stats','Stats'],['fisico','Físico']].map(([k,t])=>`<button ${k==='mas'?'class="mas" data-a="nuevo"':`data-a="tab" data-k="${k}"`} ${tab===k?'aria-current="page"':''}>${ico(k==='partidos'?'lista':k)}${t}</button>`).join('');
 }
 
@@ -662,7 +662,7 @@ function retoMetas(){abre(`<h2>Metas del mes</h2><p class="mut">Pon 0 para ocult
 function menuInicio(){
   const n=nivelPropio(), r=retosMes(hoy().slice(0,7)), l=logros(), gm=total(todosGastos().filter(g=>g.fecha.startsWith(hoy().slice(0,7)))), m=+hoy().slice(5,7), anio=m===1?+hoy().slice(0,4)-1:+hoy().slice(0,4);
   return `${cfg.well&&!wellness.some(w=>w.fecha===hoy())?'<button class="wbtn" data-a="well"><b>¿Cómo estás hoy?</b><span>Wellness en 20 segundos ›</span></button>':''}${jugados().some(x=>x.fecha.startsWith(String(anio)))?`<button class="wbtn" data-a="wrapped" data-n="${anio}"><b>Tu ${anio} en pista</b><span>${m===12||m===1?'El wrapped ya está listo':'Wrapped provisional, hasta hoy'} ›</span></button>`:''}
-  <div class="menu"><button data-a="tab" data-k="progreso"><span class="mut">Nivel propio</span><b>${dec(n.R)}</b></button><button data-a="tab" data-k="progreso"><span class="mut">Retos del mes</span><b>${r.filter(x=>x.v>=x.m).length}/${r.length}</b></button><button data-a="tab" data-k="progreso"><span class="mut">Logros</span><b>${l.filter(x=>x.f).length}/${l.length}</b></button><button data-a="tab" data-k="gastos"><span class="mut">Gasto del mes</span><b>${Math.round(gm)} €</b></button><button data-a="tab" data-k="palas"><span class="mut">Palas</span><b>${palas.filter(p=>!p.retirada).length}</b></button><button data-a="tab" data-k="fisico"><span class="mut">Entrenos del mes</span><b>${entrenos.filter(e=>e.fecha.startsWith(hoy().slice(0,7))).length}</b></button></div>`;
+  <div class="menu"><button data-a="tab" data-k="grupos" style="grid-column:1/-1"><span class="mut">Grupos</span><b style="font-size:18px;overflow-wrap:anywhere">${demo||!misGr.length?'Juega con tu gente':esc(misGr.map(g=>g.nombre).join(' · '))}</b></button><button data-a="tab" data-k="progreso"><span class="mut">Nivel propio</span><b>${dec(n.R)}</b></button><button data-a="tab" data-k="progreso"><span class="mut">Retos del mes</span><b>${r.filter(x=>x.v>=x.m).length}/${r.length}</b></button><button data-a="tab" data-k="progreso"><span class="mut">Logros</span><b>${l.filter(x=>x.f).length}/${l.length}</b></button><button data-a="tab" data-k="gastos"><span class="mut">Gasto del mes</span><b>${Math.round(gm)} €</b></button><button data-a="tab" data-k="palas"><span class="mut">Palas</span><b>${palas.filter(p=>!p.retirada).length}</b></button><button data-a="tab" data-k="fisico"><span class="mut">Entrenos del mes</span><b>${entrenos.filter(e=>e.fecha.startsWith(hoy().slice(0,7))).length}</b></button></div>`;
 }
 
 /* wrapped */
@@ -1263,11 +1263,132 @@ function clicCat(a,k,n,id,b){
 document.addEventListener('input',ev=>{if(ev.target.id==='cq'){cf.q=ev.target.value;cf.lim=40;refrescaCat()}});
 document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='cpmax'||t.id==='corden'){cf[t.id==='cpmax'?'pmax':'orden']=t.value;cf.lim=40;refrescaCat();const c=$('cver');if(c)c.textContent=`Ver ${filtra().length} palas`;const f=document.querySelector('[data-a="cfiltros"]');if(f){const nf=nFiltros();f.textContent='Filtros'+(nf?` (${nf})`:'')}}else if(t.id==='crpmax'&&creco)creco.pmax=t.value});
 
+/* ---------- grupos (servidor) ---------- */
+/* La clave es la pública del proyecto: está hecha para ir a la vista. Quien manda es el servidor (servidor/01-grupos.sql).
+   Hasta que alguien crea un grupo o se une a uno, la app no habla con el servidor. */
+const SRV={u:'https://pkqdowetfgnittyllkmv.supabase.co',k:'sb_publishable_vwh6IMcYQA_aRWkLJqW6yA_zRgV8J0C'};
+const limpiaGr=a=>(Array.isArray(a)?a:[]).filter(g=>g&&typeof g.id==='string').map(g=>({id:g.id,nombre:txt(g.nombre,40),codigo:txt(g.codigo,12),yo:txt(g.yo,40),admin:!!g.admin,
+  miembros:(Array.isArray(g.miembros)?g.miembros:[]).map(m=>({id:txt(m.id,40),nombre:txt(m.nombre,30),admin:!!m.admin,invitado:!!m.invitado}))}));
+let ses=lee('padel.srv',null), misGr=limpiaGr(lee('padel.grupos',[])), grErr='', grPerdidos=false, grPend=null, entrando=null;
+/* la sesión se guarda siempre, también con los datos de ejemplo abiertos: perderla sería perder la identidad */
+const guardaSes=s=>{ses=s;try{s?localStorage.setItem('padel.srv',JSON.stringify(s)):localStorage.removeItem('padel.srv')}catch(e){}};
+const guardaRecu=c=>{try{c?localStorage.setItem('padel.recu',JSON.stringify(c)):localStorage.removeItem('padel.recu')}catch(e){}};
+const codV=c=>String(c||'').match(/.{1,4}/g)?.join('-')||'';
+async function pide(ruta,cuerpo,tk){
+  const ab=new AbortController(), t=setTimeout(()=>ab.abort(),12000);let r,j;
+  try{r=await fetch(SRV.u+ruta,{method:'POST',signal:ab.signal,headers:{apikey:SRV.k,'Content-Type':'application/json',...(tk?{Authorization:'Bearer '+tk}:{})},body:JSON.stringify(cuerpo)});j=await r.text()}
+  catch(e){throw{red:true,msg:'No hay conexión con el servidor. Prueba en un rato'}}
+  finally{clearTimeout(t)}
+  let d=null;try{d=j?JSON.parse(j):null}catch(e){}
+  if(!r.ok)throw{st:r.status,hint:d?.hint,msg:d?.code==='P0001'?d.message:r.status===429?'Demasiados intentos seguidos. Prueba dentro de una hora':'El servidor ha fallado. Prueba más tarde'};
+  return d;
+}
+const tomaSes=d=>guardaSes({at:d.access_token,rt:d.refresh_token,exp:Date.now()+d.expires_in*1000});
+function entra(){return entrando||(entrando=(async()=>{
+  ses=lee('padel.srv',null);
+  if(ses&&ses.exp-Date.now()>60000)return ses.at;
+  if(ses)try{tomaSes(await pide('/auth/v1/token?grant_type=refresh_token',{refresh_token:ses.rt}));return ses.at}catch(e){if(e.red||e.st===429||e.st>=500)throw e;guardaSes(null)}
+  const d=await pide('/auth/v1/signup',{data:{}}), r=lee('padel.recu','');
+  /* sesión perdida: se recupera la identidad antes de darla por buena */
+  if(r)try{await pide('/rest/v1/rpc/g_recuperar',{p_codigo:r},d.access_token)}catch(e){if(e.st!==400)throw e}
+  tomaSes(d);return ses.at;
+})().finally(()=>entrando=null))}
+async function rpc(f,b={}){
+  try{return await pide('/rest/v1/rpc/'+f,b,await entra())}
+  catch(e){if(e.st!==401||!ses)throw e;guardaSes({...ses,exp:0});return pide('/rest/v1/rpc/'+f,b,await entra())}
+}
+async function traeGr(){
+  if(demo||(!ses&&!lee('padel.recu','')))return;
+  try{const g=limpiaGr(await rpc('g_mios'));grPerdidos=!g.length&&(misGr.length>0||grPerdidos);misGr=g;grErr='';pon('padel.grupos',misGr)}catch(e){grErr=e.msg||'No se han podido actualizar los grupos'}
+  if(tab==='grupos'&&!dlg.open)pintar();
+}
+function vGrupos(){
+  const cab=volver('Grupos');
+  if(demo)return cab+'<section class="caja"><p>Sal de los datos de ejemplo para usar los grupos.</p></section>';
+  const botones=`<div class="acciones"><button ${misGr.length?'':'class="pri"'} data-a="grcrear">Crear grupo</button><button data-a="grunir">Tengo un código</button></div>`;
+  return cab+(grErr?`<div class="aviso" role="status"><span>${esc(grErr)}. Ves lo último guardado.</span><button data-a="grrefresca">Reintentar</button></div>`:'')
+  +(misGr.length?misGr.map(g=>`<section class="caja"><h2>${esc(g.nombre)}</h2><div class="chips">${g.miembros.map(m=>`<span style="border:1px solid var(--linea);border-radius:20px;padding:4px 11px;font-size:14px;overflow-wrap:anywhere">${esc(m.nombre)}${m.id===g.yo?' (tú)':m.invitado?' · invitado':''}</span>`).join('')}</div>
+    <p style="margin-top:12px"><span class="mut">Código del grupo</span><br><b class="d" style="font-size:22px;letter-spacing:.04em">${esc(codV(g.codigo))}</b></p>
+    <div class="acciones"><button class="pri" data-a="grinvitar" data-id="${esc(g.id)}">Invitar</button><button data-a="grsinapp" data-id="${esc(g.id)}">Añadir sin app</button><button data-a="grges" data-id="${esc(g.id)}">Gestionar</button></div></section>`).join('')+botones
+  :`${grPerdidos?'<div class="aviso"><span>Ya no estás en ningún grupo desde este móvil. Si has recuperado tus grupos en otro, siguen allí.</span></div>':''}<section class="caja"><h2>Juega con tu gente</h2><p>Crea un grupo y pasa el código, o entra con el que te hayan dado. Sin correo ni contraseña.</p>${botones}<button data-a="grrecuperar" style="width:100%;margin-top:8px">Recuperar mis grupos</button></section>`)
+  +`<section class="caja"><h2>Tus datos</h2><p class="mut">Al servidor (en Irlanda, Unión Europea) solo van tu nombre, los grupos en los que estás y los nombres de los invitados que añadas. Tus partidos, notas, sensaciones, dolor y gastos siguen solo en este móvil.</p>${ses||lee('padel.recu','')?'<div class="acciones"><button data-a="grver">Mi código de recuperación</button><button data-a="grborrar">Borrarme del servidor</button></div>':''}</section>`;
+}
+const grFallo='<p id="g-err" role="alert" style="color:var(--ko);font-weight:700" hidden></p>';
+const grDe=id=>misGr.find(g=>g.id===id);
+/* botón ocupado mientras responde el servidor; el error se ve dentro de la ventana */
+async function haz(b,fn){
+  const t=b.textContent, er=$('g-err');b.disabled=true;b.textContent='Un momento…';if(er)er.hidden=true;
+  try{await fn()}catch(e){const m=e.msg||'Algo ha fallado. Prueba otra vez', z=$('g-err');if(z&&dlg.open){z.textContent=m;z.hidden=false}else aviso(m)}
+  finally{b.disabled=false;b.textContent=t}
+}
+const tuNombre=v=>campo('g-yo','Tu nombre en el grupo',v||cfg.nombre||'','maxlength="30" autocomplete="off"');
+function formCrear(){abre(`<h2>Crear grupo</h2>${campo('g-n','Nombre del grupo','','maxlength="40" placeholder="Los del martes" autocomplete="off"')}${tuNombre()}<p class="mut">Tu nombre lo verá quien esté en el grupo.</p>${grFallo}<div class="pie"><button data-a="cancelar">Cancelar</button><button class="pri" data-a="grcrearok">Crear</button></div>`)}
+function formUnir(cod='',nom=''){
+  const safari=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone;
+  abre(`<h2>Entrar en un grupo</h2>${safari?`<p><b>¿Tienes la app en la pantalla de inicio?</b> Ábrela y entra desde allí en Grupos → Tengo un código. Safari y la app guardan los datos por separado.</p>${cod?`<button data-a="grcopia" data-k="${esc(codV(cod))}" style="width:100%">Copiar el código ${esc(codV(cod))}</button>`:''}`:''}
+  ${campo('g-c','Código del grupo',codV(cod),'maxlength="12" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ABCD-2345"')}${tuNombre(nom)}<p class="mut">Tu nombre lo verá quien esté en el grupo.</p>${grFallo}<div class="pie"><button data-a="cancelar">Cancelar</button><button class="pri" data-a="grunirok">Entrar</button></div>`);
+}
+/* tras crear o entrar: refresca y, si la identidad es nueva, enseña su código */
+async function grDentro(r,texto){
+  if(r.recu)guardaRecu(r.recu);
+  grPerdidos=false;tab='grupos';await traeGr();cierra();pintar();
+  if(r.recu)verRecu(texto);else aviso(texto);
+}
+function verRecu(intro){
+  const c=lee('padel.recu','');
+  abre(`<h2>${intro?esc(intro):'Tu código de recuperación'}</h2>${c?`<p>${intro?'Guarda ahora tu código de recuperación.':''} Si cambias de móvil o borras la app, es la única forma de volver a ser tú en tus grupos.</p><p class="d" style="font-size:22px;text-align:center;overflow-wrap:anywhere;margin:16px 0">${esc(codV(c))}</p><p class="mut">No se lo pases a nadie: quien lo tenga puede hacerse pasar por ti. No es el código para invitar, y la copia de seguridad no lo incluye. Solo puedes usar tus grupos en un móvil a la vez.</p>`:'<p>Este móvil no tiene guardado tu código. Puedes crear uno nuevo; el anterior dejará de valer.</p>'}${grFallo}
+  <div class="pie">${intro?'':`<button data-a="cancelar">Cerrar</button><button data-a="grnueva">Crear uno nuevo</button>`}${c?`<button class="pri" data-a="grcopia" data-k="${esc(codV(c))}">Copiar</button>`:''}${intro?'<button data-a="cancelar">Ya lo tengo</button>':''}</div>`);
+}
+function gestiona(id){
+  const g=grDe(id);if(!g)return;
+  abre(`<h2>${esc(g.nombre)}</h2>${g.admin?`<h3>Personas</h3>${g.miembros.filter(m=>m.id!==g.yo).map(m=>`<div class="fila" style="margin-bottom:6px"><span class="crece" style="overflow-wrap:anywhere">${esc(m.nombre)}${m.invitado?' <span class="mut">invitado</span>':m.admin?' <span class="mut">administra</span>':''}</span><button data-a="grquitar" data-k="${esc(m.id)}" data-id="${esc(id)}">Quitar</button></div>`).join('')||'<p class="mut">Todavía estás solo tú.</p>'}
+  <h3>Código</h3><p class="mut">Si quitas a alguien, cambia también el código: con el viejo podría volver a entrar.</p><button data-a="grcodigo" data-id="${esc(id)}">Cambiar código</button>`:`<p class="mut">Administra ${esc(g.miembros.filter(m=>m.admin).map(m=>m.nombre).join(' y ')||'otra persona')}.</p>`}
+  ${grFallo}<div class="pie"><button data-a="grsalir" data-id="${esc(id)}">Salir del grupo</button><button class="pri" data-a="cancelar">Cerrar</button></div>`);
+}
+async function invita(id){
+  const g=grDe(id);if(!g)return;const url=location.origin+location.pathname+'#g='+g.codigo, text=`Entra en nuestro grupo «${g.nombre}» de pádel. Código: ${codV(g.codigo)}`;
+  if(navigator.share)try{await navigator.share({title:NOMBRE,text,url});return}catch(e){if(e.name==='AbortError')return}
+  copia(text+' '+url);
+}
+const seguro=(b,t)=>{if(b.textContent===t)return true;b.textContent=t;return false};
+function clicGr(a,k,n,id,b){
+  if(a==='tab'&&k==='grupos')setTimeout(traeGr,0);
+  if(!a.startsWith('gr')||a==='grip')return false;
+  const v=x=>$(x)?.value.trim()||'';
+  if(demo){aviso('Sal de los datos de ejemplo primero');return true}
+  if(a==='grcrear')formCrear();
+  else if(a==='grunir')formUnir();
+  else if(a==='grcopia'){const t=b.textContent;copia(k).then(ok=>{if(ok){b.textContent='Copiado';setTimeout(()=>b.textContent=t,1800)}})}
+  else if(a==='grrefresca')haz(b,traeGr);
+  else if(a==='grinvitar')invita(id);
+  else if(a==='grges')gestiona(id);
+  else if(a==='grver')verRecu();
+  else if(a==='grcrearok')haz(b,async()=>grDentro(await rpc('g_crear',{p_grupo:v('g-n'),p_nombre:v('g-yo')}),'Grupo creado'));
+  else if(a==='grunirok'){const c=v('g-c'),y=v('g-yo');haz(b,async()=>{
+    try{await grDentro(await rpc('g_unirse',{p_codigo:c,p_nombre:y}),'Ya estás dentro')}
+    catch(e){if(e.hint!=='invitado')throw e;grPend={c,y};abre(`<h2>¿Eres ${esc(y)}?</h2><p>En el grupo ya hay un invitado con ese nombre. Si eres tú, te quedas con su ficha.</p>${grFallo}<div class="pie"><button data-a="grotro">No, cambiar nombre</button><button class="pri" data-a="grsoy">Sí, soy yo</button></div>`)}})}
+  else if(a==='grotro')formUnir(grPend.c.replace(/[^a-z0-9]/gi,''),grPend.y);
+  else if(a==='grsoy')haz(b,async()=>grDentro(await rpc('g_unirse',{p_codigo:grPend.c,p_nombre:grPend.y,p_reclama:true}),'Ya estás dentro'));
+  else if(a==='grsinapp')abre(`<h2>Añadir sin app</h2><p class="mut">Para quien juega con vosotros y no tiene la app. Si luego se la instala y entra con el mismo nombre, se queda con su ficha.</p>${campo('g-i','Nombre','','maxlength="30" autocomplete="off"')}${grFallo}<div class="pie"><button data-a="cancelar">Cancelar</button><button class="pri" data-a="grsinappok" data-id="${esc(id)}">Añadir</button></div>`);
+  else if(a==='grsinappok')haz(b,async()=>{await rpc('g_invitado',{p_grupo:id,p_nombre:v('g-i')});await traeGr();cierra();pintar();aviso('Añadido al grupo')});
+  else if(a==='grquitar'){if(seguro(b,'¿Seguro? Quitar'))haz(b,async()=>{await rpc('g_quitar',{p_miembro:k});await traeGr();gestiona(id);pintar()})}
+  else if(a==='grcodigo'){if(seguro(b,'¿Seguro? Cambiar'))haz(b,async()=>{await rpc('g_nuevo_codigo',{p_grupo:id});await traeGr();cierra();pintar();aviso('Código cambiado: el viejo ya no vale')})}
+  else if(a==='grsalir'){if(seguro(b,'¿Seguro? Salir'))haz(b,async()=>{await rpc('g_salir',{p_grupo:id});misGr=misGr.filter(g=>g.id!==id);await traeGr();cierra();pintar();aviso('Has salido del grupo')})}
+  else if(a==='grnueva'){if(seguro(b,'¿Seguro? Crear'))haz(b,async()=>{guardaRecu(await rpc('g_nueva_recu'));verRecu()})}
+  else if(a==='grrecuperar')abre(`<h2>Recuperar mis grupos</h2><p class="mut">Escribe el código de recuperación que guardaste. Tus grupos pasan a este móvil y dejan de verse en el anterior.</p>${campo('g-r','Código de recuperación','','maxlength="24" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"')}${grFallo}<div class="pie"><button data-a="cancelar">Cancelar</button><button class="pri" data-a="grrecuperarok">Recuperar</button></div>`);
+  else if(a==='grrecuperarok')haz(b,async()=>{const c=v('g-r').toUpperCase().replace(/[^A-Z0-9]/g,'');await rpc('g_recuperar',{p_codigo:c});guardaRecu(c);grPerdidos=false;await traeGr();cierra();pintar();aviso('Grupos recuperados')});
+  else if(a==='grborrar')abre(`<h2>Borrarme del servidor</h2><p>Sales de todos tus grupos y se borran tu nombre y tu código de recuperación. <b>No se puede deshacer.</b> Lo que tienes en este móvil (partidos, palas, notas) no se toca.</p>${grFallo}<div class="pie"><button data-a="grborrarok">Borrarme</button><button class="pri" data-a="cancelar">Cancelar</button></div>`);
+  else if(a==='grborrarok'){if(seguro(b,'¿Seguro? Borrarme'))haz(b,async()=>{await rpc('g_borrarme');guardaSes(null);guardaRecu('');misGr=[];grErr='';grPerdidos=false;pon('padel.grupos',misGr);cierra();pintar();aviso('Borrado del servidor')})}
+  else return false;
+  return true;
+}
+setTimeout(()=>{const m=/^#g=([A-Za-z0-9]{8})$/.exec(location.hash);if(m){history.replaceState(null,'',location.pathname+location.search);if(!misGr.some(g=>g.codigo===m[1].toUpperCase()))formUnir(m[1].toUpperCase());else{tab='grupos';pintar()}}},0);
+
 /* ---------- eventos ---------- */
 let real;
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-a]');if(!b){if(W&&ev.target.closest('.wcont,#wrap')){W.i=Math.min(W.S.length,W.i+1);pintaW()}return}const a=b.dataset.a,k=b.dataset.k,n=+b.dataset.n,id=b.dataset.id;
-  if(clicCat(a,k,n,id,b)||clicFase3(a,k,n,id,b)||clicFase2(a,k,n,id))return;
+  if(clicGr(a,k,n,id,b)||clicCat(a,k,n,id,b)||clicFase3(a,k,n,id,b)||clicFase2(a,k,n,id))return;
   if(a==='tab'){tab=k;dia='';pintar();scrollTo(0,0)}
   else if(a==='nuevo'){avisado='';formulario()}
   else if(a==='ver')ficha(id);
@@ -1317,7 +1438,7 @@ document.addEventListener('change',ev=>{
   else if(t.dataset.m!==undefined){ed.lista=[...dlg.querySelectorAll('[data-m]:checked')].map(c=>mochila[c.dataset.m]);guardar()}
 });
 dlg.addEventListener('close',()=>{nuevasFotos.forEach(quitaFoto);nuevasFotos=[]});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!dlg.open&&!W)pintar()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!dlg.open&&!W){pintar();if(tab==='grupos')traeGr()}});
 try{navigator.storage?.persist?.()}catch(e){}
 tema();pintar();
 </script>
