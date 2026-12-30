@@ -1,4 +1,16 @@
-const C='padel-v3';
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest-padel.json','icono-padel-192.png'])));self.skipWaiting()});
+const C='padel-v4', ESPERA=3000;
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest-padel.json','icono-padel-192.png','icono-padel-512.png'])));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('padel-')&&n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const x=r.clone();caches.open(C).then(c=>c.put(e.request,x))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true})))});
+/* Red primero, pero si tarda más de 3 s (mala cobertura en el club) se usa la copia guardada.
+   La descarga sigue en segundo plano y actualiza la copia para la próxima vez. */
+self.addEventListener('fetch',e=>{
+  if(e.request.method!=='GET')return;
+  const red=fetch(e.request);
+  e.waitUntil(red.then(r=>{if(r.ok){const x=r.clone();return caches.open(C).then(c=>c.put(e.request,x))}}).catch(()=>{}));
+  e.respondWith(new Promise(ok=>{
+    let hecho=false;const da=r=>{if(!hecho&&r){hecho=true;ok(r)}};
+    const copia=()=>caches.match(e.request,{ignoreSearch:true});
+    const t=setTimeout(()=>copia().then(da),ESPERA);
+    red.then(r=>{clearTimeout(t);da(r)}).catch(()=>{clearTimeout(t);copia().then(c=>da(c||Response.error()))});
+  }));
+});

@@ -454,7 +454,8 @@ function ics(lista){
       'DESCRIPTION:'+e([x.companero&&'Con '+x.companero,x.comp,x.objetivo&&'Objetivo: '+x.objetivo].filter(Boolean).join('\n')),
       ...alarmas.flatMap(t=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Pádel','TRIGGER:'+t,'END:VALARM']),'END:VEVENT']}),'END:VCALENDAR'].join('\r\n');
 }
-const alCalendario=l=>baja(new Blob([ics(l)],{type:'text/calendar'}),'padel.ics');
+/* Compartir en vez de descargar: en el iPhone, con la app instalada, la descarga directa suele fallar */
+const alCalendario=l=>comparte(new Blob([ics(l)],{type:'text/calendar'}),'padel.ics');
 async function tarjetaImagen(id){
   const x=xs.find(y=>y.id===id), c=document.createElement('canvas'), W=1080,H=1350;c.width=W;c.height=H;const g=c.getContext('2d'),{acc,bg}=colores(),css=getComputedStyle(document.documentElement),sobre=css.getPropertyValue('--sobre'),ink=css.getPropertyValue('--ink');
   await document.fonts.load('800 60px Ancha');
@@ -476,11 +477,28 @@ async function exportar(){
   abre(`<h2>Copia preparada</h2><p>Guárdala en Archivos.</p><div class="pie"><button class="izq" data-a="cancelar">Cerrar</button><button class="pri" id="enviar">Guardar archivo</button></div>`);$('enviar').onclick=()=>comparte(b,'copia-padel-'+hoy()+'.json');
 }
 const idOk=s=>typeof s==='string'&&/^[a-z0-9]+$/i.test(s);
+/* limpieza de copias restauradas: solo pasan valores del tipo esperado (evita que un archivo roto o manipulado rompa la app) */
+const esFecha=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s);
+const txt=(v,n=600)=>typeof v==='string'?v.slice(0,n):'';
+const numO=(v,a,b)=>v===''||v==null||!Number.isFinite(+v)?'':Math.min(b,Math.max(a,+v));
+const deLista=(v,l,def='')=>l.includes(v)?v:def;
+const notas15=(o,claves)=>Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).filter(([k,v])=>k in claves&&Number.isInteger(v)&&v>=1&&v<=5));
+const strs=(a,n)=>(Array.isArray(a)?a:[]).filter(v=>typeof v==='string').map(v=>v.slice(0,n));
+function limpiaPartido(x){return{...x,hora:/^\d\d:\d\d$/.test(x.hora)?x.hora:'',club:txt(x.club,40),pista:deLista(x.pista,['Indoor','Outdoor'],'Indoor'),comp:deLista(x.comp,COMPS,'Amistoso'),ronda:txt(x.ronda,30),lado:deLista(x.lado,['Drive','Revés']),
+  companero:txt(x.companero,30),rival1:txt(x.rival1,30),rival2:txt(x.rival2,30),sets:(Array.isArray(x.sets)?x.sets:[]).filter(s=>Array.isArray(s)&&s.length===2&&s.every(n=>/^\d{1,2}$/.test(String(n)))).map(s=>s.map(Number)).slice(0,3),
+  min:numO(x.min,0,400),rpe:numO(x.rpe,0,10),sensa:deLista(x.sensa,['Muy bien','Bien','Normal','Flojo','Con molestias']),golpes:notas15(x.golpes,GOLPES),sp:notas15(x.sp,SENSA),dolor:strs(x.dolor,20).filter(z=>ZONAS.includes(z)),
+  objetivo:txt(x.objetivo,80),cumplido:deLista(x.cumplido,['si','parcial','no']),notas:txt(x.notas),nComp:numO(x.nComp,0,7),nRiv:numO(x.nRiv,0,7),coste:numO(x.coste,0,999),lista:strs(x.lista,30),pala:x.pala||''}}
+function limpiaCfg(c){const o={};if(!c||typeof c!=='object')return o;
+  if(Object.hasOwn(TEMAS,c.tema))o.tema=c.tema;for(const k of ['acc','bg'])if(/^#[0-9a-f]{6}$/i.test(c[k]))o[k]=c[k];
+  if(typeof c.nombre==='string')o.nombre=c.nombre.slice(0,20);if(idOk(c.pala))o.pala=c.pala;if(['Drive','Revés'].includes(c.lado))o.lado=c.lado;
+  if(+c.gripH>=2&&+c.gripH<=60)o.gripH=+c.gripH;if(hay(c.nivelIni)&&+c.nivelIni>=0&&+c.nivelIni<=7)o.nivelIni=+c.nivelIni;return o}
+function limpiaRetos(r){return{metas:Object.fromEntries(Object.keys(RETOS).filter(k=>Number.isFinite(r.metas?.[k])).map(k=>[k,Math.max(0,Math.round(r.metas[k]))])),
+  propios:(r.propios||[]).map(t=>({id:t.id,mes:/^\d{4}-\d\d$/.test(t.mes)?t.mes:hoy().slice(0,7),t:txt(t.t,40)||'Reto',meta:t.meta,val:t.val}))}}
 $('copia').onchange=async ev=>{
   try{const d=JSON.parse(await ev.target.files[0].text());if(d.app!=='padel'||!Array.isArray(d.partidos)||!d.partidos.every(x=>idOk(x.id)&&/^\d{4}-\d\d-\d\d$/.test(x.fecha)&&Array.isArray(x.fotos)&&x.fotos.every(idOk)&&(!x.pala||idOk(x.pala)))||!(d.palas||[]).every(p=>idOk(p.id)&&(!p.foto||idOk(p.foto))&&(!p.desde||/^\d{4}-\d\d-\d\d$/.test(p.desde)))||!(d.gastos||[]).every(g=>idOk(g.id)&&/^\d{4}-\d\d-\d\d$/.test(g.fecha)&&Number.isFinite(g.importe))||!(d.retos?.propios||[]).every(t=>idOk(t.id)&&Number.isFinite(t.meta)&&Number.isFinite(t.val)))throw 0;
     for(const [k,u] of Object.entries(d.fotos||{}))if(idOk(k)&&String(u).startsWith('data:image/'))await ponFoto(k,u);
-    const m=new Map(xs.map(x=>[x.id,x]));d.partidos.forEach(x=>m.set(x.id,x));xs=[...m.values()];
-    const mp=new Map(palas.map(p=>[p.id,p]));(d.palas||[]).forEach(p=>mp.set(p.id,p));palas=[...mp.values()];guardaPalas();const mg=new Map(gastos.map(g=>[g.id,g]));(d.gastos||[]).forEach(g=>mg.set(g.id,g));gastos=[...mg.values()];guardaGastos();if(d.retos){retos=d.retos;guardaRetos()}niveles=d.niveles||niveles;mochila=d.mochila||mochila;cfg={...cfg,...d.cfg};guardar();pon('padel.niveles',niveles);pon('padel.mochila',mochila);pon('padel.cfg',cfg);tema();pintar();aviso('Copia restaurada')
+    const m=new Map(xs.map(x=>[x.id,x]));d.partidos.forEach(x=>m.set(x.id,limpiaPartido(x)));xs=[...m.values()];
+    const mp=new Map(palas.map(p=>[p.id,p]));(d.palas||[]).forEach(p=>mp.set(p.id,p));palas=[...mp.values()];guardaPalas();const mg=new Map(gastos.map(g=>[g.id,g]));(d.gastos||[]).forEach(g=>mg.set(g.id,g));gastos=[...mg.values()];guardaGastos();if(d.retos&&typeof d.retos==='object'){retos=limpiaRetos(d.retos);guardaRetos()}if(Array.isArray(d.niveles))niveles=d.niveles.filter(n=>n&&esFecha(n.f)&&Number.isFinite(n.v)&&n.v>=0&&n.v<=7);if(Array.isArray(d.mochila))mochila=strs(d.mochila,30);cfg={...cfg,...limpiaCfg(d.cfg)};guardar();pon('padel.niveles',niveles);pon('padel.mochila',mochila);pon('padel.cfg',cfg);tema();pintar();aviso('Copia restaurada')
   }catch(e){aviso('Ese archivo no es una copia válida')}ev.target.value='';
 };
 
