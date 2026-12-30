@@ -1,6 +1,6 @@
 {
- "name": "Ese soy yo",
- "short_name": "Ese soy yo",
+ "name": "Ese eres tú",
+ "short_name": "Ese eres tú",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
