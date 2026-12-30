@@ -93,6 +93,8 @@ input[type=color]{width:64px;height:44px;border:0;background:none;padding:0}
 .caja.des{border-radius:20px;padding:0 14px;margin:0}.caja.des>summary{font-size:19px;letter-spacing:-.02em;padding:12px 0;min-height:44px}.caja.des[open]{padding-bottom:14px}.caja.des .elist{gap:0}.caja.des .erow{border-width:1px 0 0;border-radius:0;background:none;padding:12px 0}
 header:not(.una){flex-wrap:wrap}.rk .yo small{color:inherit}
 #elista>.des+.des{margin-top:8px}
+.sub{display:flex;border-bottom:1.5px solid var(--linea)}.sub button{flex:1;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mut);margin-bottom:-1.5px}.sub button[aria-current]{color:var(--ink);border-bottom-color:var(--acc)}
+.hola{min-width:0;flex:1}.hola h1{line-height:1.2;overflow-wrap:anywhere}.hola p{margin:2px 0 0}.enl{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;font-size:14px}
 .busq{display:flex;gap:8px;align-items:stretch}.busq label{flex:1;min-width:0;margin:0}.busq input{margin:0;min-height:46px}
 #toast:has(button){display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;text-align:left}#toast[hidden]{display:none}#toast button{background:none;color:inherit;border-color:currentColor;border-radius:24px;flex:none}
 .aviso{background:var(--tinte);color:var(--ink);border:1px solid color-mix(in srgb,var(--acc) 55%,var(--card));border-radius:14px;padding:10px 12px;font-size:13px;display:flex;gap:8px;align-items:center;justify-content:space-between}
@@ -172,7 +174,7 @@ const $=id=>document.getElementById(id), dlg=$('dlg');
 const GOLPES={saque:'Saque',resto:'Resto',volea:'Volea',bandeja:'Bandeja',vibora:'Víbora',remate:'Remate',fondo:'Fondo',pared:'Salida de pared',globo:'Globo'};
 const COMPS=['Amistoso','Liga','Torneo','FMP'];
 const TEMAS={laser:['Naranja láser','#ff5a1f','#fff3e3'],brasa:['Naranja noche','#ff6a2b','#1c120d'],magenta:['Magenta','#e0127b','#fff0f7'],violeta:['Ultravioleta','#6a2cff','#f3eeff'],berenjena:['Verde ácido','#b9f227','#241130'],coral:['Coral','#ff6f61','#2a0f14'],cancha:['Azul pista','#1463ff','#eef4ff'],hierba:['Césped','#0f8649','#eef8ef'],tinta:['Blanco y negro','#111111','#f7f5f2']};
-const PATHS={fisico:'<path d="M3 12h4l2.500-6 4 12 2.500-6H21"/>',palas:'<ellipse cx="12" cy="9" rx="7" ry="7"/><path d="M12 16v6M10 22h4"/><path d="M9.5 7h.01M14.5 7h.01M12 10h.01"/>',inicio:'<path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>',lista:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',mas:'<path d="M12 5v14M5 12h14"/>',stats:'<path d="M5 20v-8M12 20V4M19 20v-11"/>',atras:'<path d="M15 5l-7 7 7 7"/>',sigue:'<path d="M9 5l7 7-7 7"/>',ajustes:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/>'};
+const PATHS={fisico:'<path d="M3 12h4l2.500-6 4 12 2.500-6H21"/>',palas:'<ellipse cx="12" cy="9" rx="7" ry="7"/><path d="M12 16v6M10 22h4"/><path d="M9.5 7h.01M14.5 7h.01M12 10h.01"/>',inicio:'<path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>',lista:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',mas:'<path d="M12 5v14M5 12h14"/>',stats:'<path d="M5 20v-8M12 20V4M19 20v-11"/>',entrenador:'<path d="M7 7v10M17 7v10M3.500 9.500v5M20.500 9.500v5M7 12h10"/>',atras:'<path d="M15 5l-7 7 7 7"/>',sigue:'<path d="M9 5l7 7-7 7"/>',ajustes:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/>'};
 const ico=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${PATHS[n]}</svg>`;
 const PISTA='<svg class="pista" viewBox="0 0 100 160" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="5" y="5" width="90" height="150"/><path d="M5 35h90M5 125h90M50 35v90M0 80h100"/></svg>';
 
@@ -308,10 +310,19 @@ function previa(x){
 }
 
 /* ---------- vistas ---------- */
-let tab='inicio', mes=hoy().slice(0,7), dia='', periodo='mes';
+let tab='inicio', mes=hoy().slice(0,7), dia='', periodo='todo';
+/* cuatro sitios: Inicio, Partidos, Tu juego (estadísticas y progreso) y Entrenar (ejercicios y físico). Lo demás cuelga de Inicio */
+const SITIO={stats:'stats',progreso:'stats',entrenador:'entrenador',fisico:'entrenador',partidos:'partidos'};
+const sitio=(t,l,extra='')=>`<header><h1>${t}</h1>${extra}</header><div class="sub" role="group" aria-label="${t}">${l.map(([k,n])=>`<button data-a="tab" data-k="${k}" ${tab===k?'aria-current="true"':''}>${n}</button>`).join('')}</div>`;
+const cabJuego=()=>sitio('Tu juego',[['stats','Estadísticas'],['progreso','Progreso']]), cabEntrena=x=>sitio('Entrenar',[['entrenador','Ejercicios'],['fisico','Físico']],x);
+/* bienvenida: el nombre y, debajo, cómo va el mes en una frase */
+function saludo(j,rm,ra){
+  const n=(cfg.nombre||'').trim(), f=!j.length?'':rm.n?`Este mes llevas ${rm.n} ${rm.n===1?'partido':'partidos'}${rm.d?` y ${rm.g} ${rm.g===1?'victoria':'victorias'}`:''}.${ra.tipo==='g'&&ra.act>2?` ¡${ra.act} seguidas!`:''}`:`Tu último partido fue el ${larga(j.at(-1).fecha)}.`;
+  return `<div class="hola"><h1>${n?'Hola, '+esc(n):esNuevo()?NOMBRE:'¡Hola!'}</h1>${f?`<p class="mut">${f}</p>`:''}${n||demo||esNuevo()?'':'<button class="enl" data-a="nombre">Pon tu nombre</button>'}</div>`;
+}
 function vInicio(){
-  const j=jugados(), f=futuros()[0], falta=sinResultado(), m=hoy().slice(0,7), rm=resumen(j.filter(x=>x.fecha.startsWith(m))), ra=racha(j), nv=niveles.at(-1);
-  return `<header class="una"><h1>${NOMBRE}</h1><div class="fila">${!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone?'<button data-a="instalar">Instalar</button>':''}<button class="gear" data-a="tab" data-k="ajustes" aria-label="Ajustes">${ico('ajustes')}</button></div></header>
+  const j=jugados(), f=futuros()[0], falta=sinResultado(), m=hoy().slice(0,7), rm=resumen(j.filter(x=>x.fecha.startsWith(m))), ra=racha(j);
+  return `<header class="una">${saludo(j,rm,ra)}<div class="fila">${!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone?'<button data-a="instalar">Instalar</button>':''}<button class="gear" data-a="tab" data-k="ajustes" aria-label="Ajustes">${ico('ajustes')}</button></div></header>
   <section class="hero">${PISTA}${f?`<p>Próximo partido · ${larga(f.fecha)}${f.hora?' · '+f.hora:''}</p><div class="d">${cuentaAtras(f)}</div><p>${f.companero?'Con '+esc(f.companero):'Sin compañero'}${rivales(f).length?' contra '+esc(rivales(f).join(' y ')):''}${f.club?' · '+esc(f.club):''}</p>${f.objetivo?`<p><b>Objetivo:</b> ${esc(f.objetivo)}</p>`:''}<div class="fila"><button data-a="ver" data-id="${f.id}">Ver previa</button><button class="sec" data-a="ics" data-id="${f.id}">Al calendario</button></div>`
     :esNuevo()?`<p>Tu diario de pádel</p><div class="d">¿Jugamos?</div><p>Cuatro preguntas rápidas y la app se adapta a ti.</p><div class="fila" style="margin-top:10px"><button data-a="hola">Empezar</button><button class="sec" data-a="demo">Ver un ejemplo</button></div>`
     :`<p>Sin partidos a la vista</p><div class="d">¿Jugamos?</div><div class="fila" style="margin-top:10px"><button data-a="nuevo">Apuntar partido</button></div>`}</section>
@@ -320,7 +331,7 @@ function vInicio(){
   ${avisosInicio()}
   ${!j.length?'':`<section class="caja"><h2>Último partido</h2>${tarjeta(j.at(-1))}${j.length>1?`<div class="fila" style="margin-top:10px"><span class="mut crece">Tus últimos ${Math.min(5,j.length)}</span><div class="forma">${j.slice(-5).map(x=>{const r=resultado(x);return `<i class="${r}">${r==='g'?'V':r==='p'?'D':'–'}</i>`}).join('')}</div></div>`:''}</section>`}
   ${cajaFoco()}
-  ${losMenus(rm,ra,nv)}
+  ${losMenus()}
   ${!xs.length&&!demo&&!esNuevo()?'<button data-a="demo">Probar con datos de ejemplo</button>':''}`;
 }
 function linea(v){const mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1,p=v.map((y,i)=>[10+i*300/(v.length-1||1),56-(y-mn)/r*44]);
@@ -348,7 +359,7 @@ function resBusca(){
 document.addEventListener('input',e=>{if(e.target.id!=='pq')return;pq=e.target.value;const v=!!pq.trim();$('pres').hidden=!v;$('pmes').hidden=v;$('pres').innerHTML=v?resBusca():''});
 function vStats(){
   const todo=jugados(), a=todo.filter(x=>periodo==='todo'||x.fecha.startsWith(periodo==='mes'?mes:mes.slice(0,4)));
-  let h=`<header><h1>Estadísticas</h1></header><div class="seg">${[['mes','Mes'],['ano','Año'],['todo','Todo']].map(([k,t])=>`<button data-a="periodo" data-k="${k}" aria-pressed="${periodo===k}">${t}</button>`).join('')}</div>`;
+  let h=cabJuego()+`<div class="seg">${[['mes','Mes'],['ano','Año'],['todo','Todo']].map(([k,t])=>`<button data-a="periodo" data-k="${k}" aria-pressed="${periodo===k}">${t}</button>`).join('')}</div>`;
   if(periodo!=='todo')h+=`<div class="fila"><button data-a="${periodo==='mes'?'mes':'ano'}" data-n="-1" aria-label="Anterior">${ico('atras')}</button><b class="crece d" style="text-align:center;text-transform:none">${periodo==='mes'?mesTxt(mes):mes.slice(0,4)}</b><button data-a="${periodo==='mes'?'mes':'ano'}" data-n="1" aria-label="Siguiente">${ico('sigue')}</button></div>`;
   if(!a.length)return h+`<div class="caja"><p>${todo.length?'No hay partidos con resultado en este periodo.':'Aquí verás con quién ganas más, en qué lado y con qué golpes. Empieza con tu primer partido.'}</p><div class="fila">${todo.length?'<button class="pri" data-a="periodo" data-k="todo">Ver todos los partidos</button>':'<button class="pri" data-a="nuevo">Apuntar partido</button><button data-a="demo">Ver un ejemplo</button>'}</div></div>`;
   const s=resumen(a), mo=momentos(a), ra=racha(a);
@@ -395,7 +406,10 @@ function golpeFlojo(){
   const a=jugados().slice(-15), v=Object.entries(GOLPES).map(([k,n])=>{const t=a.map(x=>+x.golpes?.[k]||0).filter(Boolean);return{k,n,c:t.length,m:media(t)}}).filter(x=>x.c>2).sort((x,y)=>x.m-y.m);
   return v.length>1&&v[0].m<4&&v[0].m<v.at(-1).m?v[0]:null;
 }
-function cajaFoco(){const g=golpeFlojo();return g?`<section class="caja"><h2 style="margin-bottom:4px">Tu nota más baja: ${g.n.toLowerCase()}</h2><p>Te pones un ${nota1(g.m)} de 5 en tus últimos ${g.c} partidos puntuados.</p><button data-a="foco" data-k="${g.k}" style="width:100%;margin-top:6px">Ver ejercicios</button></section>`:''}
+function cajaFoco(){const g=golpeFlojo(), j=jugados(), pun=j.filter(x=>Object.keys(x.golpes||{}).length>1).length, u=j.at(-1);
+  /* a quien empieza: qué gana apuntando y cuánto le falta */
+  if(!g&&j.length&&pun<3)return `<section class="caja"><h2 style="margin-bottom:4px">¿Qué golpe te conviene entrenar?</h2><p>Puntúa tus golpes en 3 partidos y aquí verás tu nota más baja, con ejercicios para mejorarla.</p>${barra('Puntuados',pun,pun+' de 3',3)}${Object.keys(u.golpes||{}).length>1?'':`<button data-a="puntuar" data-id="${u.id}" style="width:100%;margin-top:6px">Puntuar mi último partido</button>`}</section>`;
+  return g?`<section class="caja"><h2 style="margin-bottom:4px">Tu nota más baja: ${g.n.toLowerCase()}</h2><p>Te pones un ${nota1(g.m)} de 5 en tus últimos ${g.c} partidos puntuados.</p><button data-a="foco" data-k="${g.k}" style="width:100%;margin-top:6px">Ver ejercicios</button></section>`:''}
 function vPalas(){
   const orden2=[...palas].sort((a,b)=>(b.id===cfg.pala)-(a.id===cfg.pala)||a.retirada-b.retirada);
   let h=`<header><div class="fila"><button class="gear" data-a="tab" data-k="inicio" aria-label="Volver">${ico('atras')}</button><h1>Palas</h1></div><button class="pri" data-a="palanueva">Añadir</button></header>`;
@@ -464,7 +478,7 @@ function vAjustes(){
 }
 function pintar(){
   $('vista').innerHTML=(demo?'<div class="aviso"><span>Estás viendo datos de ejemplo.</span><button data-a="salirdemo">Salir</button></div>':'')+({inicio:vInicio,partidos:vPartidos,stats:vStats,palas:vPalas,progreso:vProgreso,gastos:vGastos,ajustes:vAjustes,fisico:vFisico,catalogo:vCatalogo,grupos:vGrupos,entrenador:vEntrenador})[tab]();
-  $('nav').innerHTML=[['inicio','Inicio'],['partidos','Partidos'],['mas','Apuntar'],['stats','Stats'],['fisico','Físico']].map(([k,t])=>`<button ${k==='mas'?'class="mas" data-a="nuevo"':`data-a="tab" data-k="${k}"`} ${(tab===k||k==='inicio'&&!['partidos','stats','fisico'].includes(tab))?'aria-current="page"':''}>${ico(k==='partidos'?'lista':k)}${t}</button>`).join('');
+  $('nav').innerHTML=[['inicio','Inicio'],['partidos','Partidos'],['mas','Apuntar'],['stats','Tu juego'],['entrenador','Entrenar']].map(([k,t])=>`<button ${k==='mas'?'class="mas" data-a="nuevo"':`data-a="tab" data-k="${k}"`} ${k===(SITIO[tab]||'inicio')?'aria-current="page"':''}>${ico(k==='partidos'?'lista':k)}${t}</button>`).join('');
 }
 
 /* ---------- formulario ---------- */
@@ -844,7 +858,7 @@ function formGasto(g){gEd=g||null;abre(`<h2>${g?'Editar gasto':'Nuevo gasto'}</h
 /* progreso: nivel, retos, logros */
 function vProgreso(){
   const n=nivelPropio(), r=retosMes(hoy().slice(0,7)), l=logros(), u=n.h.at(-1);
-  return volver('Progreso')+`
+  return cabJuego()+`
   <section class="caja"><div class="fila"><div class="crece"><div class="iw"><h2>Nivel propio</h2>${inf('nivel')}</div><p class="mut">${!n.n?(n.hay?'Tu punto de partida':'Sale con tu primer partido'):n.n<10?`Provisional: ${n.n} de 10 partidos`:n.n+' partidos'}${u?` · último ${u.d>=0?'+':''}${dec(u.d)}`:''}</p></div><span class="d" style="font-size:34px">${n.hay?dec(n.R):'–'}</span></div>${n.n>1?linea(n.h.slice(-30).map(p=>p.R)):''}
   <details><summary>Cómo se calcula</summary><p class="mut">Es un Elo adaptado a la escala 0-7. Victoria esperada E = 1 / (1 + 10^(nivel rival − media de tu pareja)). Resultado real = 75 % ganar o perder + 25 % proporción de juegos. Cambio = K × peso × (real − E), con K 0,2 en los 10 primeros partidos y 0,1 después. Peso: amistoso 1, liga 1,2, torneo 1,35, FMP 1,5. Un solo set y un americano valen la mitad; lo que no se terminó no cuenta. Nunca bajas al ganar ni subes al perder.</p><p class="mut">La app también aprende el nivel de tu gente: cuando tú subes, baja el de tus rivales y sube el de tu compañero. A quien no conoce le pone tu último nivel de Playtomic apuntado o, si no hay, tu nivel de partida. Si escribes los niveles en el partido, usa esos. No está validado ni equivale al nivel de Playtomic.</p></details>
   <label>Nivel de partida<input id="nivelini" type="number" inputmode="decimal" step="0.01" min="0" max="7" value="${n.ini}"></label></section>
@@ -871,7 +885,7 @@ function formHola(){
   <h3>¿Cómo juegas?</h3>${ch('hniv',Object.entries(NIVH).map(([k,v])=>[k,v[0]]),k=>k===hv.niv)}
   ${niveles.length?'':campo('h-pt','Nivel de Playtomic, si lo sabes','','type="number" inputmode="decimal" step="0.01" min="0" max="7"')}
   <h3>¿En qué lado?</h3>${ch('hlado',[['Drive','Drive'],['Revés','Revés']],k=>k===hv.lado)}<p class="mut">Déjalo sin marcar si juegas en los dos.</p>
-  <h3>¿Para qué la quieres?</h3>${ch('hmeta',Object.entries(METAS),k=>hv.metas.includes(k))}<p class="mut">Marca las que quieras: es lo que verás primero en Inicio.</p>
+  <h3>¿Para qué la quieres?</h3>${ch('hmeta',Object.entries(METAS),k=>hv.metas.includes(k))}<p class="mut">Marca las que quieras: Inicio te lo pondrá a mano.</p>
   <div class="pie"><button data-a="cancelar">Cancelar</button><button class="pri" data-a="ponhola">Guardar</button></div>`);dlgIni=estadoDlg();
 }
 function guardaHola(){
@@ -891,25 +905,20 @@ function avisosInicio(){
   return (cfg.well&&!wellness.some(w=>w.fecha===hoy())?'<button class="wbtn" data-a="well"><b>¿Cómo estás hoy?</b><span>Se rellena en 20 segundos</span></button>':'')
   +molestias().slice(0,1).map(o=>`<button class="wbtn" data-a="tab" data-k="fisico"><b>${o.z}: ojo</b><span>Molestias en ${o.n} de tus últimos ${o.t} partidos</span></button>`).join('');
 }
-/* todo lo demás en dos listas: lo que ya usas arriba (primero lo que has dicho que buscas) y lo que aún no, plegado */
-function losMenus(rm,ra,nv){
-  const n=nivelPropio(), r=retosMes(hoy().slice(0,7)), l=logros(), gm=total(todosGastos().filter(g=>g.fecha.startsWith(hoy().slice(0,7)))), M=+hoy().slice(5,7), anio=M===1?+hoy().slice(0,4)-1:+hoy().slice(0,4);
-  const mt=cfg.metas||[], j=jugados().length>0, u=n.h.at(-1), ok=r.filter(x=>x.v>=x.m).length, ent=entrenos.filter(e=>e.fecha.startsWith(hoy().slice(0,7))).length, p=palaDe(cfg.pala), s=p&&statsPala(p), grip=s&&s.gripH>=(cfg.gripH||10);
+/* lo que no tiene pestaña propia, más lo que hayas dicho que buscas */
+function losMenus(){
+  const n=nivelPropio(), gm=total(todosGastos().filter(g=>g.fecha.startsWith(hoy().slice(0,7)))), M=+hoy().slice(5,7), anio=M===1?+hoy().slice(0,4)-1:+hoy().slice(0,4);
+  const mt=cfg.metas||[], u=n.h.at(-1), p=palaDe(cfg.pala), s=p&&statsPala(p), grip=s&&s.gripH>=(cfg.gripH||10);
   const f=(a,t,sub,v='')=>`<button ${a}><span>${t}${sub?`<small>${sub}</small>`:''}</span><b>${v}</b>${ico('sigue')}</button>`, ir=k=>`data-a="tab" data-k="${k}"`;
-  /* [se usa, fila, nombre corto, con qué respuesta de los primeros pasos sube] */
-  const J=[[rm.n>0,f(ir('stats'),'Este mes',[rm.d&&rm.pc+' % ganados',ra.act>1&&ra.tipo!=='e'&&`racha de ${ra.act} ${ra.tipo==='g'?'victorias':'derrotas'}`].filter(Boolean).join(' · '),rm.n+(rm.n===1?' partido':' partidos')),'','apuntar'],
-    [n.hay,f(ir('progreso'),'Nivel propio',u?`Último partido: ${u.d>=0?'+':''}${dec(u.d)}`:'',n.hay?dec(n.R):''),'nivel propio','mejorar'],
-    [j||nv,f('data-a="nivel"','Nivel Playtomic',nv?'Apuntado el '+larga(nv.f):'Apúntalo a mano',nv?dec(nv.v):''),'nivel Playtomic',''],
-    [1,f(ir('grupos'),'Grupos',demo||!misGr.length?'Ranking con tu gente':esc(misGr.map(g=>g.nombre).join(' · '))),'','grupo'],
-    [1,f(ir('entrenador'),'Entrenador',sesiones.length?sesiones.length+(sesiones.length===1?' sesión montada':' sesiones montadas'):'Ejercicios y sesiones'),'',mt.includes('clase')?'clase':'mejorar'],
-    [j,f(ir('progreso'),'Retos y logros',`${l.filter(x=>x.f).length} de ${l.length} logros`,r.length?ok+'/'+r.length+' retos':''),'retos y logros',''],
-    [entrenos.length>0||mt.includes('cuerpo'),f(ir('fisico'),'Entrenos del mes','',ent),'entrenos','cuerpo'],
-    [jugados().some(x=>x.fecha.startsWith(String(anio))),f(`data-a="wrapped" data-n="${anio}"`,`Tu ${anio} en pista`,M===12||M===1?'El resumen del año ya está listo':'Resumen del año, hasta hoy'),'','']];
-  const T=[[palas.length>0,p?f(ir('palas'),esc(nombrePala(p)),grip?`Toca cambiar el overgrip: ${num(s.gripH)} h`:'La pala que usas ahora',s.r.d?s.r.pc+' %':''):f(palas.length?ir('palas'):'data-a="palanueva"','Palas',palas.length?'':'Compara rendimiento y desgaste',palas.length||''),'palas'],
-    [todosGastos().length>0,f(ir('gastos'),'Gasto del mes','',Math.round(gm)+' €'),'gastos']];
-  const peso=x=>x[3]&&mt.includes(x[3])?0:1, li=(t,a)=>a.length?`<h3 class="tl">${t}</h3><div class="lis">${a.map(x=>x[1]).join('')}</div>`:'', no=[...J,...T].filter(x=>!x[0]&&x[2]);
-  return li('Tu juego',J.filter(x=>x[0]).sort((a,b)=>peso(a)-peso(b)))+li('Tu material',T.filter(x=>x[0]))
-  +(no.length?`<details style="margin:0"><summary>Más: ${no.map(x=>x[2]).join(', ')}</summary><div class="lis dentro">${no.map(x=>x[1]).join('')}</div></details>`:'');
+  const gr=f(ir('grupos'),'Grupos',demo||!misGr.length?'Compite con tu gente en un ranking':esc(misGr.map(g=>g.nombre).join(' · ')));
+  return `<h3 class="tl">También tienes</h3><div class="lis">${[mt.includes('grupo')&&gr,
+    u&&f(ir('progreso'),'Tu nivel',`Último partido: ${u.d>=0?'+':''}${dec(u.d)}`,dec(n.R)),
+    (mt.includes('mejorar')||mt.includes('clase'))&&f(ir('entrenador'),'Ejercicios',sesiones.length?sesiones.length+(sesiones.length===1?' sesión montada':' sesiones montadas'):'60 ejercicios con dibujo animado'),
+    mt.includes('cuerpo')&&f(ir('fisico'),'Calentamiento','Guiado, antes de jugar'),
+    !mt.includes('grupo')&&gr,
+    p?f(ir('palas'),esc(nombrePala(p)),grip?`Toca cambiar el overgrip: ${num(s.gripH)} h`:'La pala que usas ahora',s.r.d?s.r.pc+' %':''):f(ir('palas'),'Palas','Mira con cuál juegas mejor'),
+    f(ir('gastos'),'Gastos',todosGastos().length?'Este mes':'Cuánto te cuesta jugar',todosGastos().length?Math.round(gm)+' €':''),
+    jugados().some(x=>x.fecha.startsWith(String(anio)))&&f(`data-a="wrapped" data-n="${anio}"`,`Tu ${anio} en pista`,M===12||M===1?'El resumen del año ya está listo':'Resumen del año, hasta hoy')].filter(Boolean).join('')}</div>`;
 }
 
 /* wrapped */
@@ -1413,12 +1422,12 @@ let limE=6;
 const fuente=(t,n)=>`<li>${t} <a href="https://pubmed.ncbi.nlm.nih.gov/${n}/" target="_blank" rel="noopener">PubMed ↗</a></li>`;
 function vFisico(){
   const nc=nivCal(), ult=[...entrenos].reverse().slice(0,limE);
-  return `<header><h1>Físico</h1></header>${cajaMolestias()}${cajaWell()}
+  return `${cabEntrena()}${cajaMolestias()}${cfg.well?cajaWell():''}
   <section class="caja"><div class="iw"><h2>Calentamiento</h2>${inf('ramp')}</div><p>Específico de pádel, con un muñeco que hace cada ejercicio y temporizador.</p>
   <h3 class="iw">Tu nivel${inf('nivcal')}</h3><div class="chips" role="group" aria-label="Nivel del calentamiento">${Object.entries(NIVC).map(([k,v])=>`<button data-a="nivcal" data-k="${k}" aria-pressed="${k===nc}">${v[0]}</button>`).join('')}</div>
   <p class="mut">${NIVC[nc][1]}</p><button class="pri" data-a="ramp" style="width:100%">Empezar · ${listaCal(nc).length} ejercicios, ${minCal(nc)} min</button><p class="mut">${statCalent()}</p>
   <details id="cejs" ${$('cejs')?.open?'open':''}><summary>Ver los ejercicios</summary><p class="mut">Toca la «i» para ver el movimiento y para qué vale.</p>${NIVC[nc][2].map(([f,es])=>`<h3>${f}</h3><ul class="cej">${es.map(([id,s,d])=>`<li><div class="iw"><span><b>${EJ[id][0]}</b><br><small>${mmss(s)}${d?' · '+d:''}</small></span>${inf('ej-'+id)}</div></li>`).join('')}</ul>`).join('')}<p class="mut">Sin estiramientos estáticos largos justo antes de jugar: 60 segundos o más por músculo restaron de media un 4,6 % de rendimiento; menos de 60, un 1,1 % (Behm, 2016).</p></details></section>
-  ${cajaCarga()}
+  ${cfg.well?'':cajaWell()}${cajaCarga()}
   <section class="caja"><div class="fila"><h2 class="crece" style="margin:0">Entrenos</h2><button class="pri" data-a="entreno">Apuntar</button></div>
   ${ult.map(filaEntreno).join('')||'<p class="mut">Clases, gimnasio, partidos de entreno u otros deportes: todo suma a tu carga.</p>'}${entrenos.length>limE?`<button data-a="mase" style="width:100%;margin-top:8px">Ver más (${entrenos.length-limE})</button>`:''}</section>
   <details><summary>Fuentes</summary><ul class="frases">
@@ -2242,7 +2251,7 @@ function refrescaEj(){
 }
 function vEntrenador(){
   if(!EJE&&!ejErr)cargaEj().then(()=>{if(tab==='entrenador')pintar()});
-  const mo=entV==='montar', ms=entV==='sesiones', cab=`<header><div class="fila"><button class="gear" data-a="${mo||ms?'evista':'tab'}" data-k="${mo||ms?'lista':'inicio'}" aria-label="Volver">${ico('atras')}</button><h1>${mo?(sesA.id?'Editar sesión':'Nueva sesión'):ms?'Mis sesiones':'Entrenador'}</h1></div>${mo||ms?'':`<button data-a="evista" data-k="sesiones">Sesiones${sesiones.length?` (${sesiones.length})`:''}</button>`}</header>`;
+  const mo=entV==='montar', ms=entV==='sesiones', cab=mo||ms?`<header><div class="fila"><button class="gear" data-a="evista" data-k="lista" aria-label="Volver">${ico('atras')}</button><h1>${mo?(sesA.id?'Editar sesión':'Nueva sesión'):'Mis sesiones'}</h1></div></header>`:cabEntrena(`<button data-a="evista" data-k="sesiones">Mis sesiones${sesiones.length?` (${sesiones.length})`:''}</button>`);
   if(mo)return cab+vMontar();
   if(entV==='sesiones')return cab+vSesiones();
   return `${cab}
@@ -2325,7 +2334,7 @@ async function recibeSes(c){
   let s;try{const j=JSON.parse(deb64(c));if(j[0]!==1)throw 0;s=limpiaSes({nombre:txt(j[1],60)||'Sesión recibida',ej:j[2].map(x=>({e:x[0],m:x[1]}))})}catch(e){return aviso('Ese enlace de sesión no es válido')}
   await cargaEj();if(!EJE)return aviso('No he podido cargar los ejercicios');s.ej=s.ej.filter(x=>EJS[x.e]);if(!s.ej.length)return aviso('Ese enlace de sesión no es válido');
   const safari=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone;
-  sesRec=s;abre(`<h2>Te han pasado una sesión</h2><p><b>${esc(s.nombre)}</b> · ${minSes(s)} min</p><ol class="pasos">${s.ej.map(x=>`<li>${esc(EJS[x.e].n)} (${x.m} min)</li>`).join('')}</ol>${safari?'<p class="mut">Si usas la app desde la pantalla de inicio, copia el enlace y pégalo allí (Entrenador → Mis sesiones → Pegar sesión): Safari y la app guardan los datos por separado.</p>':''}<div class="pie"><button data-a="cancelar">Ahora no</button><button class="pri" data-a="srec">Guardarla en mis sesiones</button></div>`);
+  sesRec=s;abre(`<h2>Te han pasado una sesión</h2><p><b>${esc(s.nombre)}</b> · ${minSes(s)} min</p><ol class="pasos">${s.ej.map(x=>`<li>${esc(EJS[x.e].n)} (${x.m} min)</li>`).join('')}</ol>${safari?'<p class="mut">Si usas la app desde la pantalla de inicio, copia el enlace y pégalo allí (Entrenar → Mis sesiones → Pegar sesión): Safari y la app guardan los datos por separado.</p>':''}<div class="pie"><button data-a="cancelar">Ahora no</button><button class="pri" data-a="srec">Guardarla en mis sesiones</button></div>`);
 }
 setTimeout(()=>{const m=/^#s=([A-Za-z0-9_-]+)$/.exec(location.hash);if(m){history.replaceState(null,'',location.pathname+location.search);recibeSes(m[1])}},0);
 async function pegaSes(){
@@ -2446,7 +2455,7 @@ document.addEventListener('click',ev=>{
   if(clicEntr(a,k,n,id,b)||clicGr(a,k,n,id,b)||clicLiga(a,k,n,id,b)||clicCat(a,k,n,id,b)||clicFase3(a,k,n,id,b)||clicFase2(a,k,n,id,b))return;
   if(a==='gente')tocaGente(k);
   else if(a==='fmodo')ponModo(k);
-  else if(a==='tab'){tab=k;pq='';limG=40;dia='';pintar();scrollTo(0,0)}
+  else if(a==='tab'){if(k==='entrenador')entV='lista';tab=k;pq='';limG=40;dia='';pintar();scrollTo(0,0)}
   else if(a==='nuevo'){avisado='';formulario()}
   else if(a==='ver')ficha(id);
   else if(a==='editar'){avisado='';formulario(xs.find(x=>x.id===id))}
@@ -2454,6 +2463,9 @@ document.addEventListener('click',ev=>{
   else if(a==='guardar')guardaForm();
   else if(a==='borrar'){if(b.textContent!=='¿Seguro? Borrar'){b.textContent='¿Seguro? Borrar';return}const x=xs.find(y=>y.id===ed.id), i=xs.indexOf(x), dm=demo, enG=!demo&&Object.entries(x.gr||{}).some(([g,l])=>l.p&&grDe(g));xs=xs.filter(y=>y!==x);guardar();cierra();pintar();avisoDes(enG?'Borrado de tu diario. En el grupo sigue contando':'Partido borrado',()=>{xs.splice(i,0,x);guardar()},()=>{if(!dm)x.fotos.forEach(quitaFoto)})}
   else if(a==='deshacer'){const f=desF;if(!f)return;desF=null;f.volver();pintar();aviso('Recuperado')}
+  else if(a==='puntuar'){avisado='';formulario(xs.find(x=>x.id===id));const g=$('fb-gol');g.open=true;g.scrollIntoView({block:'start'})}
+  else if(a==='nombre')abre(`<h2>¿Cómo te llamas?</h2>${campo('nn','Tu nombre o apodo',cfg.nombre||'','maxlength="20" autocomplete="off"')}<p class="mut">Sale al abrir la app y en tus marcadores.</p><div class="pie"><button data-a="cancelar">Cancelar</button><button class="pri" data-a="ponnombre">Guardar</button></div>`);
+  else if(a==='ponnombre'){const v=$('nn').value.trim();if(!v)return falla('nn','Escribe tu nombre.');cfg.nombre=v;pon('padel.cfg',cfg);cierra();pintar()}
   else if(a==='foco'){ef=EF0();ef.g=[...GEJ[k]];vaEntr('lista')}
   else if(a==='cumple'){ed.cumplido=ed.cumplido===k?'':k;b.parentElement.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y.dataset.k===ed.cumplido))}
   else if(a==='golpe'){if(ed.golpes[k]===n)delete ed.golpes[k];else ed.golpes[k]=n;b.parentElement.querySelectorAll('button').forEach(y=>y.classList.toggle('on',ed.golpes[k]>=+y.dataset.n))}
