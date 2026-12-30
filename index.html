@@ -732,7 +732,7 @@ function limpiaCfg(c){const o={};if(!c||typeof c!=='object')return o;
   if(Object.hasOwn(TEMAS,c.tema))o.tema=c.tema;for(const k of ['acc','bg'])if(/^#[0-9a-f]{6}$/i.test(c[k]))o[k]=c[k];
   if(Array.isArray(c.metas))o.metas=c.metas.filter(m=>Object.hasOwn(METAS,m));for(const k of ['mas','entYo','hola'])if(typeof c[k]==='boolean')o[k]=c[k];
   if(typeof c.nombre==='string')o.nombre=c.nombre.slice(0,20);if(typeof c.well==='boolean')o.well=c.well;if(idOk(c.pala))o.pala=c.pala;if(['Drive','Revés'].includes(c.lado))o.lado=c.lado;
-  if(['principiante','intermedio','avanzado','pro'].includes(c.nivCal))o.nivCal=c.nivCal;if(+c.gripH>=2&&+c.gripH<=60)o.gripH=+c.gripH;if(hay(c.nivelIni)&&+c.nivelIni>=0&&+c.nivelIni<=7)o.nivelIni=+c.nivelIni;return o}
+  if(['principiante','intermedio','avanzado','pro'].includes(c.nivCal))o.nivCal=c.nivCal;if(Object.hasOwn(ANOS,c.anos))o.anos=c.anos;if(+c.gripH>=2&&+c.gripH<=60)o.gripH=+c.gripH;if(hay(c.nivelIni)&&+c.nivelIni>=0&&+c.nivelIni<=7)o.nivelIni=+c.nivelIni;return o}
 function limpiaRetos(r){return{metas:Object.fromEntries(Object.keys(RETOS).filter(k=>Number.isFinite(r.metas?.[k])).map(k=>[k,Math.max(0,Math.round(r.metas[k]))])),
   propios:(r.propios||[]).map(t=>({id:t.id,mes:/^\d{4}-\d\d$/.test(t.mes)?t.mes:hoy().slice(0,7),t:txt(t.t,40)||'Reto',meta:t.meta,val:t.val}))}}
 $('copia').onchange=async ev=>{
@@ -1421,14 +1421,53 @@ function interpreta(w){
   return{nv,fr,H};
 }
 function informe(w){const r=interpreta(w);return `<div class="semaforo iw s${r.nv}"><b>${['Listo para jugar','Precaución','Cuidado'][r.nv]}</b><span>Índice ${r.H} de 28 ${inf('indice')}</span></div><ul class="frases">${r.fr.map(f=>`<li>${f}</li>`).join('')}</ul><p class="mut">Es una orientación, no un diagnóstico. Si un dolor persiste o empeora, consulta con un fisioterapeuta o médico.</p>`}
+/* pregunta para una IA: cambia según el nivel y los años jugando. Los cuadros los dibuja la app para que la IA no se los invente */
+const ANOS={a1:['Menos de 1 año','Llevo menos de 1 año jugando: mi cuerpo aún se está acostumbrando, así que súbeme la carga poco a poco.'],a3:['De 1 a 3 años','Llevo entre 1 y 3 años jugando.'],mas:['Más de 3 años','Llevo más de 3 años jugando.']};
+const NIVIA={
+  principiante:{yo:'Estoy empezando en el pádel.',tono:'Háblame como a alguien que empieza: palabras de la calle, sin siglas ni términos de entrenamiento. Máximo 120 palabras sin contar los cuadros.',plan:'hoy y mañana',col:'día, qué hago, cuánto rato',extra:'Un solo consejo fácil para recuperarme mejor.'},
+  intermedio:{yo:'Juego a menudo, por afición.',tono:'Lenguaje sencillo. Si usas un término técnico, explícalo en pocas palabras. Máximo 170 palabras sin contar los cuadros.',plan:'los próximos 3 días',col:'día, qué hago, cuánto rato, intensidad (suave, media o alta)',extra:'Los 2 consejos que más me ayudarían esta semana.'},
+  avanzado:{yo:'Tengo nivel avanzado y entreno con regularidad.',tono:'Puedes usar términos de entrenamiento (carga, RPE), sin explicar lo básico. Ve al grano: máximo 220 palabras sin contar los cuadros.',plan:'los próximos 5 días',col:'día, sesión, minutos, RPE objetivo',extra:'Qué ajustarías de mi carga y qué dato mío lo justifica.'},
+  pro:{yo:'Compito en pádel.',tono:'Trátame como a un deportista que compite: preciso y sin explicar lo básico. Máximo 280 palabras sin contar los cuadros.',plan:'los próximos 7 días, orientados al próximo partido si lo hay',col:'día, sesión, minutos, RPE objetivo, para qué',extra:'Cómo ajustarías la carga, qué señal te haría cambiar el plan y qué no se puede saber con estos datos.'}
+};
+/* mismos cortes que el semáforo: valores desde 6 de 7 y dolor desde 4 y 7 de 10 */
+const barraIA=(v,m=7)=>((m===10?v>=7:v>=6)?'🟥':v>=4?'🟨':'🟩').repeat(v)+'⬜'.repeat(m-v);
+const diaIA=f=>f===hoy()?'hoy':f===menos(hoy(),1)?'ayer':f===menos(hoy(),-1)?'mañana':fecha(f).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
 function textoIA(){
-  const u=wellness.slice(-7), s=semanas();
-  return ['Soy jugador de pádel federado. Estos son mis datos de bienestar de los últimos días (escala 1 = muy bien, 7 = muy mal; dolor de 1 a 10):',
-    ...u.map(w=>`${w.fecha}: sueño ${w.s}, estrés ${w.e}, fatiga ${w.f}, agujetas ${w.a}${Object.keys(w.dolor).length?'; dolor: '+Object.entries(w.dolor).map(([z,v])=>z.toLowerCase()+' '+v).join(', ')+(Number.isInteger(w.lim)?`; me limita para jugar: ${LIM[w.lim].toLowerCase()}`:''):''}`),
-    `Carga (sRPE = RPE × minutos): esta semana ${s[7].v} UA; semanas anteriores: ${s.slice(0,7).map(x=>x.v).join(', ')} UA.`,
-    futuros()[0]?`Próximo partido: ${futuros()[0].fecha}${futuros()[0].comp?' ('+futuros()[0].comp+')':''}.`:'',
-    '¿Cómo interpretas mi estado y qué me recomiendas para hoy y los próximos días? No busco un diagnóstico médico.'].filter(Boolean).join('\n');
+  const nv=nivCal(), N=NIVIA[nv], alto=nv==='avanzado'||nv==='pro', u=wellness.filter(w=>w.fecha>menos(hoy(),14)&&w.fecha<=hoy()).slice(-7), w=u.at(-1), r=interpreta(w), s=semanas(), act=s[7].v, prev=media(s.slice(4,7).map(x=>x.v))||0;
+  const dol=x=>Object.entries(x.dolor).map(([z,v])=>`${z.toLowerCase()} ${v}/10`).join(', '), d28=x=>x.fecha>menos(hoy(),28)&&x.fecha<=hoy(), nP=jugados().filter(d28).length, nE=entrenos.filter(d28).length, fut=futuros()[0], rep=molestias();
+  const carga=!s.some(x=>x.v)?'Carga: no tengo datos, no la supongas.':alto?`Carga (sRPE = RPE × minutos) por semanas de 7 días, de la más antigua a la actual: ${s.map(x=>x.v).join(', ')} UA.${nv==='pro'?` Últimos 7 días, uno a uno: ${[6,5,4,3,2,1,0].map(i=>cargaEn(menos(hoy(),i),menos(hoy(),i))).join(', ')} UA.`:''} Un 0 puede ser descanso o que no lo apunté.`
+    :prev?`Actividad de los últimos 7 días: ${act>1.5*prev?'bastante más que':act>1.15*prev?'algo más que':act<.5*prev?'mucho menos que':act<.85*prev?'algo menos que':'parecida a'} lo normal en mis 3 semanas anteriores.`:'Actividad: aún no tengo semanas anteriores con las que comparar.';
+  const h=wellness.filter(x=>x.fecha<w.fecha&&x.fecha>=menos(w.fecha,28));
+  return [`Ayúdame a entender cómo está mi cuerpo para jugar al pádel. ${N.yo}${ANOS[cfg.anos]?' '+ANOS[cfg.anos][1]:''}`,'',
+    'MIS DATOS',
+    `Hoy es ${fecha(hoy()).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}. Último registro: ${diaIA(w.fecha)}${w.fecha===hoy()?'':' (hoy no lo he rellenado)'}. De 1 (muy bien) a 7 (muy mal):`,
+    ...WIT.map(([k,t])=>`${t}: ${barraIA(w[k])} ${w[k]}/7`),
+    ...Object.entries(w.dolor).map(([z,v])=>`Dolor de ${z.toLowerCase()}: ${barraIA(v,10)} ${v}/10`),
+    Object.keys(w.dolor).length?(Number.isInteger(w.lim)?`Cuánto me limita el dolor para jugar: ${LIM[w.lim].toLowerCase()}.`:''):'Dolor: no he marcado ninguno.',
+    `Mi app lo resume como: ${['🟢 listo para jugar','🟡 precaución','🔴 cuidado'][r.nv]}.${r.nv?' Motivos: '+r.fr.join(' '):''}`,
+    alto&&h.length>=7?`Suma de los cuatro valores: ${r.H} de 28. Mi media de las 4 semanas anteriores: ${num(media(h.map(hi)))}.`:'',
+    u.length>1?(alto?'Registros anteriores: '+u.slice(0,-1).map(x=>`${diaIA(x.fecha)}: sueño ${x.s}, estrés ${x.e}, fatiga ${x.f}, agujetas ${x.a}${Object.keys(x.dolor).length?', dolor '+dol(x):''}`).join('; ')+'.':`Mis ${u.length} últimos registros, sumando los cuatro valores (4 es lo mejor y 28 lo peor): ${u.map(hi).join(', ')}.${u.slice(0,-1).some(x=>Object.keys(x.dolor).length)?' Dolores esos días: '+u.slice(0,-1).filter(x=>Object.keys(x.dolor).length).map(x=>`${diaIA(x.fecha)}, ${dol(x)}`).join('; ')+'.':''}`):'',
+    rep.length?`Molestias que se repiten en mis partidos: ${rep.map(o=>`${o.z.toLowerCase()} (${o.n} de los últimos ${o.t})`).join(', ')}.`:'',
+    carga,`Últimas 4 semanas: ${nP} ${nP===1?'partido':'partidos'} y ${nE} ${nE===1?'entreno':'entrenos'} apuntados.`,
+    fut?`Próximo partido: ${diaIA(fut.fecha)}${fut.comp?` (${fut.comp.toLowerCase()})`:''}.`:'Próximo partido: ninguno apuntado.','',
+    'CÓMO QUIERO LA RESPUESTA',N.tono,'Que se entienda de un vistazo, en este orden:',
+    '1. Un semáforo (🟢, 🟡 o 🔴) y una frase: ¿juego, bajo el ritmo o descanso?',
+    '2. Mis barras de arriba, copiadas tal cual, y al lado de cada una qué significa en 3 a 6 palabras.',
+    `3. Una tabla con el plan para ${N.plan}. Columnas: ${N.col}.`,
+    `4. ${N.extra}`,'5. «Para si…»: una línea con las señales para dejar de jugar.','',
+    'REGLAS','Tu semáforo no puede ser más optimista que el de mi app.','Usa solo mis datos. Si falta algo importante, dilo y no lo inventes.','No me des un diagnóstico ni nombres posibles lesiones.','Si el dolor es de 7 o más, me limita bastante o no me deja jugar, no me propongas jugar y dime que lo valore un fisioterapeuta o médico.'
+  ].filter((l,i,a)=>l!==''||a[i-1]!==''&&['MIS DATOS','CÓMO QUIERO LA RESPUESTA','REGLAS'].includes(a[i+1])).join('\n');
 }
+function formIA(){
+  if(!wellness.some(w=>w.fecha>menos(hoy(),14)&&w.fecha<=hoy()))return aviso('Rellena antes cómo estás hoy');
+  abre(`<h2>Preguntar a una IA</h2><p>La app escribe la pregunta con tus datos y a tu medida. Tú la pegas en Claude, ChatGPT o la que uses.</p>
+  <h3>Tu nivel</h3><div class="chips" role="group" aria-label="Tu nivel">${Object.entries(NIVC).map(([k,v])=>pulsa('ianiv',k,nivCal()===k,v[0])).join('')}</div><p class="mut">Es el mismo que usa tu calentamiento.</p>
+  <h3>¿Cuánto llevas jugando? <span class="mut">(opcional)</span></h3><div class="chips" role="group" aria-label="Tiempo jugando">${Object.entries(ANOS).map(([k,v])=>pulsa('iaexp',k,cfg.anos===k,v[0])).join('')}</div>
+  <details style="margin-top:14px"><summary>Ver la pregunta</summary><p id="ia-t" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px"></p></details>
+  <p class="mut">Incluye datos de salud, como el sueño y los dolores. Al pegarla, los recibe la empresa de esa IA. No lleva tu nombre ni el de nadie.</p>
+  <div class="pie"><button data-a="cancelar">Cancelar</button><button class="pri" data-a="iacopia">Copiar pregunta</button></div>`);pintaIA();
+}
+function pintaIA(){$('ia-t').textContent=textoIA()}
 function cajaWell(){
   if(!cfg.well)return `<section class="caja"><div class="iw"><h2>¿Cómo estás hoy?</h2>${inf('well')}</div><p>Opcional. Sueño, estrés, fatiga, agujetas y dolores en 20 segundos. La app compara cada día con tu propia media.</p><button class="pri" data-a="wellon">Activarlo</button></section>`;
   const w=wellness.find(x=>x.fecha===hoy()), u=wellness.slice(-14);
@@ -1518,7 +1557,10 @@ function clicFase3(a,k,n,id,b){
   else if(a==='wv'){wv[k]=n;b.parentElement.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',+y.dataset.n===n))}
   else if(a==='wdolor'){if(k in wv.dolor)delete wv.dolor[k];else wv.dolor[k]=3;b.setAttribute('aria-pressed',k in wv.dolor);$('w-int').innerHTML=intensidades()}
   else if(a==='ponwell')guardaWellF();
-  else if(a==='wia'){if(!wellness.length){aviso('Rellena antes cómo estás hoy');return true}copia(textoIA()).then(ok=>{if(ok)aviso('Copiado: pégalo en Claude o ChatGPT')})}
+  else if(a==='wia'){formIA()}
+  else if(a==='ianiv'){cfg.nivCal=k;pon('padel.cfg',cfg);marcaUno(b,k);pintaIA();pintar()}
+  else if(a==='iaexp'){if(cfg.anos===k)delete cfg.anos;else cfg.anos=k;pon('padel.cfg',cfg);marcaUno(b,cfg.anos);pintaIA()}
+  else if(a==='iacopia')copia(textoIA()).then(ok=>{if(ok){cierra();aviso('Copiado: pégalo en Claude o ChatGPT')}})
   else if(a==='demo'){Object.assign(real3,{entrenos,wellness,calent});entrenos=ejemploEntrenos();wellness=ejemploWell();calent=[];return false}
   else if(a==='salirdemo'){({entrenos,wellness,calent}=real3);return false}
   else return false;
