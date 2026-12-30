@@ -1,0 +1,56 @@
+import json, os, subprocess, sys, time, urllib.request, urllib.error
+B='http://localhost:4444'; U=os.environ['UDID']; OUT='salida'; os.makedirs(OUT,exist_ok=True); R={}
+def ped(m,p,b=None,t=120):
+    q=urllib.request.Request(B+p,method=m,data=None if b is None else json.dumps(b).encode(),headers={'Content-Type':'application/json'})
+    try: return json.load(urllib.request.urlopen(q,timeout=t))['value']
+    except urllib.error.HTTPError as e: raise RuntimeError(e.read().decode()[:600])
+S=None
+for i in range(4):
+    try:
+        S=ped('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'Safari','platformName':'iOS','safari:useSimulator':True,'safari:deviceUDID':U}}},240); break
+    except Exception as e: print('sesion',i,e); time.sleep(10)
+if not S: sys.exit('No hay sesion con Safari')
+P='/session/'+S['sessionId']; R['equipo']=S['capabilities']
+def js(c,*a): return ped('POST',P+'/execute/sync',{'script':c,'args':list(a)})
+def jsa(c): return ped('POST',P+'/execute/async',{'script':'const fin=arguments[arguments.length-1];(async()=>{'+c+'})().then(fin,e=>fin("ERROR "+(e.msg||e.message||e)))','args':[]})
+def ve(u): ped('POST',P+'/url',{'url':u}); time.sleep(2); js(open('pruebas/revisa.js').read())
+def el(s): return list(ped('POST',P+'/element',{'using':'css selector','value':s}).values())[0]
+def toca(s): ped('POST',f'{P}/element/{el(s)}/click',{}); time.sleep(.6)
+def escribe(s,t): ped('POST',f'{P}/element/{el(s)}/value',{'text':t}); time.sleep(.5)
+def foto(n): time.sleep(.4); subprocess.run(['xcrun','simctl','io',U,'screenshot',f'{OUT}/{n}.png'],check=False,capture_output=True)
+def paso(n,f):
+    try: R[n]=f()
+    except Exception as e: R[n]='FALLO '+str(e)[:500]; foto('fallo-'+n)
+    print(n,'->',json.dumps(R[n],ensure_ascii=False)[:1500],flush=True)
+ped('POST',P+'/timeouts',{'script':40000,'pageLoad':60000,'implicit':0})
+L='http://localhost:8765/'
+def arranque():
+    ve(L); foto('01-inicio-vacio'); return js('return {ua:navigator.userAgent,ancho:innerWidth,alto:innerHeight,titulo:document.title,errs}')
+def avisos():
+    toca('[data-a=nuevo]'); foto('02-formulario'); escribe('#s00','6'); foto('03-teclado')
+    foco=js('return document.activeElement.id'); toca('[data-a=guardar]'); v=js('return avisoVisto()'); foto('04-aviso')
+    fechas=js("return ['f-fecha','f-hora'].map(i=>{const r=$(i).getBoundingClientRect(),c=$(i).closest('label').getBoundingClientRect();return [i,Math.round(r.width),Math.round(c.width),Math.round(r.height)]})")
+    escribe('#s01','3'); toca('[data-a=cancelar]'); d=js('return [dlg.open,avisoVisto()]'); toca('.pie [data-a=cancelar]')
+    return {'salta_a':foco,'aviso':v,'fechas':fechas,'descartar':d,'cerrado':not js('return dlg.open'),'errs':js('return errs')}
+def demo():
+    js("xs=[];pintar();document.querySelector('[data-a=demo]').click()"); jsa('await cargaCat()'); r=js('return barridoI()'); return {'problemas':r,'errs':js('return errs')}
+def capturas():
+    for i,t in enumerate(['inicio','partidos','stats','fisico','palas','catalogo','gastos','progreso']):
+        js("cierra();tab=arguments[0];pintar();scrollTo(0,0)",t); foto(f'1{i}-{t}')
+    return 'ok'
+def filtros():
+    js("cierra();cf=CF0();tab='catalogo';pintar();scrollTo(0,0)"); toca('[data-a=cfiltros]'); toca('#cfcuerpo [data-k=perfil][data-v=potencia]'); toca('#cfcuerpo [data-k=precio][data-v="200"]'); foto('20-filtros')
+    b=js("return $('cver').textContent"); toca('#cver'); foto('21-filtrado'); c=js("return $('ccount').textContent"); js('scrollTo(0,0)'); toca('[data-a=cmarca][data-k=Adidas]'); foto('22-posibles')
+    d=js("return document.querySelector('#cgrid h2').textContent"); js('scrollTo(0,0)'); toca('[data-a=cfborra]'); escribe('#cq','hack04'); foto('23-buscar')
+    return [b,c,d,js("return $('ccount').textContent"),js('return errs')]
+def oscuro():
+    js("document.activeElement.blur();cfg.tema='brasa';tema();tab='inicio';pintar();scrollTo(0,0)"); foto('30-oscuro'); js("formulario()"); foto('31-oscuro-form'); js("cierra();cfg.tema='laser';tema()"); return 'ok'
+def real():
+    ve('https://apps-diarias.github.io/Ese-eres-tu/'); time.sleep(5)
+    a=jsa("const r=await navigator.serviceWorker.getRegistration();return {sw:r&&(r.active||r.installing||{}).state,caches:await caches.keys()}")
+    g=jsa("const P=ms=>new Promise(r=>setTimeout(r,ms));tab='grupos';pintar();formCrear();$('g-n').value='Prueba';$('g-yo').value='Prueba';document.querySelector('[data-a=grcrearok]').click();for(let i=0;i<20&&!misGr.length;i++)await P(500);const n=misGr.length;await P(600);await rpc('g_borrarme');guardaSes(null);guardaRecu('');cierra();return {creado:n,errs}")
+    return {'sin_conexion':a,'grupos':g}
+for n,f in [('arranque',arranque),('avisos',avisos),('demo',demo),('capturas',capturas),('filtros',filtros),('oscuro',oscuro),('web_real',real)]: paso(n,f)
+json.dump(R,open(OUT+'/resultado.json','w'),ensure_ascii=False,indent=1)
+try: ped('DELETE',P)
+except Exception: pass

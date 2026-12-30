@@ -1,0 +1,36 @@
+# Abre la app en el simulador de iPhone con Safari y guarda resultado y capturas. No publica nada.
+name: Prueba en iPhone
+on:
+  push:
+    branches: [pruebas-iphone]
+permissions:
+  contents: read
+jobs:
+  iphone:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Arrancar iPhone
+        run: |
+          xcrun simctl list devices available | grep -E "iOS|iPhone"
+          U=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']; l=[]
+          for r,v in d.items():
+            if 'iOS' in r:
+              n=tuple(int(x) for x in r.split('iOS-')[1].split('-'))
+              l+=[(n,'Pro' not in x['name'] and 'Plus' not in x['name'] and 'Air' not in x['name'] and 'e' not in x['name'].split()[-1],x['name'],x['udid']) for x in v if x['name'].startswith('iPhone')]
+          l.sort(); print(l[-1][3]); print(l[-1],file=sys.stderr)")
+          echo "UDID=$U" >> $GITHUB_ENV
+          xcrun simctl boot $U && xcrun simctl bootstatus $U -b
+          sudo safaridriver --enable
+      - name: Probar
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          safaridriver -p 4444 --diagnose &
+          sleep 4
+          python3 pruebas/iphone.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: iphone, path: salida, if-no-files-found: ignore}
