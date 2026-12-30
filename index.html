@@ -1054,13 +1054,13 @@ const gomaCat=d=>d==null?null:DUR[d]<=1?'Blanda':DUR[d]===2?'Media':'Dura';
 function normCat(c){
   const ps=String(c.peso||'').match(/\d{3}/g)||[], pmin=ps.length?+ps[0]:null, pmx=ps.length?+ps[ps.length-1]:null;
   const col=Array.isArray(c.colores)?c.colores.map(x=>/^#[0-9a-f]{6}$/i.test(x||'')?x:null):[null,null];
-  return {...c,pmin,pmx,pmed:pmin?Math.round((pmin+pmx)/2):null,col,bcat:balCat(c.balance),txt:sinTilde([c.marca,c.modelo,c.jugador,c.anio].join(' '))};
+  return {...c,pmin,pmx,pmed:pmin?Math.round((pmin+pmx)/2):null,col,bcat:['Bajo','Medio','Alto'].includes(c.bcat)?c.bcat:balCat(c.balance),txt:sinTilde([c.marca,c.modelo,c.jugador,c.anio].join(' '))};
 }
 function cargaCat(){
   if(CAT||catCarga)return catCarga||Promise.resolve();
   catErr=false;
   catCarga=fetch('catalogo-palas.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-    CATM=d;CAT=(Array.isArray(d.palas)?d.palas:[]).filter(c=>c&&typeof c.id==='string'&&/^[a-z0-9-]{3,80}$/.test(c.id)&&c.marca&&c.modelo&&Number.isInteger(c.anio)).map(normCat);
+    CATM=d;CAT=(Array.isArray(d.palas)?d.palas:[]).filter(c=>c&&typeof c.id==='string'&&/^[a-z0-9-]{3,80}$/.test(c.id)&&c.marca&&c.modelo&&(c.anio===null||Number.isInteger(c.anio))).map(normCat);
   }).catch(()=>{catErr=true}).finally(()=>{catCarga=null});
   return catCarga;
 }
@@ -1087,7 +1087,7 @@ function filtra(){
   let l=CAT.filter(c=>(!q.length||q.every(w=>c.txt.includes(w)))&&(!cf.marca.length||cf.marca.includes(c.marca))&&(!cf.anio.length||cf.anio.includes(String(c.anio)))
     &&(!cf.forma.length||cf.forma.includes(c.forma))&&(!cf.balance.length||cf.balance.includes(c.bcat))&&(!cf.dureza.length||cf.dureza.includes(gomaCat(c.dureza)))
     &&(!cf.perfil.length||cf.perfil.includes(c.perfil))&&(!cf.nivel.length||cf.nivel.includes(c.nivel))&&(!cf.pmax||c.pvp!=null&&c.pvp<=+cf.pmax)&&(!cf.deseos||deseos.includes(c.id)));
-  const o={nuevas:(a,b)=>b.anio-a.anio||a.marca.localeCompare(b.marca)||a.modelo.localeCompare(b.modelo),barata:(a,b)=>(a.pvp??1e9)-(b.pvp??1e9),cara:(a,b)=>(b.pvp??-1)-(a.pvp??-1),ligera:(a,b)=>(a.pmed??1e9)-(b.pmed??1e9)}[cf.orden]||(()=>0);
+  const o={nuevas:(a,b)=>(b.anio||0)-(a.anio||0)||a.marca.localeCompare(b.marca)||a.modelo.localeCompare(b.modelo),barata:(a,b)=>(a.pvp??1e9)-(b.pvp??1e9),cara:(a,b)=>(b.pvp??-1)-(a.pvp??-1),ligera:(a,b)=>(a.pmed??1e9)-(b.pmed??1e9)}[cf.orden]||(()=>0);
   return l.sort(o);
 }
 const nFiltros=()=>['anio','forma','balance','dureza','perfil','nivel'].reduce((t,k)=>t+cf[k].length,0)+(cf.pmax?1:0);
@@ -1095,7 +1095,7 @@ function tarjetaC(c){
   const d=deseos.includes(c.id), m=ccmpL.includes(c.id);
   return `<article class="ccard"><button class="cimg" data-a="catver" data-id="${c.id}" aria-label="Ver ${esc(c.marca+' '+c.modelo)}">${catSVG(c)}</button>
   <button class="cora" data-a="deseo" data-id="${c.id}" aria-pressed="${d}" aria-label="Lista de deseos">${d?'♥':'♡'}</button>
-  <div class="cinfo"><span class="mut">${esc(c.marca)} · ${c.anio}</span><b>${esc(c.modelo)}</b><span class="mut">${[FN[c.forma],c.peso&&c.peso.replace('-','–')+' g'].filter(Boolean).join(' · ')}</span>${c.pvp!=null?`<span class="cprecio">${euros(c.pvp)}</span>`:''}</div>
+  <div class="cinfo"><span class="mut">${esc(c.marca)}${c.anio?' · '+c.anio:''}</span><b>${esc(c.modelo)}</b><span class="mut">${[FN[c.forma],c.peso&&c.peso.replace('-','–')+' g'].filter(Boolean).join(' · ')}</span>${c.pvp!=null?`<span class="cprecio">${euros(c.pvp)}</span>`:''}</div>
   <button class="ccmp" data-a="ccomp" data-id="${c.id}" aria-pressed="${m}">${m?'✓ Comparando':'Comparar'}</button></article>`;
 }
 function rejilla(){
@@ -1113,22 +1113,22 @@ function vCatalogo(){
   <label class="cbusca"><span class="sr">Buscar pala</span><input id="cq" type="search" enterkeyhint="search" placeholder="Busca modelo, marca o jugador" value="${esc(cf.q)}" autocomplete="off"></label>
   <div class="cmarcas" role="group" aria-label="Marcas">${marcas.map(m=>`<button data-a="cmarca" data-k="${esc(m)}" aria-pressed="${cf.marca.includes(m)}">${esc(m)}</button>`).join('')}</div>
   <div class="ctools"><button data-a="cfiltros">Filtros${nf?` (${nf})`:''}</button><button data-a="cdeseos" aria-pressed="${cf.deseos}">♥ Deseos${deseos.length?` (${deseos.length})`:''}</button><button class="pri" data-a="creco">¿Cuál me va?</button></div>
-  <p class="mut" id="ccount">${CAT?`${n} ${n===1?'pala':'palas'} · colecciones 2025-2027`:''}</p>
+  <p class="mut" id="ccount">${CAT?`${n} ${n===1?'pala':'palas'}`:''}</p>
   <div id="cgrid">${rejilla()}</div>
-  <p class="mut" style="margin-top:14px">Datos sacados de la web oficial de cada marca (${CATM?esc(CATM.fecha.split('-').reverse().join('-')):''}). El dibujo es propio y orientativo: forma real, colores aproximados. Por ahora hay ${marcas.length} marcas; iré añadiendo más.</p>
+  <p class="mut" style="margin-top:14px">Datos sacados de la web oficial de cada marca o de su distribuidor oficial (${CATM?esc(CATM.fecha.split('-').reverse().join('-')):''}). El dibujo es propio y orientativo: forma real, colores aproximados. Por ahora hay ${marcas.length} marcas; iré añadiendo más.</p>
   <section class="caja" style="margin-top:12px"><h2>¿No está tu pala?</h2><p class="mut">Puede ser de otra marca o de una temporada anterior. Apúntala a mano con sus datos.</p><button data-a="palamanual">Escribirla a mano</button></section>
   <div id="cbarw">${barraComp()}</div>`;
 }
 function refrescaCat(){
   const g=$('cgrid');if(!g)return;g.innerHTML=rejilla();
-  const c=$('ccount');if(c&&CAT){const n=filtra().length;c.textContent=`${n} ${n===1?'pala':'palas'} · colecciones 2025-2027`}
+  const c=$('ccount');if(c&&CAT){const n=filtra().length;c.textContent=`${n} ${n===1?'pala':'palas'}`}
   const w=$('cbarw');if(w)w.innerHTML=barraComp();
 }
 function fichaCat(id){
   const c=catDe(id);if(!c)return;
-  const filas=[['Forma',FN[c.forma]],['Peso',c.peso&&c.peso.replace('-','–')+' g'],['Balance',c.balance!=null?`${c.balance} mm (${c.bcat.toLowerCase()})`:null],['Tacto',DURT[c.dureza]],['Núcleo',c.nucleo],['Cara',c.cara],['Marco',c.marco],['Perfil',c.perfil&&PERT[c.perfil]+(c.perfilDeducido?' *':'')],['Nivel',NIVT[c.nivel]],['Segmento',c.segmento],['Precio',c.pvp!=null&&euros(c.pvp)]].filter(f=>f[1]);
+  const filas=[['Forma',FN[c.forma]],['Peso',c.peso&&c.peso.replace('-','–')+' g'],['Balance',c.balance!=null?`${c.balance} mm (${c.bcat.toLowerCase()})`:c.balanceTxt||c.bcat],['Tacto',DURT[c.dureza]],['Núcleo',c.nucleo],['Cara',c.cara],['Marco',c.marco],['Perfil',c.perfil&&PERT[c.perfil]+(c.perfilDeducido?' *':'')],['Nivel',NIVT[c.nivel]],['Segmento',c.segmento],['Precio',c.pvp!=null&&euros(c.pvp)]].filter(f=>f[1]);
   const web=CATM?.marcas?.[c.marca]||{}, d=deseos.includes(c.id), m=ccmpL.includes(c.id), mia=palas.find(p=>p.cat===c.id);
-  abre(`<div class="cficha">${catSVG(c,'grande')}</div><span class="mut">${esc(c.marca)} · Colección ${c.anio}</span><h2>${esc(c.modelo)}</h2>${c.jugador?`<p class="mut" style="margin-top:-4px">La usa ${esc(c.jugador)}</p>`:''}
+  abre(`<div class="cficha">${catSVG(c,'grande')}</div><span class="mut">${esc(c.marca)}${c.anio?' · Colección '+c.anio:''}</span><h2>${esc(c.modelo)}</h2>${c.jugador?`<p class="mut" style="margin-top:-4px">La usa ${esc(c.jugador)}</p>`:''}
   <div class="tabla"><table>${filas.map(([t,v])=>`<tr><td>${t}</td><td>${esc(v)}</td></tr>`).join('')}</table></div>
   ${c.potencia||c.control?`<h3>Valoración de la marca</h3>${c.potencia?barra('Potencia',c.potencia,nota1(c.potencia)+'/5',5):''}${c.control?barra('Control',c.control,nota1(c.control)+'/5',5):''}`:''}
   <p class="mut">${c.perfilDeducido?'* Perfil deducido de la valoración de potencia y control de la marca. ':''}${esc(web.precio||'')} ${c.balance!=null?'Balance: menos de 255 mm, bajo; 255-265, medio; más de 265, alto.':''}</p>
@@ -1147,21 +1147,21 @@ function filtrosCat(){
   ${g('nivel','Nivel que indica la marca',Object.entries(NIVT))}
   <div class="dos"><label>Precio máximo<select id="cpmax">${[['','Sin límite'],['100','100 €'],['150','150 €'],['200','200 €'],['250','250 €'],['300','300 €'],['350','350 €']].map(([v,t])=>`<option value="${v}" ${cf.pmax===v?'selected':''}>${t}</option>`).join('')}</select></label>
   <label>Ordenar<select id="corden">${[['nuevas','Más nuevas'],['barata','Precio: menor'],['cara','Precio: mayor'],['ligera','Más ligeras']].map(([v,t])=>`<option value="${v}" ${cf.orden===v?'selected':''}>${t}</option>`).join('')}</select></label></div>
-  <p class="mut">Si una marca no publica un dato, esa pala no aparece al filtrar por él.</p>
+  <p class="mut">Si una marca no publica un dato (por ejemplo, el año), esa pala no aparece al filtrar por él.</p>
   <div class="pie"><button class="izq" data-a="cfborra">Quitar todo</button><button class="pri" data-a="cancelar" id="cver">Ver ${filtra().length} palas</button></div>`);
 }
 function compara(){
   const l=ccmpL.map(catDe).filter(Boolean);if(l.length<2)return;
   const f=(t,fn)=>`<tr><td>${t}</td>${l.map(c=>`<td>${esc(fn(c)??'–')}</td>`).join('')}</tr>`;
-  abre(`<h2>Comparar</h2><div class="ccompara" style="grid-template-columns:repeat(${l.length},1fr)">${l.map(c=>`<div>${catSVG(c)}<b>${esc(c.modelo)}</b><span class="mut">${esc(c.marca)} ${c.anio}</span></div>`).join('')}</div>
-  <div class="tabla"><table>${f('Forma',c=>FN[c.forma])}${f('Peso',c=>c.peso&&c.peso.replace('-','–')+' g')}${f('Balance',c=>c.balance!=null?c.balance+' mm':null)}${f('Tacto',c=>DURT[c.dureza])}${f('Núcleo',c=>c.nucleo)}${f('Cara',c=>c.cara)}${f('Perfil',c=>PERT[c.perfil])}${f('Nivel',c=>NIVT[c.nivel])}${f('Potencia (marca)',c=>c.potencia&&nota1(c.potencia)+'/5')}${f('Control (marca)',c=>c.control&&nota1(c.control)+'/5')}${f('Precio',c=>c.pvp!=null?euros(c.pvp):null)}</table></div>
+  abre(`<h2>Comparar</h2><div class="ccompara" style="grid-template-columns:repeat(${l.length},1fr)">${l.map(c=>`<div>${catSVG(c)}<b>${esc(c.modelo)}</b><span class="mut">${esc(c.marca)} ${c.anio||''}</span></div>`).join('')}</div>
+  <div class="tabla"><table>${f('Forma',c=>FN[c.forma])}${f('Peso',c=>c.peso&&c.peso.replace('-','–')+' g')}${f('Balance',c=>c.balance!=null?c.balance+' mm':c.balanceTxt||c.bcat)}${f('Tacto',c=>DURT[c.dureza])}${f('Núcleo',c=>c.nucleo)}${f('Cara',c=>c.cara)}${f('Perfil',c=>PERT[c.perfil])}${f('Nivel',c=>NIVT[c.nivel])}${f('Potencia (marca)',c=>c.potencia&&nota1(c.potencia)+'/5')}${f('Control (marca)',c=>c.control&&nota1(c.control)+'/5')}${f('Precio',c=>c.pvp!=null?euros(c.pvp):null)}</table></div>
   <p class="mut">Las valoraciones de potencia y control solo existen donde la marca las publica, y cada marca usa su propia escala: no compares valoraciones entre marcas distintas.</p>
   <div class="pie"><button data-a="cvacia">Vaciar</button><button class="pri" data-a="cancelar">Cerrar</button></div>`);
 }
 
 /* parecidas: distancia por forma, peso, balance, tacto y perfil */
 const PARF={'lagrima|hibrida':.4,'diamante|hibrida':.6,'hibrida|redonda':.6,'diamante|lagrima':.7};
-const rasgos=c=>({forma:c.forma,peso:c.pmed,bal:c.balance,dur:c.dureza!=null?DUR[c.dureza]:null,per:c.perfil});
+const rasgos=c=>({forma:c.forma,peso:c.pmed,bal:c.balance??({Bajo:250,Medio:260,Alto:270}[c.bcat]??null),estBal:c.balance==null,dur:c.dureza!=null?DUR[c.dureza]:null,per:c.perfil});
 function rasgosPala(p){
   const c=p.cat&&catDe(p.cat);if(c)return rasgos(c);
   const fk=Object.keys(FN).find(k=>FN[k]===p.forma);
@@ -1176,13 +1176,13 @@ function distancia(a,b){
 function porque(a,b){
   const r=[];if(a.forma&&a.forma===b.forma)r.push('misma forma');
   if(a.peso&&b.peso){const d=Math.abs(a.peso-b.peso);r.push(d<=2?'mismo peso':'±'+d+' g')}
-  if(a.bal!=null&&b.bal!=null){if(a.est){if(balCat(a.bal)===balCat(b.bal))r.push('balance '+balCat(b.bal).toLowerCase())}else{const d=Math.abs(a.bal-b.bal);r.push(d<=2?'mismo balance':'balance ±'+d+' mm')}}
+  if(a.bal!=null&&b.bal!=null){if(a.est||a.estBal||b.estBal){if(balCat(a.bal)===balCat(b.bal))r.push('balance '+balCat(b.bal).toLowerCase())}else{const d=Math.abs(a.bal-b.bal);r.push(d<=2?'mismo balance':'balance ±'+d+' mm')}}
   if(a.dur!=null&&b.dur!=null&&(a.est?Math.abs(a.dur-b.dur)<=1:a.dur===b.dur))r.push(a.est?'tacto parecido':'mismo tacto');return r.join(' · ');
 }
 function parecidas(ref,excluye,titulo){
   const l=CAT.filter(c=>c.id!==excluye).map(c=>({c,d:distancia(ref,rasgos(c))})).sort((x,y)=>x.d-y.d).slice(0,5);
   abre(`<h2>${titulo}</h2><p class="mut">Ordenadas por parecido en forma, peso, balance, tacto y perfil, con los datos que publica cada marca. Parecida en la ficha no garantiza que la notes igual en pista.</p>
-  ${l.map(({c})=>`<button class="cfila" data-a="catver" data-id="${c.id}">${catSVG(c)}<span><b>${esc(c.marca)} ${esc(c.modelo)} ${c.anio}</b><span class="mut">${esc(porque(ref,rasgos(c))||'parecida en conjunto')}</span>${c.pvp!=null?`<span class="cprecio">${euros(c.pvp)}</span>`:''}</span></button>`).join('')}
+  ${l.map(({c})=>`<button class="cfila" data-a="catver" data-id="${c.id}">${catSVG(c)}<span><b>${esc(c.marca)} ${esc(c.modelo)} ${c.anio||''}</b><span class="mut">${esc(porque(ref,rasgos(c))||'parecida en conjunto')}</span>${c.pvp!=null?`<span class="cprecio">${euros(c.pvp)}</span>`:''}</span></button>`).join('')}
   <div class="pie"><button class="pri" data-a="cancelar">Cerrar</button></div>`);
 }
 
@@ -1212,10 +1212,10 @@ function puntua(c,r){
   if(r.juego==='polivalente'&&(c.forma==='lagrima'||c.forma==='hibrida'))s+=.5;
   if(c.forma&&r.juego)y.push(FN[c.forma].toLowerCase());
   if(r.codo==='si'){const d=c.dureza!=null?DUR[c.dureza]:null;if(d!=null&&d<=1){s+=1.5;y.push('goma blanda')}else if(d!=null&&d>=3){s-=1.5;n.push('goma dura')}
-    if(c.balance!=null&&c.balance>265){s-=1;n.push('balance alto')}if(c.pmx&&c.pmx>375)s-=.5}
+    if(c.bcat==='Alto'){s-=1;n.push('balance alto')}if(c.pmx&&c.pmx>375)s-=.5}
   if(r.peso==='ligera'&&c.pmed){if(c.pmed<=360){s+=1;y.push(c.peso+' g')}else if(c.pmed>365)s-=1}
   if(r.peso==='media'&&c.pmed&&c.pmed>=360&&c.pmed<=370)s+=.5;
-  s+=(c.anio-2025)*.1;
+  if(c.anio)s+=(c.anio-2025)*.1;
   return {s,y,n};
 }
 function recoVer(){
@@ -1224,14 +1224,14 @@ function recoVer(){
   const l=CAT.filter(c=>!r.pmax||c.pvp!=null&&c.pvp<=+r.pmax).map(c=>({c,...puntua(c,r)})).sort((a,b)=>b.s-a.s);
   const vistos=new Set(),top=[];for(const o of l){const k=o.c.marca+o.c.modelo;if(vistos.has(k))continue;vistos.add(k);top.push(o);if(top.length===6)break}
   abre(`<h2>Te pueden ir</h2>
-  ${top.length?top.map(({c,y,n})=>`<button class="cfila" data-a="catver" data-id="${c.id}">${catSVG(c)}<span><b>${esc(c.marca)} ${esc(c.modelo)} ${c.anio}</b><span class="mut">${esc(y.join(' · ')||'encaja en conjunto')}${n.length?' · ojo: '+esc(n.join(', ')):''}</span>${c.pvp!=null?`<span class="cprecio">${euros(c.pvp)}</span>`:''}</span></button>`).join(''):'<p>Ninguna pala del catálogo entra en ese presupuesto.</p>'}
+  ${top.length?top.map(({c,y,n})=>`<button class="cfila" data-a="catver" data-id="${c.id}">${catSVG(c)}<span><b>${esc(c.marca)} ${esc(c.modelo)} ${c.anio||''}</b><span class="mut">${esc(y.join(' · ')||'encaja en conjunto')}${n.length?' · ojo: '+esc(n.join(', ')):''}</span>${c.pvp!=null?`<span class="cprecio">${euros(c.pvp)}</span>`:''}</span></button>`).join(''):'<p>Ninguna pala del catálogo entra en ese presupuesto.</p>'}
   <p class="mut">Es una orientación con reglas sencillas, sacadas de los datos de cada marca. No hay estudios que digan qué pala es mejor para cada jugador: pruébala antes de comprar.${r.codo==='si'?' Con molestias de codo se suele aconsejar una goma más blanda y un balance que no sea alto, pero la evidencia es limitada; si te dura, ve al fisio.':''}</p>
   <div class="pie"><button data-a="creco">Cambiar respuestas</button><button class="pri" data-a="cancelar">Cerrar</button></div>`);
 }
 function esMia(id){
   const c=catDe(id);if(!c)return;
   const color=c.col[1]||c.col[0]||'#ff5a1f';
-  formPala(null,{marca:c.marca,modelo:`${c.modelo} ${c.anio}`,forma:FN[c.forma]||'Diamante',peso:c.pmed||'',balance:c.bcat||'',goma:gomaCat(c.dureza)||'',color:colorOk(color),cat:c.id});
+  formPala(null,{marca:c.marca,modelo:`${c.modelo} ${c.anio||''}`.trim(),forma:FN[c.forma]||'Diamante',peso:c.pmed||'',balance:c.bcat||'',goma:gomaCat(c.dureza)||'',color:colorOk(color),cat:c.id});
 }
 function clicCat(a,k,n,id,b){
   if(a==='palanueva'){cf.lim=40;tab='catalogo';pintar();scrollTo(0,0);if(dlg.open)cierra()}
