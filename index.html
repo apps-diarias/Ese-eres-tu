@@ -651,9 +651,9 @@ function formulario(x,limpio,quiero){
   <details><summary>Niveles y coste</summary><p class="mut">Opcional. El nivel (0 a 7) afina tu nivel propio; el coste va a Gastos.</p><div class="dos">${campo('f-ncomp','Nivel compañero',ed.nComp??'','type="number" inputmode="decimal" step="0.01" min="0" max="7"')}${campo('f-nriv','Nivel medio rivales',ed.nRiv??'','type="number" inputmode="decimal" step="0.01" min="0" max="7"')}</div>${campo('f-coste','Tu parte de la pista (€)',ed.coste??'','type="number" inputmode="decimal" step="0.01" min="0"')}</details>
   <details><summary>Sede y competición</summary><div id="f-sede"></div><div class="dos"><label>Pista<select id="f-pista">${opciones(['Indoor','Outdoor'],ed.pista)}</select></label><label>Competición<select id="f-comp">${opciones(COMPS,ed.comp)}</select></label></div>${campo('f-ronda','Ronda o jornada',ed.ronda,'maxlength="30"')}</details>
   <details id="fb-gol"><summary>Tus golpes (1 a 5)</summary><p class="mut">Puntúa solo los que quieras. Toca otra vez para borrar.</p>${Object.entries(GOLPES).map(([k,n])=>`<div class="golpe" role="group" aria-label="${n}"><span>${n}</span>${[1,2,3,4,5].map(v=>`<button data-a="golpe" data-k="${k}" data-n="${v}" class="${ed.golpes[k]>=v?'on':''}" aria-label="${n}: ${v}">${v}</button>`).join('')}</div>`).join('')}</details>
-  <details><summary>Sensaciones de la pala</summary><p class="mut">Una nota por cualidad. 5 es lo mejor; en confort, sin vibración.</p>${Object.entries(SENSA).map(([k,n])=>`<div class="golpe" role="group" aria-label="${n}"><span>${n}</span>${[1,2,3,4,5].map(v=>`<button data-a="sens" data-k="${k}" data-n="${v}" class="${ed.sp[k]>=v?'on':''}" aria-label="${n}: ${v}">${v}</button>`).join('')}</div>`).join('')}</details>
+  <details id="fb-sp"><summary>Sensaciones de la pala</summary><p class="mut">Una nota por cualidad. 5 es lo mejor; en confort, sin vibración.</p>${Object.entries(SENSA).map(([k,n])=>`<div class="golpe" role="group" aria-label="${n}"><span>${n}</span>${[1,2,3,4,5].map(v=>`<button data-a="sens" data-k="${k}" data-n="${v}" class="${ed.sp[k]>=v?'on':''}" aria-label="${n}: ${v}">${v}</button>`).join('')}</div>`).join('')}</details>
   <details id="f-fis"><summary>Cuerpo y molestias</summary><div class="dos">${campo('f-min','Duración (min)',ed.min,'type="number" inputmode="numeric" min="0" max="400"')}${campo('f-rpe','Esfuerzo (0 a 10)',ed.rpe,'type="number" inputmode="decimal" min="0" max="10" step="0.5"')}</div><div class="iw mut" style="margin-top:10px"><span>¿Cómo puntúo el esfuerzo?</span>${inf('rpe')}</div><label>Sensaciones<select id="f-sensa">${opciones(['','Muy bien','Bien','Normal','Flojo','Con molestias'],ed.sensa)}</select></label><h3>¿Te ha molestado algo?</h3><div class="chips" role="group" aria-label="Molestias">${ZD.map(z=>`<button data-a="dolor" data-k="${z}" aria-pressed="${ed.dolor.includes(z)}">${z}</button>`).join('')}</div></details>
-  <details ${ed.fotos.length?'open':''}><summary>Fotos</summary><div class="fotos" id="f-fotos"></div><button data-a="foto" style="margin-top:8px;width:100%">Añadir fotos</button></details>
+  <details id="fb-fot" ${ed.fotos.length?'open':''}><summary>Fotos</summary><div class="fotos" id="f-fotos"></div><button data-a="foto" style="margin-top:8px;width:100%">Añadir fotos</button></details>
   <label>Notas<textarea id="f-notas" rows="3" maxlength="600" placeholder="Táctica, rivales, qué repetir…">${esc(ed.notas)}</textarea></label>${botonVoz('f-notas')}</details>
   ${sugeridos('l-per',y=>[y.companero,y.rival1,y.rival2])}${sugeridos('l-club',y=>y.club)}
   ${conRes?'':'<button type="button" class="enl" id="f-cambia" data-a="fmodo" style="margin-top:14px"></button>'}
@@ -667,7 +667,8 @@ function ponModo(m){
   $('f-tit').textContent=viejo&&jugado(viejo)?'Editar partido':por?(viejo?'Editar partido':'Preparar partido'):viejo?'Cerrar partido':'Registrar partido';
   if(c){c.dataset.k=por?'ya':'por';c.textContent=por?'Ya lo he jugado: registrar el resultado':'Todavía no lo he jugado: solo prepararlo'}
   $('f-objm').hidden=por||!o;$('f-objt').textContent=o;$('f-objl').hidden=!por&&!!o;$('f-objs').hidden=!por;$('f-objn').textContent=por?'Tu objetivo: una sola cosa, y que puedas contestar si salió':'Objetivo del partido';
-  $('f-res').hidden=por;$('f-gol').hidden=por;(xs.some(y=>y.id===ed.id&&jugado(y))?$('f-gol'):$('f-masc')).append($('fb-gol'));
+  /* golpes, pala, cuerpo y fotos se rellenan después de jugar */
+  $('f-res').hidden=por;$('f-gol').hidden=por;for(const i of ['fb-gol','fb-sp','f-fis'])$(i).hidden=por;$('fb-fot').hidden=por&&!ed.fotos.length;(xs.some(y=>y.id===ed.id&&jugado(y))?$('f-gol'):$('f-masc')).append($('fb-gol'));
   if(por)$('f-top').append(obj,$('fb-club'));else{$('f-sede').append($('fb-club'));$(o?'f-obar':'f-masc').append(obj)}
 }
 /* con un solo set o un americano sobran las otras dos columnas */
@@ -746,9 +747,9 @@ function guardaForm(){
   const por=v('f-modo')==='por', sets=por?[]:leeSets();if(!sets)return;
   if(sets.length&&v('f-fecha')>hoy())return falla('f-fecha','Ese día aún no ha llegado. Cambia la fecha o guárdalo solo como preparado, con el enlace de abajo.');
   if(!por&&!sets.length&&avisado!=='vacio'){avisado='vacio';return falla(['s00','s01'],'Falta el resultado. Escríbelo, o pulsa Guardar otra vez para dejarlo pendiente.',false)}
-  if(por)ed.cumplido='';ed.fmt=por?'':v('f-fmt');ed.tb=por?[]:sets.map((s,k)=>$('f-tbl'+k).hidden||v('f-tb'+k)===''?null:+v('f-tb'+k));ed.estado=sets.length?'jugado':'programado';
+  if(por)Object.assign(ed,{cumplido:'',golpes:{},sp:{},dolor:[]});ed.fmt=por?'':v('f-fmt');ed.tb=por?[]:sets.map((s,k)=>$('f-tbl'+k).hidden||v('f-tb'+k)===''?null:+v('f-tb'+k));ed.estado=sets.length?'jugado':'programado';
   Object.assign(ed,{fecha:v('f-fecha'),hora:v('f-hora'),companero:v('f-comp1'),lado:v('f-lado'),rival1:v('f-r1'),rival2:v('f-r2'),sets,objetivo:v('f-obj'),club:v('f-club'),pista:v('f-pista'),comp:v('f-comp'),ronda:v('f-ronda'),
-    min:v('f-min')===''?'':Math.max(0,+v('f-min')),rpe:v('f-rpe')===''?'':Math.min(10,Math.max(0,+v('f-rpe'))),sensa:v('f-sensa'),notas:v('f-notas'),pala:$('f-pala')?.value??ed.pala});
+    min:v('f-min')===''?'':Math.max(0,+v('f-min')),rpe:v('f-rpe')===''?'':Math.min(10,Math.max(0,+v('f-rpe'))),sensa:v('f-sensa'),notas:v('f-notas'),pala:$('f-pala')?.value??ed.pala});if(por)ed.rpe=ed.sensa='';
   for(const [k,id,max] of [['nComp','f-ncomp',7],['nRiv','f-nriv',7],['coste','f-coste',999]])ed[k]=v(id)===''?'':Math.min(max,Math.max(0,+v(id)));
   const antesL=logros().filter(l=>l.f).map(l=>l.t);
   const i=xs.findIndex(x=>x.id===ed.id), antes=i>=0&&resultado(xs[i]);
