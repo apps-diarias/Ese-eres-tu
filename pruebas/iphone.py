@@ -45,6 +45,14 @@ def filtros():
     return [b,c,d,js("return $('ccount').textContent"),js('return errs')]
 def oscuro():
     js("document.activeElement.blur();cfg.tema='brasa';tema();tab='inicio';pintar();scrollTo(0,0)"); foto('30-oscuro'); js("formulario()"); foto('31-oscuro-form'); js("cierra();cfg.tema='laser';tema()"); return 'ok'
+def calentar():
+    js("cierra();if(!demo)document.querySelector('[data-a=demo]')?.click();tab='inicio';pintar();if(!demo)document.querySelector('[data-a=demo]')?.click();cfg.well=true;tab='fisico';pintar();scrollTo(0,0)"); toca('[data-a=nivcal][data-k=pro]'); foto('50-fisico')
+    js("$('cejs').open=true;document.querySelector('[data-k=\"ej-equilibrio\"]').scrollIntoView({block:'center'})"); toca('[data-k="ej-equilibrio"]'); time.sleep(1); foto('51-ejercicio-i'); i=js("return [document.querySelectorAll('.ipan .mun').length,mira($('vista'))]")
+    js("scrollTo(0,0)"); toca('[data-a=ramp]'); time.sleep(1); foto('52-guia'); a=js("return document.querySelector('#guia .m2').getAttribute('d')"); time.sleep(.4); b=js("return document.querySelector('#guia .m2').getAttribute('d')")
+    m=js("const g=$('guia'),o=[];R.L.forEach((e,i)=>{irR(i);const n=g.querySelector('.wnav').getBoundingClientRect();if(g.scrollWidth>g.clientWidth||n.bottom>innerHeight+1||g.scrollHeight>g.clientHeight+1)o.push([e.id,g.scrollHeight,g.clientHeight,Math.round(n.bottom),innerHeight])});return o")
+    js("irR(R.L.findIndex(e=>e.id==='rotext'))"); time.sleep(1); foto('53-goma'); toca('#guia .ib'); foto('54-goma-i'); js("irR(R.L.findIndex(e=>e.id==='globo'))"); time.sleep(1); foto('55-globo'); toca('[data-a=rfin]')
+    js("formWell()"); toca('dialog [data-k=dolor]'); js("document.querySelectorAll('[data-a=wdolor]')[7].click();$('w-int').scrollIntoView()"); foto('56-dolor'); w=js("return mira(dlg)"); js("cierra()")
+    return {'panel':i,'se_mueve':a!=b,'no_cabe':m,'wellness':w,'errs':js('return errs')}
 def liga():
     js("cierra();if(demo)document.querySelector('[data-a=salirdemo]')?.click();xs=[];tab='grupos';pintar()")
     a=jsa(r'''const P=ms=>new Promise(r=>setTimeout(r,ms)),K=s=>document.querySelector(s).click();
@@ -65,7 +73,7 @@ def real():
     a=jsa("const r=await navigator.serviceWorker.getRegistration();return {sw:r&&(r.active||r.installing||{}).state,caches:await caches.keys()}")
     g=jsa("const P=ms=>new Promise(r=>setTimeout(r,ms));tab='grupos';pintar();formCrear();$('g-n').value='Prueba';$('g-yo').value='Prueba';document.querySelector('[data-a=grcrearok]').click();for(let i=0;i<20&&!misGr.length;i++)await P(500);const n=misGr.length;await P(600);await rpc('g_borrarme');guardaSes(null);guardaRecu('');cierra();return {creado:n,errs}")
     return {'sin_conexion':a,'grupos':g}
-for n,f in [('arranque',arranque),('avisos',avisos),('demo',demo),('capturas',capturas),('filtros',filtros),('oscuro',oscuro),("liga",liga),('web_real',real)]: paso(n,f)
+for n,f in [('arranque',arranque),('avisos',avisos),('demo',demo),('capturas',capturas),('filtros',filtros),('oscuro',oscuro),("calentar",calentar),("liga",liga),('web_real',real)]: paso(n,f)
 json.dump(R,open(OUT+'/resultado.json','w'),ensure_ascii=False,indent=1)
 try: ped('DELETE',P)
 except Exception: pass

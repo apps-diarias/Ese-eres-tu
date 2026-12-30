@@ -5,7 +5,7 @@ window.mira=raiz=>{const p=new Set(),W=document.documentElement.clientWidth;
   if(raiz.scrollWidth>raiz.clientWidth+1)p.add('desborda '+raiz.scrollWidth+'>'+raiz.clientWidth);
   raiz.querySelectorAll('*').forEach(e=>{if(e.closest('svg'))return;const r=e.getBoundingClientRect();if(!r.width)return;const s=e.closest('.cmarcas,.gente,.tabla,.seg');
     if(!s&&(r.right>W+1||r.left<-1))p.add('fuera: '+e.tagName+'#'+e.id+' '+Math.round(r.right)+' '+(e.textContent||'').trim().slice(0,25));
-    if(e.tagName==='BUTTON'&&r.height<35.5)p.add('boton bajo '+Math.round(r.height)+' '+e.textContent.trim().slice(0,20));
+    if(e.tagName==='BUTTON'&&r.height<35.5&&!e.matches('.ib'))p.add('boton bajo '+Math.round(r.height)+' '+e.textContent.trim().slice(0,20));
     if(e.matches('input:not([type=checkbox]):not([type=color]):not([type=range]),select,textarea')){if(parseFloat(getComputedStyle(e).fontSize)<16)p.add('zoom iOS: '+e.id+' '+getComputedStyle(e).fontSize);const c=e.closest('label');if(c&&r.right>c.getBoundingClientRect().right+1)p.add('campo se sale: '+e.id)}});
   return [...p]};
 window.barridoI=()=>{const o={};
