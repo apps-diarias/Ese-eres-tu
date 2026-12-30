@@ -60,6 +60,12 @@ def entrenador():
     js("filtrosEj()"); foto('63-filtros'); js("cierra();ef=EF0();pintar();scrollTo(0,0)"); toca('[data-a=emas]'); foto('64-barra'); toca('[data-a=evista][data-k=montar]'); escribe('#snom','Prueba'); foto('65-montar'); js("document.activeElement.blur()"); toca('[data-a=spista]'); time.sleep(1); toca('#pt-go'); time.sleep(2); foto('66-pista'); t=js("return [$('pt-reloj').textContent,$('pt-go').textContent,$('guia').scrollWidth<=$('guia').clientWidth]")
     toca('#guia .wnav [data-a=ptfin]'); foto('67-notas'); toca('[data-a=nguarda]'); s=js("return JSON.stringify(sesiones)"); foto('68-sesiones'); js("['padel.ejfav','padel.sesiones','padel.sesborr','padel.pista'].forEach(k=>localStorage.removeItem(k));leeEntr()")
     return {'lista':n,'se_mueve':a!=b,'fichas_mal':f,'reloj':t,'guardada':s,'errs':js('return errs')}
+def primeros():
+    js("cierra();if(demo)document.querySelector('[data-a=salirdemo]')?.click();document.activeElement.blur();Object.keys(localStorage).filter(k=>k.startsWith('padel.')).forEach(k=>localStorage.removeItem(k));xs=[];niveles=[];entrenos=[];sesiones=[];palas=[];gastos=[];cfg={tema:'laser'};tab='inicio';pintar();scrollTo(0,0)"); foto('70-hola'); a=js("return mira($('vista'))")
+    toca('[data-a=hola]'); toca('[data-a=hniv][data-k=intermedio]'); toca('[data-a=hmeta][data-k=mejorar]'); foto('71-sobre-ti'); b=js("return mira(dlg)"); toca('[data-a=ponhola]'); foto('72-inicio')
+    toca('[data-a=nuevo]'); foto('73-corto'); toca('[data-a=fmodo][data-k=por]'); foto('74-por-jugar'); toca('[data-a=fmodo][data-k=ya]'); js("$('f-fmt').value='ame';$('f-fmt').dispatchEvent(new Event('change',{bubbles:true}))"); escribe('#s00','18'); escribe('#s01','14'); foto('75-americano'); js("document.activeElement.blur();$('f-mas').open=true;$('f-fis').open=true;$('f-mas').scrollIntoView()"); foto('76-detalles'); c=js("return mira(dlg)"); toca('[data-a=guardar]')
+    d=js("return JSON.stringify([xs[0].fmt,xs[0].sets,cfg])"); foto('77-guardado'); js("cierra();xs=[];Object.keys(localStorage).filter(k=>k.startsWith('padel.')).forEach(k=>localStorage.removeItem(k));cfg={tema:'laser'};pintar()")
+    return {'inicio':a,'sobre_ti':b,'form':c,'guardado':d,'errs':js('return errs')}
 def liga():
     js("cierra();if(demo)document.querySelector('[data-a=salirdemo]')?.click();xs=[];tab='grupos';pintar()")
     a=jsa(r'''const P=ms=>new Promise(r=>setTimeout(r,ms)),K=s=>document.querySelector(s).click();
@@ -80,7 +86,7 @@ def real():
     a=jsa("const r=await navigator.serviceWorker.getRegistration();return {sw:r&&(r.active||r.installing||{}).state,caches:await caches.keys()}")
     g=jsa("const P=ms=>new Promise(r=>setTimeout(r,ms));tab='grupos';pintar();formCrear();$('g-n').value='Prueba';$('g-yo').value='Prueba';document.querySelector('[data-a=grcrearok]').click();for(let i=0;i<20&&!misGr.length;i++)await P(500);const n=misGr.length;await P(600);await rpc('g_borrarme');guardaSes(null);guardaRecu('');cierra();return {creado:n,errs}")
     return {'sin_conexion':a,'grupos':g}
-for n,f in [('arranque',arranque),('avisos',avisos),('demo',demo),('capturas',capturas),('filtros',filtros),('oscuro',oscuro),("calentar",calentar),("entrenador",entrenador),("liga",liga),('web_real',real)]: paso(n,f)
+for n,f in [('arranque',arranque),('avisos',avisos),('demo',demo),('capturas',capturas),('filtros',filtros),('oscuro',oscuro),("calentar",calentar),("entrenador",entrenador),("primeros",primeros),("liga",liga),('web_real',real)]: paso(n,f)
 json.dump(R,open(OUT+'/resultado.json','w'),ensure_ascii=False,indent=1)
 try: ped('DELETE',P)
 except Exception: pass
