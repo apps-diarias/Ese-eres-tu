@@ -1,12 +1,12 @@
 {
- "name": "Pádel",
- "short_name": "Pádel",
+ "name": "Ese soy yo",
+ "short_name": "Ese soy yo",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
  "background_color": "#fff3e3",
- "theme_color": "#ff5a1f",
+ "theme_color": "#fff3e3",
  "icons": [
   {
    "src": "icono-padel-192.png",
