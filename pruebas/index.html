@@ -21,6 +21,7 @@ try{
   no('empate 1-1',[[6,4],[3,6]],'',2);no('empate 1-1 con súper',[[6,4],[3,6]],'stb',2);no('un solo set al mejor de 3',[[6,4]],'',1);no('tercero con 2-0',[[6,4],[6,3],[6,2]],'',2);no('vacío',[]);no('cuatro sets',[[6,4],[4,6],[6,4],[6,4]]);no('6-6',[[6,6],[6,4]],'',0);
   si('un set',[[7,6]],'uno');no('6-5 un set',[[6,5]],'uno',0);si('largo 9-7',[[9,7]],'largo');no('largo 8-7',[[8,7]],'largo',0);si('americano',[[13,11]],'ame');si('americano empate',[[12,12]],'ame');
   si('a medias 4-2',[[4,2]],'inc');si('a medias 1-1 y 3-5',[[6,4],[3,6],[3,5]],'inc');si('a medias en súper',[[6,4],[3,6],[8,7]],'inc');si('a medias 6-6',[[6,6]],'inc');
+  si('a medias 6-0 y 1-0',[[6,0],[1,0]],'inc');si('a medias 6-4 y 5-2',[[6,4],[5,2]],'inc');si('a medias 2-6 y 0-3',[[2,6],[0,3]],'inc');
   no('a medias pero acabado',[[6,4],[6,3]],'inc',1);no('a medias acabado en súper',[[6,4],[3,6],[10,7]],'inc',2);no('a medias con 9-3',[[9,3]],'inc',0);no('a medias, el que no es último debe valer',[[4,2],[6,3]],'inc',0);
   es('formato por los sets',[[[6,4],[6,3]],[[6,4],[3,6],[10,8]],[[6,4]],[[9,7]]].map(s=>fmtDeSets(s)),['','stb','uno','largo']);
   es('mensaje en 10-7',/súper tie-break/.test(R([[6,4],[3,6],[10,7]]).t),true);
@@ -52,6 +53,14 @@ try{
     for(const [i,v] of Object.entries({'f-comp1':'Ana','f-r1':'Bea','f-r2':'Cris',s00:6,s01:3,s10:6,s11:4}))d.getElementById(i).value=v;toca('[data-a=guardar]');toca('dialog [data-a=cancelar]');
     es('partido guardado',ev('xs.length+" "+resultado(xs[0])'),'1 g');es('sale para completar',!!d.querySelector('[data-a=completa]'),true);
     toca('[data-a=completa]');toca('dialog [data-a=golpe][data-k=globo][data-n="4"]');toca('[data-a=mguarda]');es('completado',ev('xs[0].golpes.globo+" "+sinCompletar().length'),'4 0');
+    /* tocar fuera no pierde lo puntuado, y lo que se quedó a medias vuelve al mismo partido */
+    ev('clicHor("completa","",0,xs[0].id,{dataset:{}})');toca('dialog [data-a=msensa]');D().dispatchEvent(new w.MouseEvent('click',{bubbles:true,clientX:5,clientY:2}));es('tocar fuera con cambios no cierra',D().open,true);
+    toca('dialog .pie [data-a=cancelar]');es('avisa antes de descartar',D().open,true);toca('dialog .pie [data-a=cancelar]');es('y al segundo toque descarta',D().open,false);
+    ev('const pz={id:"prep1",fecha:hoy(),companero:"Ana",sets:[]};alDia(pz);xs.push(pz);formulario(xs[1],false,"ya");$("s00").value=6;$("s01").value=2;guardaBorrador();localStorage.setItem("copiab",localStorage.getItem("padel.borrador"));dlgIni=estadoDlg();cierra();localStorage.setItem("padel.borrador",localStorage.getItem("copiab"));formulario(xs[1],false,"ya")');
+    es('borrador del mismo partido',ev('$("s00").value+$("s01").value+" "+(ed.id===xs[1].id)'),'62 true');ev('dlgIni=estadoDlg();cierra();xs.length=1;guardar()');es('al cerrar no queda borrador',localStorage.getItem('padel.borrador'),null);
+    /* datos rotos: no dejan la app en blanco y el original queda aparte */
+    localStorage.setItem('padel.zz','{"roto":');es('dato roto',ev('JSON.stringify(lee("padel.zz",[]))'),'[]');es('original aparte',localStorage.getItem('padel.zz.roto'),'{"roto":');
+    localStorage.setItem('padel.zy','[null,{"id":"a1","fecha":"2026-01-01"},{"id":"a2"}]');es('entradas rotas fuera',ev('leeL("padel.zy",x=>conId(x)&&conF(x)).length'),1);
     /* preparar no pregunta lo que solo se sabe después */
     toca('nav .mas');toca('[data-a=prepara]');es('preparar sin golpes ni resultado',[...['f-gol','f-res']].map(i=>!!d.getElementById(i).offsetParent),[false,false]);ev('dlgIni=estadoDlg();cierra()');
     /* pasar a un rival: se ve desde su lado y dos giros dejan el marcador igual */
