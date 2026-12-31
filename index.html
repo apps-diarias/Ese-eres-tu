@@ -7,7 +7,7 @@
 @font-face{font-family:Barlow;src:url(fuente-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Barlow;src:url(fuente-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:Barlow;src:url(fuente-800.woff2) format("woff2");font-weight:700 800;font-display:swap}
-:root{--acc:#ff5a1f;--bg:#fff3e3;--card:#fffdf9;--ink:#211510;--sobre:#211510;--mut:color-mix(in srgb,var(--ink) 66%,var(--bg));--linea:color-mix(in srgb,var(--ink) 14%,var(--card));--campo:color-mix(in srgb,var(--ink) 54%,var(--card));--tinte:color-mix(in srgb,var(--acc) 16%,var(--card));--ok:#146c43;--ko:#b3261e;color-scheme:light}
+:root{--sec:#211510;--sobresec:#fff3e3;--navt:color-mix(in srgb,var(--ink) 78%,var(--card));--acc:#ff5a1f;--bg:#fff3e3;--card:#fffdf9;--ink:#211510;--sobre:#211510;--mut:color-mix(in srgb,var(--ink) 66%,var(--bg));--linea:color-mix(in srgb,var(--ink) 14%,var(--card));--campo:color-mix(in srgb,var(--ink) 54%,var(--card));--tinte:color-mix(in srgb,var(--acc) 16%,var(--card));--ok:#146c43;--ko:#b3261e;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{overflow-wrap:break-word;margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.42 Barlow,system-ui,-apple-system,sans-serif}
 h1,h2,h3,.d{font-family:Marca,system-ui,sans-serif;font-weight:800;letter-spacing:0;line-height:1.08;text-wrap:balance}
@@ -19,7 +19,7 @@ button{min-height:44px;padding:8px 14px;border-radius:14px;border:1.5px solid va
 button:active{transform:scale(.97)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .pri{background:var(--acc);border-color:var(--acc);color:var(--sobre)}
-.sel,[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sel,[aria-pressed=true]{background:var(--sec);border-color:var(--sec);color:var(--sobresec)}
 header{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .caja{background:var(--card);border-radius:20px;padding:14px;border:1px solid var(--linea)}
 .hero{background:var(--acc);color:var(--sobre);border-radius:26px;padding:20px;position:relative;overflow:hidden}
@@ -51,9 +51,9 @@ nav button[aria-current=page]::before{content:'';position:absolute;z-index:-1;to
 nav button.desl::before{animation:desl .24s cubic-bezier(.2,.8,.2,1)}@keyframes desl{from{transform:translateX(var(--dx))}}
 .dsem{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dsem button{padding:0;min-height:46px;border-radius:14px}
 /* cambio de modo, y aspecto del modo entrenador: cabecera y menú en negativo */
-.rol{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:18px;background:var(--card);border:1px solid var(--linea)}.rol button{border:0;background:none;border-radius:14px;min-height:44px;color:var(--mut)}.rol button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rol{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:18px;background:var(--card);border:1px solid var(--linea)}.rol button{border:0;background:none;border-radius:14px;min-height:44px;color:var(--mut)}.rol button[aria-pressed=true]{background:var(--sec);color:var(--sobresec)}
 /* modo entrenador: mismo fondo que jugador; lo distinguen la etiqueta sobre el título y el menú teñido */
-.me main>header:not(.una) h1::before{content:'Entrenador';display:table;margin-bottom:5px;padding:3px 9px;border-radius:9px;background:var(--tinte);color:var(--ink);font:600 13px/1.3 Barlow,system-ui,sans-serif;letter-spacing:0;text-transform:none}.me nav{background:var(--tinte)}.me nav button[aria-current=page]::before{background:color-mix(in srgb,var(--acc) 42%,var(--card))}.me nav button:not([aria-current]):not(.mas){color:color-mix(in srgb,var(--ink) 78%,var(--card))}
+.me main>header:not(.una) h1::before{content:'Entrenador';display:table;margin-bottom:5px;padding:3px 9px;border-radius:9px;background:var(--tinte);color:var(--ink);font:600 13px/1.3 Barlow,system-ui,sans-serif;letter-spacing:0;text-transform:none}.me nav{background:var(--tinte)}.me nav button[aria-current=page]::before{background:color-mix(in srgb,var(--acc) 42%,var(--card))}.me nav button:not([aria-current]):not(.mas){color:var(--navt)}
 nav .mas{background:var(--acc);color:var(--sobre);border-radius:18px;justify-content:center}
 svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 dialog{width:min(100vw,520px);max-width:100vw;max-height:92vh;max-height:92dvh;margin:auto auto 0;border:0;border-radius:26px 26px 0 0;background:var(--bg);color:var(--ink);padding:18px 16px 0;overflow:auto;overscroll-behavior:contain}
@@ -104,9 +104,52 @@ html:has(dialog[open]){overflow:hidden}
 svg.graf{width:100%;height:auto;display:block}svg.graf text{fill:var(--mut);font:600 11px Barlow,system-ui}
 .seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}.seg button{white-space:nowrap}
 .check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:22px;height:22px;accent-color:var(--acc)}
+/* grupos del entrenador: cada uno con su color */
+.pun{display:inline-block;flex:none;width:12px;height:12px;border-radius:50%;background:var(--g);border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent)}.cmarcas .pun{margin-right:7px;vertical-align:-1px}
+.gico{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--g);color:var(--sg)}.gico .ic{width:27px;height:27px}
+.grp{background:var(--card);border:1px solid var(--linea);border-radius:22px;overflow:hidden}.gcab{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;border:0;border-radius:0;background:var(--g);color:var(--sg)}.gcab:active{transform:none}.gcab:focus-visible{outline-color:var(--sg);outline-offset:-5px}.gcab>span:nth-child(2){flex:1;min-width:0}.gcab b{display:block;font:800 25px/1.08 Marca,system-ui;overflow-wrap:anywhere}.gcab small{display:block;font:600 14px/1.3 Barlow,system-ui;margin-top:3px}.gcab .gico,.ghero .gico{background:var(--sg);color:var(--g)}.gcab>.ic{flex:none}
+.gcu{padding:12px 14px 14px}.etis{display:flex;flex-wrap:wrap;gap:6px;margin:0}.etis span{border:1.5px solid var(--linea);border-radius:9px;padding:3px 9px;font-weight:600;font-size:13.5px}.gcu dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:12px 0}.gcu dt{color:var(--mut);font-size:14px;padding-top:1px}.gcu dd{margin:0;font-weight:600;overflow-wrap:anywhere}.gcu dd small{display:block;font-weight:500;font-size:14px;color:var(--mut)}.cue{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;color:var(--mut);font-size:14px;margin:0 0 12px}.cue b{color:var(--ink);font:800 20px/1 Marca,system-ui}
+.gfi{display:flex;flex-direction:column;gap:14px}.ghero{background:var(--g);color:var(--sg);border-radius:26px;padding:12px 14px 16px}.ghero button{background:none;border-color:currentColor;color:inherit}.ghero button:focus-visible{outline-color:var(--sg)}.ghero>.fila+.fila{margin-top:14px;flex-wrap:nowrap;gap:14px}.ghero h1{font-size:30px;overflow-wrap:anywhere}.ghero p{font-weight:600}.ghero .etis{margin-top:12px}.ghero .etis span{border-color:currentColor}.ghero .gico{width:58px;height:58px;border-radius:17px}.ghero .gico .ic{width:34px;height:34px}
+.cal button.gsi,.ley .gsi::before{background:var(--g);border-color:var(--g);color:var(--sg);font-weight:800}.cal button.gno,.ley .gno::before{border:2px solid var(--g);font-weight:800}.cal button.ses::after{content:'';position:absolute;left:calc(50% - 3.5px);bottom:5px;width:7px;height:7px;border-radius:50%;background:var(--g)}.ley{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:13px;color:var(--mut)}.ley span{display:flex;align-items:center;gap:6px;position:relative}.ley span::before{content:'';width:18px;height:18px;border-radius:6px;box-sizing:border-box}.ley .ses::after{content:'';position:absolute;left:6px;width:6px;height:6px;border-radius:50%;background:var(--g)}
+.gtira{display:flex;gap:10px;overflow-x:auto;margin:-4px -16px 0;padding:0 16px 4px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-left:16px}.gtira button{flex:none;width:148px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px;border-radius:20px}.gtira .gico{margin-bottom:6px}.gtira b{font:800 19px/1.1 Marca,system-ui;overflow-wrap:anywhere}.gtira small{color:var(--mut);font-weight:500;font-size:13px}.gtira .nuevo{width:112px;align-items:center;justify-content:center;text-align:center;border-style:dashed;border-color:var(--campo);background:none}
+.para{display:flex;align-items:center;gap:12px;font-weight:500}.para>span:last-child{min-width:0;flex:1;overflow-wrap:anywhere}.para small{display:block;color:var(--mut);font-size:14px}.para>span>b{font:800 20px/1.1 Marca,system-ui}
+.cols{display:grid;grid-template-columns:repeat(8,1fr);gap:0;max-width:420px}.cols button{padding:0;min-height:46px;border:0;background:none;display:grid;place-items:center;color:transparent}.cols .ic{width:32px;height:32px;padding:7px;border-radius:50%;background:var(--g)}.cols button[aria-pressed=true]{background:none}.cols button[aria-pressed=true] .ic{color:var(--sg);outline:3px solid var(--ink);outline-offset:2px}@media(max-width:374px){.cols{grid-template-columns:repeat(4,1fr)}}
+.caja>.cal{margin-inline:-10px}.cols{margin-inline:-6px}
+.regla{height:12px;border-radius:8px;background:var(--linea);overflow:hidden}.regla u{display:block;height:100%;background:var(--acc);border-radius:8px}.deg{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}button.deg{border:0;background:none;padding:0;margin:-6px 0 -2px;text-align:left}
+.entc .tira{display:flex;gap:8px;align-items:center;margin-top:10px}.tira .mini{width:42px;height:79px}.tira i{font-style:normal;font-weight:700;color:var(--mut)}.ses .fila{margin-top:12px}
+/* cifras dentro de una tarjeta: separadas por líneas, sin caja dentro de caja */
+.caja .kpis,.mom+.kpis{gap:0}.caja .kpis div{background:none;border:0;border-radius:0;padding:4px 6px}.caja .kpis div+div{border-left:1px solid var(--linea)}
+.ult .partido{border-width:1px 0;border-radius:0;margin:0 -14px;width:calc(100% + 28px)}
+/* dibujo que identifica cada apartado */
+.ici{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--tinte);color:var(--ink);overflow:hidden}.ici .ic,.des>summary .ici .ic,.lis.cua .ici .ic{display:block;width:24px;height:24px;color:inherit}.ici .mini{width:42px;height:80px}.des[open]>summary .ici .ic{rotate:none}.des>summary>span:not(.ici){flex:1;min-width:0}.lis.cua .ici{width:38px;height:38px}.lis.cua button{justify-content:space-between}.lis.cua button>span{flex:1 0 100%}.lis.cua b{align-self:center}
+.util{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.util button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 4px;font-size:14px;line-height:1.2}
+.balance{display:flex;align-items:center;gap:16px}.balance h2{font-size:22px;margin:0 0 6px}.balance .crece{flex:1;min-width:0}.anillo{position:relative;flex:none;width:124px;height:124px}.anillo svg{width:100%;height:100%;rotate:-90deg}.anillo circle{fill:none;stroke:var(--linea);stroke-width:12}.anillo .v{stroke:var(--acc)}.nueva .anillo .v{animation:anillo .7s cubic-bezier(.2,.8,.2,1)}@keyframes anillo{from{stroke-dasharray:0 100}}.anillo>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.anillo b{font:800 31px/1 Marca,system-ui}.anillo span{font-size:13px;color:var(--mut)}
+.duelo{margin:0 0 8px}.duelo p{display:flex;align-items:baseline;gap:8px;margin:0}.duelo span{flex:1;text-align:center;font-size:13px;color:var(--mut)}.duelo b{font:800 20px/1.2 Marca,system-ui;font-variant-numeric:tabular-nums}.duelo i{display:block;height:8px;border-radius:6px;background:var(--linea);overflow:hidden;margin-top:2px}.duelo u{display:block;height:100%;background:var(--acc)}
+.pala{grid-template-columns:64px minmax(0,1fr) auto!important}.pala>.gear{align-self:start}.pala>.gear svg{width:22px;height:22px}
+.slist .mini{width:26px;height:49px}
+/* una sola flecha para todo lo que se despliega */
+details:not(.des):not(.quien)>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}details:not(.des):not(.quien)>summary::-webkit-details-marker{display:none}details:not(.des):not(.quien)>summary::after{content:'';flex:none;width:9px;height:9px;margin-right:3px;border:solid var(--mut);border-width:2.5px 2.5px 0 0;rotate:45deg;transition:rotate .2s}details[open]:not(.des):not(.quien)>summary::after{rotate:135deg}#guia summary::after{border-color:currentColor}
+/* aviso que se toca: con flecha, como las listas */
+.wbtn{position:relative;padding-right:40px}.wbtn::after{content:'';position:absolute;right:18px;top:calc(50% - 5px);width:10px;height:10px;border:solid currentColor;border-width:2.5px 2.5px 0 0;rotate:45deg}
+.lis small,.des small,.caja>p.mut,.fila>p.mut{font-size:14px}
+/* en ordenador: dos columnas y ventanas centradas */
+@media(min-width:900px){
+main h3{break-after:avoid}main>.tl,#pmes>h3,main>h3{margin:4px 0 12px!important}main>.cbusca{column-span:all;margin-bottom:14px!important}main{max-width:1000px;display:block;columns:2;column-gap:20px}main>*{break-inside:avoid;margin-bottom:14px}main>button,main>.wbtn{display:block;width:100%}main>.fila,main>.sub,main>.rol,main>.seg,main>.lis,main>.enivs,main>.chips,main>.cmarcas{margin-bottom:14px}
+main>header,main>.sub,main>.rol,main>.seg,main>.hero,main>.aviso,main>.cgrid,main>.gfi,main>#pmes,main>#pres,main>#elista,main>.busq,main>.enivs,main>#clista,main>.gtira{column-span:all}
+.gfi,#pmes:not([hidden]){display:block;columns:2;column-gap:20px}.gfi>*,#pmes>*{break-inside:avoid;margin-bottom:14px}.gfi>button,#pmes>button{width:100%}.gfi>.ghero,.gfi>.pri{column-span:all}.cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.gtira{margin-inline:0;padding-inline:0}
+dialog{margin:auto;border-radius:26px;width:min(94vw,560px)}nav{border-radius:22px 22px 0 0;max-width:620px;margin:auto;border-inline:1px solid var(--linea);padding-inline:10px}}
+.vacio{text-align:center;padding:26px 18px}.vacio>.ic{width:46px;height:46px;stroke-width:1.8;color:var(--ink)}.vacio h2{margin:8px 0 6px}.vacio button{margin-top:12px;width:100%}.vacio .fila button{width:auto;flex:1;margin-top:8px}
+#toast>.ic{width:18px;height:18px;vertical-align:-4px;margin-right:7px;stroke-width:3}
 .temas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.temas button{padding:6px;font-size:12px}
 .temas i{display:block;height:34px;border-radius:9px;margin-bottom:4px;border:1px solid rgba(128,128,128,.4)}
-input[type=color]{width:64px;height:44px;border:0;background:none;padding:0}
+input[type=color]{width:64px;height:44px;border:0;background:none;padding:0;flex:none;cursor:pointer}
+/* tus gamas: muestra, nombre y editar */
+.gamas{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px}.gamas li{display:flex;gap:8px}.gamas li>button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:7px 12px 7px 7px;text-align:left}.gamas span{min-width:0;overflow-wrap:anywhere;flex:1}
+.mues{flex:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;width:46px;height:46px;border-radius:11px;overflow:hidden;border:1px solid rgba(128,128,128,.45)}.mues i:first-child{grid-row:1/3}
+/* vista previa: la app en pequeño con los colores que se están probando */
+.gv{position:sticky;top:-18px;z-index:2;margin:0 -16px;padding:14px 16px;background:var(--bg);color:var(--ink);border-block:1px solid var(--linea)}.gv .hero{padding:12px 14px;border-radius:18px}.gv .hero .d{font-size:34px}.gv .bt{display:inline-block;padding:7px 13px;border-radius:12px;border:1.5px solid var(--linea);background:var(--card);font-weight:600;font-size:14px}.gv .hero .bt{background:var(--sobre);border-color:var(--sobre);color:var(--acc)}.gv .bt.on{background:var(--sec);border-color:var(--sec);color:var(--sobresec)}.gv .caja{margin-top:8px;padding:10px 12px;border-radius:16px}.gv p{margin:0}
+.gcol{display:flex;align-items:center;gap:10px;border-top:1px solid var(--linea);padding:8px 0;margin:0;color:var(--ink);font-size:16px}.gcol:first-of-type{border-top:0}.gcol span{flex:1;min-width:0}.gcol small{display:block;color:var(--mut);font-size:13px}label.gcol input[type=color]{display:block;width:56px;height:44px;margin:0;padding:3px;border:1.5px solid var(--campo);border-radius:12px;background:var(--card)}
+.est{display:flex;align-items:center;gap:10px;border-radius:14px;padding:10px 12px;margin:12px 0 0;font-weight:600;font-size:14px;background:var(--card);border:1.5px solid var(--linea)}.est .ic{flex:none;color:var(--ok)}.est.mal{border-color:var(--ko)}.est.mal .ic{color:var(--ko)}.est span{flex:1;min-width:0}
 .barra.poco u{opacity:.4}
 .lis{background:var(--card);border:1px solid var(--linea);border-radius:20px;overflow:hidden}.lis button{display:flex;width:100%;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--linea);border-radius:0;background:none;padding:10px 14px;min-height:54px;text-align:left}.lis button:last-child{border-bottom:0}.lis button:active{transform:none;background:var(--tinte)}.lis button:focus-visible{outline-offset:-3px}
 .lis span{flex:1;min-width:0;overflow-wrap:anywhere}.lis small,.des small{display:block;color:var(--mut);font:500 13px/1.35 Barlow,system-ui,sans-serif;letter-spacing:0}.lis b{font:800 23px Marca,system-ui;flex:none;font-variant-numeric:tabular-nums}.lis .ic,.des>summary .ic{width:16px;height:16px;flex:none;color:var(--mut)}.lis.dentro{border-width:1px 0 0;border-radius:0 0 17px 17px;margin:0 -12px -12px}.tl{margin:6px 0 -4px}
@@ -235,7 +278,7 @@ const $=id=>document.getElementById(id), dlg=$('dlg');
 const GOLPES={saque:'Saque',resto:'Resto',volea:'Volea',bandeja:'Bandeja',vibora:'Víbora',remate:'Remate',fondo:'Fondo',pared:'Salida de pared',globo:'Globo'};
 const COMPS=['Amistoso','Liga','Torneo','FMP'];
 const TEMAS={laser:['Naranja láser','#ff5a1f','#fff3e3'],brasa:['Naranja noche','#ff6a2b','#1c120d'],magenta:['Magenta','#e0127b','#fff0f7'],violeta:['Ultravioleta','#6a2cff','#f3eeff'],berenjena:['Verde ácido','#b9f227','#241130'],coral:['Coral','#ff6f61','#2a0f14'],cancha:['Azul pista','#1463ff','#eef4ff'],hierba:['Césped','#0f8649','#eef8ef'],tinta:['Blanco y negro','#111111','#f7f5f2']};
-const PATHS={sesion:'<path d="M8 5H5v16h14V5h-3"/><path d="M9 3h6v4H9zM9 12h6M9 16h4"/>',listo:'<path d="M4 12.500l5.500 5.500L20 6.500"/>',fisico:'<path d="M3 12h4l2.500-6 4 12 2.500-6H21"/>',palas:'<ellipse cx="12" cy="9" rx="7" ry="7"/><path d="M12 16v6M10 22h4"/><path d="M9.5 7h.01M14.5 7h.01M12 10h.01"/>',inicio:'<path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>',lista:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',mas:'<path d="M12 5v14M5 12h14"/>',stats:'<path d="M5 20v-8M12 20V4M19 20v-11"/>',entrenador:'<path d="M7 7v10M17 7v10M3.500 9.500v5M20.500 9.500v5M7 12h10"/>',atras:'<path d="M15 5l-7 7 7 7"/>',sigue:'<path d="M9 5l7 7-7 7"/>',ajustes:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/>'};
+const PATHS={sesion:'<path d="M8 5H5v16h14V5h-3"/><path d="M9 3h6v4H9zM9 12h6M9 16h4"/>',listo:'<path d="M4 12.500l5.500 5.500L20 6.500"/>',fisico:'<path d="M3 12h4l2.500-6 4 12 2.500-6H21"/>',palas:'<ellipse cx="12" cy="9" rx="7" ry="7"/><path d="M12 16v6M10 22h4"/><path d="M9.5 7h.01M14.5 7h.01M12 10h.01"/>',inicio:'<path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>',lista:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',mas:'<path d="M12 5v14M5 12h14"/>',stats:'<path d="M5 20v-8M12 20V4M19 20v-11"/>',entrenador:'<path d="M7 7v10M17 7v10M3.500 9.500v5M20.500 9.500v5M7 12h10"/>',reloj:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>',pin:'<path d="M12 21.500c4.500-5 7-8.500 7-11.800a7 7 0 0 0-14 0c0 3.300 2.500 6.800 7 11.800z"/><circle cx="12" cy="9.700" r="2.300"/>',diana:'<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/>',copa:'<path d="M7.500 4h9v6a4.500 4.500 0 0 1-9 0zM12 14.500V20M8 20h8M7.500 6H4c0 3 1.200 4.500 3.700 5M16.500 6H20c0 3-1.200 4.500-3.700 5"/>',pegar:'<rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 4.500H6.500a2 2 0 0 0-2 2V16"/>',foto:'<rect x="3" y="5" width="18" height="14.500" rx="3"/><path d="M4 17l5-5 4 4 2.500-2.500 4.500 4"/><path d="M15.500 9.500h.01"/>',euro:'<path d="M18.500 6.500a7.500 7.500 0 1 0 0 11M3.500 10.300h9.500M3.500 13.700h9.500"/>',diario:'<path d="M5.500 4h11a2 2 0 0 1 2 2v14h-11a2 2 0 0 1-2-2zM5.500 17.500h13M9 8.500h6"/>',nota:'<path d="M5 20v-6M12 20V9M19 20V4"/>',lapiz:'<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/><path d="M13.500 7l3.500 3.500"/>',ojo:'<path d="M12 4 2.500 20h19z"/><path d="M12 10v4.500M12 17.200v.1"/>',nino:'<circle cx="12" cy="7.500" r="4"/><path d="M8.500 5.500c2 1 5 1 7 0M6.500 20c0-4 2-6.500 5.500-6.500s5.500 2.500 5.500 6.500"/>',adulto:'<circle cx="12" cy="6.500" r="3.500"/><path d="M4.500 20.500c0-5 3-8 7.500-8s7.500 3 7.500 8"/>',gente:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"/><path d="M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.700c2.100.8 3.500 2.700 3.500 5.300"/>',atras:'<path d="M15 5l-7 7 7 7"/>',sigue:'<path d="M9 5l7 7-7 7"/>',ajustes:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/>'};
 const ico=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${PATHS[n]}</svg>`;
 const PISTA='<svg class="pista" viewBox="0 0 100 160" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="5" y="5" width="90" height="150"/><path d="M5 35h90M5 125h90M50 35v90M0 80h100"/></svg>';
 
@@ -266,6 +309,8 @@ let desF=null;
 function finDes(){if(!desF)return;const f=desF;desF=null;clearTimeout(tAviso);TOAST.hidden=true;f.fin?.()}
 function avisoDes(t,volver,fin){aviso(t);clearTimeout(tAviso);TOAST.insertAdjacentHTML('beforeend','<button data-a="deshacer">Deshacer</button><i class="queda" aria-hidden="true"></i>');desF={volver,fin};tAviso=setTimeout(finDes,8000)}
 addEventListener('pagehide',finDes);
+/* confirmación de algo guardado o creado: el mismo aviso, con la marca de hecho */
+function hecho(t){aviso(t);TOAST.insertAdjacentHTML('afterbegin',ico('listo'))}
 /* error junto a lo que falla: marca la casilla, lo explica al lado y lleva hasta ella */
 function quitaFalla(){$('err')?.remove();dlg.querySelectorAll('[aria-invalid]').forEach(e=>{e.removeAttribute('aria-invalid');e.removeAttribute('aria-describedby')})}
 function falla(ids,t,foco=true){
@@ -407,14 +452,34 @@ const carga=x=>x.min&&x.rpe!==''&&x.rpe!==undefined?x.min*x.rpe:0;
 /* ---------- tema ---------- */
 const lum=h=>[1,3,5].reduce((s,i,k)=>{const c=parseInt(h.substr(i,2),16)/255;return s+[.2126,.7152,.0722][k]*(c<=.04045?c/12.92:((c+.055)/1.055)**2.4)},0);
 const contraste=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return (x+.05)/(y+.05)};
-function colores(){const t=TEMAS[cfg.tema]||TEMAS.laser;return{acc:cfg.acc||t[1],bg:cfg.bg||t[2]}}
+/* @color-inicio */
+/* mezcla de dos colores: p es la parte de a (0 a 1) */
+const mez=(a,b,p)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*p+parseInt(b.substr(i,2),16)*(1-p)).toString(16).padStart(2,'0')).join('');
+/* texto encima de un color: blanco, casi negro o, si ninguno llega a 4,5:1 (WCAG AA), negro puro */
+const sobreDe=c=>{const o=contraste(c,'#ffffff')>contraste(c,'#1a0d07')?'#ffffff':'#1a0d07';return contraste(c,o)>=4.5?o:contraste(c,'#ffffff')>=4.5?'#ffffff':'#000000'};
+/* con solo dos colores salen los otros tres */
+const baseG=(acc,bg)=>{const os=lum(bg)<.18, ink=os?'#fff3e6':'#211510';return{acc,sec:ink,bg,card:mez('#ffffff',bg,os?.07:.72),ink}};
+const leeG=g=>Math.min(contraste(g.ink,g.bg),contraste(g.ink,g.card));
+/* si el texto no se lee, lo aclara u oscurece lo justo; si fondo y tarjetas son opuestos, acerca las tarjetas al fondo */
+function arreglaG(g){
+  if(leeG(g)>=4.5)return g;
+  for(let k=0;k<=10;k++){const r={...g,card:mez(g.bg,g.card,k/10)}, l=[];
+    for(const d of ['#000000','#ffffff'])for(let i=1;i<=20;i++){const ink=mez(d,g.ink,i/20);if(leeG({...r,ink})>=4.5){l.push({i,ink});break}}
+    if(l.length)return{...r,ink:l.sort((a,b)=>a.i-b.i)[0].ink}}
+  return g;
+}
+/* de los cinco colores de una gama salen todos los de la app, y los que llevan texto cumplen 4,5:1 */
+function tokens({acc,sec,bg,card,ink}){
+  const os=lum(bg)<.18, sube=(c,l,min)=>{let q=c;for(let i=1;i<=20&&Math.min(...l.map(x=>contraste(q,x)))<min;i++)q=mez(ink,c,i/20);return q}, f=[bg,card];
+  let p=.16;while(p>0&&contraste(ink,mez(acc,card,p))<4.5)p=Math.max(0,p-.02);const tinte=mez(acc,card,p);
+  return{acc,sec,bg,card,ink,sobre:sobreDe(acc),sobresec:sec===ink?bg:sobreDe(sec),mut:sube(mez(ink,bg,.66),f,4.5),linea:mez(ink,card,.14),campo:sube(mez(ink,card,.54),[card],3),tinte,navt:sube(mez(ink,card,.78),[tinte],4.5),ok:sube(os?'#63d69a':'#146c43',f,4.5),ko:sube(os?'#ff8b80':'#b3261e',f,4.5)};
+}
+/* @color-fin */
+function colores(){const g=cfg.gama&&gamas.find(x=>x.id===cfg.gama);if(g)return arreglaG(g);const t=TEMAS[cfg.tema]||TEMAS.laser;return baseG(cfg.acc||t[1],cfg.bg||t[2])}
+const varsG=g=>Object.entries(tokens(g)).map(([k,v])=>`--${k}:${v}`).join(';')+`;color-scheme:${lum(g.bg)<.18?'dark':'light'}`;
 function tema(){
-  const {acc,bg}=colores(), os=lum(bg)<.18, st=document.documentElement.style, v=(k,x)=>st.setProperty(k,x);
-  const ink=os?'#fff3e6':'#211510';
-  v('--acc',acc);v('--bg',bg);v('--ink',ink);v('--sobre',contraste(acc,'#ffffff')>contraste(acc,'#1a0d07')?'#ffffff':'#1a0d07');
-  v('--card',os?`color-mix(in srgb,#fff 7%,${bg})`:`color-mix(in srgb,#fff 72%,${bg})`);
-  v('--ok',os?'#63d69a':'#146c43');v('--ko',os?'#ff8b80':'#b3261e');st.colorScheme=os?'dark':'light';
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=bg;
+  const g=colores();document.documentElement.style.cssText=varsG(g);
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=g.bg;
 }
 
 /* ---------- piezas ---------- */
@@ -445,13 +510,13 @@ let tab='inicio', mes=hoy().slice(0,7), dia='', periodo='todo';
 const esDada=e=>e.tipo==='dada', mios=()=>entrenos.filter(e=>!esDada(e));
 const esEntr=()=>cfg.entr??((cfg.metas||[]).includes('clase')||entrenos.some(esDada));
 const modoE=()=>esEntr()&&cfg.rol==='entr';
-const TABE=['inicio','entrenador','clases','ajustes'];
+const TABE=['inicio','entrenador','clases','grupo','ajustes'];
 const rolSeg=()=>esEntr()?`<div class="rol" role="group" aria-label="Modo de la app">${[['jug','Jugador'],['entr','Entrenador']].map(([k,t])=>`<button data-a="rol" data-k="${k}" aria-pressed="${(k==='entr')===modoE()}">${t}</button>`).join('')}</div>`:'';
 function ponRol(k){cfg.rol=k;if(k==='entr')cfg.entr=true;pon('padel.cfg',cfg);ef=EF0();entV='lista';dia='';tab='inicio';pintar();scrollTo(0,0);anima($('vista'),'aparece')}
 const SITIO={stats:'stats',progreso:'stats',entrenador:'entrenador',fisico:'entrenador',partidos:'partidos',diario:'partidos',torneo:'partidos'};
 const sitio=(t,l,extra='')=>`<header><h1>${t}</h1>${extra}</header><div class="sub" role="group" aria-label="${t}">${l.map(([k,n])=>`<button data-a="tab" data-k="${k}" ${tab===k?'aria-current="true"':''}>${n}</button>`).join('')}</div>`;
 /* la misma que en sw-padel.js: lo comprueban las pruebas */
-const VER=38;
+const VER=39;
 const cabPartidos=()=>sitio('Partidos',[['partidos','Calendario'],['diario','Diario']],'<button data-a="marcador">Marcador</button>');
 const cabJuego=()=>sitio('Tu juego',[['stats','Estadísticas'],['progreso','Progreso']]), cabEntrena=x=>sitio('Entrenar',[['entrenador','Ejercicios'],['fisico','Físico']],x);
 /* bienvenida: el nombre y, debajo, cómo va el mes en una frase */
@@ -485,11 +550,11 @@ function vPartidos(){
   for(let d=1;d<=n;d++){const f=mes+'-'+pad(d), a=xs.filter(x=>x.fecha===f);
     cel+=`<button data-a="dia" data-d="${f}" class="${a.length?'hay':''} ${f===hoy()?'hoy':''}" aria-pressed="${dia===f}" aria-label="${larga(f)}${a.length?', '+a.length+(a.length===1?' partido':' partidos'):''}${ent.has(f)?', entreno':''}">${d}<span class="pts">${a.map(x=>`<i class="${resultado(x)}"></i>`).slice(0,3).join('')}${ent.has(f)?'<i class="en"></i>':''}</span></button>`}
   const l=xs.filter(x=>dia?x.fecha===dia:x.fecha.startsWith(mes)).sort(orden).reverse();
-  const cab=cabPartidos()+`<div class="cmarcas" style="margin-top:0"><button data-a="torneos">Torneos</button><button data-a="pegar">Pegar partido</button><button data-a="galeria">Galería</button></div>
-  ${xs.length>5?`<label class="cbusca" style="margin:0"><span class="sr">Buscar partidos</span><input id="pq" type="search" enterkeyhint="search" placeholder="Busca jugador, club o nota" value="${esc(pq)}" autocomplete="off"></label>`:''}`;
+  const cab=cabPartidos()+`${xs.length>5?`<label class="cbusca" style="margin:0"><span class="sr">Buscar partidos</span><input id="pq" type="search" enterkeyhint="search" placeholder="Busca jugador, club o nota" value="${esc(pq)}" autocomplete="off"></label>`:''}`;
   /* los próximos se ven siempre, aunque caigan en otro mes */
   const fu=dia?[]:futuros(), resto=l.filter(x=>!fu.includes(x)), en=dia?mios().filter(e=>e.fecha===dia):[];
   return cab+`<div id="pres" ${pq.trim()?'':'hidden'}>${pq.trim()?resBusca():''}</div><div id="pmes" ${pq.trim()?'hidden':''}><section class="caja"><div class="fila"><button data-a="mes" data-n="-1" aria-label="Mes anterior">${ico('atras')}</button><b class="crece d" style="text-align:center;text-transform:none">${mesTxt(mes)}</b><button data-a="mes" data-n="1" aria-label="Mes siguiente">${ico('sigue')}</button></div><div class="cal" style="margin-top:10px">${cel}</div></section>
+  <div class="util"><button data-a="torneos">${ico('copa')}Torneos</button><button data-a="pegar">${ico('pegar')}Pegar partido</button><button data-a="galeria">${ico('foto')}Galería</button></div>
   ${fu.length?`<div class="fila"><h3 class="crece" style="margin:0">Próximos</h3><button data-a="icstodos">Al calendario</button></div>${fu.map(tarjeta).join('')}<h3 style="margin:6px 0 0">${mesTxt(mes)}</h3>`:''}
   ${resto.map(tarjeta).join('')||(en.length||dia&&fij.some(t=>t.f===dia)?'':`<p class="mut" style="text-align:center">${dia?'Nada apuntado ese día.':fu.length?'Sin más partidos este mes.':'No hay partidos este mes.'}</p>${dia||fu.length?'':`<div class="fila" style="justify-content:center"><button data-a="nuevo">Apuntar partido</button>${xs.length||demo?'':'<button data-a="demo">Ver un ejemplo</button>'}</div>`}`)}${en.map(filaEntreno).join('')}${(l=>l.length?`<div class="lis">${l.map(filaT).join('')}</div>`:'')(dia?fij.filter(t=>t.f===dia):[])}
   ${dia?`<div class="acciones"><button class="pri" data-a="nuevo">Apuntar partido</button><button data-a="entreno">Apuntar entreno</button></div>`:''}</div>`;
@@ -504,9 +569,10 @@ function vStats(){
   const todo=jugados(), a=todo.filter(x=>periodo==='todo'||x.fecha.startsWith(periodo==='mes'?mes:mes.slice(0,4)));
   let h=cabJuego()+`<div class="seg">${[['mes','Mes'],['ano','Año'],['todo','Todo']].map(([k,t])=>`<button data-a="periodo" data-k="${k}" aria-pressed="${periodo===k}">${t}</button>`).join('')}</div>`;
   if(periodo!=='todo')h+=`<div class="fila"><button data-a="${periodo==='mes'?'mes':'ano'}" data-n="-1" aria-label="Anterior">${ico('atras')}</button><b class="crece d" style="text-align:center;text-transform:none">${periodo==='mes'?mesTxt(mes):mes.slice(0,4)}</b><button data-a="${periodo==='mes'?'mes':'ano'}" data-n="1" aria-label="Siguiente">${ico('sigue')}</button></div>`;
-  if(!a.length)return h+`<div class="caja"><p>${todo.length?'No hay partidos con resultado en este periodo.':'Aquí verás con quién ganas más, en qué lado y con qué golpes. Empieza con tu primer partido.'}</p><div class="fila">${todo.length?'<button class="pri" data-a="periodo" data-k="todo">Ver todos los partidos</button>':'<button class="pri" data-a="nuevo">Apuntar partido</button><button data-a="demo">Ver un ejemplo</button>'}</div></div>`;
+  if(!a.length)return h+`<div class="caja vacio">${ico('stats')}<h2>${todo.length?'Nada en este periodo':'Empieza con tu primer partido'}</h2><p>${todo.length?'No hay partidos con resultado en este periodo.':'Aquí verás con quién ganas más, en qué lado y con qué golpes.'}</p><div class="fila">${todo.length?'<button class="pri" data-a="periodo" data-k="todo">Ver todos los partidos</button>':'<button class="pri" data-a="nuevo">Apuntar partido</button><button data-a="demo">Ver un ejemplo</button>'}</div></div>`;
   const s=resumen(a), mo=momentos(a), ra=racha(a);
-  h+=`<div class="kpis"><div><b>${s.pc} %</b><span class="mut">${s.g} de ${s.d} ganados</span></div><div><b>${s.sg}-${s.sp}</b><span class="mut">sets</span></div><div><b>${s.jg}-${s.jp}</b><span class="mut">juegos</span></div></div>`;
+  const par=(t,a,b)=>`<div class="duelo"><p><b>${a}</b><span>${t}</span><b>${b}</b></p><i aria-hidden="true"><u style="width:${a+b?a/(a+b)*100:0}%"></u></i></div>`;
+  h+=`<section class="caja balance"><div class="anillo"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42" pathLength="100" stroke-dasharray="${s.pc} 100"/></svg><div><b>${s.pc} %</b><span>${s.g} de ${s.d}</span></div></div><div class="crece"><h2>Victorias</h2>${par('sets',s.sg,s.sp)}${par('juegos',s.jg,s.jp)}<p class="mut">A la izquierda, los tuyos.</p></div></section>`;
   const gp=Object.entries(GOLPES).map(([k,n])=>{const de=r=>a.filter(x=>(!r||resultado(x)===r)&&x.golpes?.[k]).map(x=>x.golpes[k]);return{n,t:de(),g:de('g'),p:de('p')}}).filter(x=>x.t.length).sort((x,y)=>media(y.t)-media(x.t));
   h+=`<section class="caja"><h2>Lo que dicen tus partidos</h2><ul class="frases">${conclusiones(a,s,mo,gp).map(f=>`<li>${f}</li>`).join('')}</ul></section>`;
   if(s.n>s.d)h+=`<p class="mut">${s.n-s.d===1?'Hay 1 partido sin ganador: suma':`Hay ${s.n-s.d} partidos sin ganador: suman`} horas y carga, pero no porcentaje.</p>`;
@@ -558,11 +624,11 @@ function cajaFoco(){const g=golpeFlojo(), j=jugados(), pun=j.filter(x=>Object.ke
 function vPalas(){
   const orden2=[...palas].sort((a,b)=>(b.id===cfg.pala)-(a.id===cfg.pala)||a.retirada-b.retirada);
   let h=`<header><div class="fila"><button class="gear" data-a="tab" data-k="inicio" aria-label="Volver">${ico('atras')}</button><h1>Palas</h1></div><button class="pri" data-a="palanueva">Añadir</button></header>`;
-  if(!palas.length)return h+'<div class="caja"><p>Aún no hay palas. Añade la que usas ahora; los partidos nuevos se asignarán a ella.</p></div>';
+  if(!palas.length)return h+`<section class="caja vacio">${ico('palas')}<h2>Empieza añadiendo tu pala</h2><p>Los partidos nuevos irán con ella y verás con cuál juegas mejor, cuánto te cuesta por hora y cuándo cambiar el overgrip.</p><button class="pri" data-a="palanueva">Añadir mi pala</button></section>`;
   h+=orden2.map(p=>{const s=statsPala(p);
-    return `<section class="caja"><div class="pala">${imgPala(p)}<div>${p.id===cfg.pala?'<span class="tag">En uso</span>':p.retirada?'<span class="mut">Retirada</span>':''}<h2>${esc(nombrePala(p))}</h2><p class="mut">${[p.forma,p.peso&&p.peso+' g',p.balance&&'balance '+p.balance.toLowerCase(),p.goma&&'goma '+p.goma.toLowerCase()].filter(Boolean).map(esc).join(' · ')}</p><p class="mut">${s.gripAv==='viejo'?'¿Ya cambiaste el overgrip? Toca «Overgrip nuevo» y vuelvo a contar.':`Overgrip: ${num(s.gripH)} h${s.gripAv?' · toca cambiarlo':''}`}</p></div></div>
+    return `<section class="caja"><div class="pala">${imgPala(p)}<div>${p.id===cfg.pala?'<span class="tag">En uso</span>':p.retirada?'<span class="mut">Retirada</span>':''}<h2>${esc(nombrePala(p))}</h2><p class="mut">${[p.forma,p.peso&&p.peso+' g',p.balance&&'balance '+p.balance.toLowerCase(),p.goma&&'goma '+p.goma.toLowerCase()].filter(Boolean).map(esc).join(' · ')}</p><p class="mut">${s.gripAv==='viejo'?'¿Ya cambiaste el overgrip? Toca «Overgrip nuevo» y vuelvo a contar.':`Overgrip: ${num(s.gripH)} h${s.gripAv?' · toca cambiarlo':''}`}</p></div><button class="gear" data-a="palaed" data-id="${p.id}" aria-label="Editar ${esc(nombrePala(p))}">${ico('lapiz')}</button></div>
     <div class="kpis" style="margin-top:10px"><div><b>${s.r.d?s.r.pc+' %':'–'}</b><span class="mut">${s.r.g} de ${s.r.d}</span></div><div><b>${num(s.h)}</b><span class="mut">horas</span></div><div><b>${s.coste!==null?eur(s.coste):'–'}</b><span class="mut">por hora</span></div></div>
-    <div class="acciones">${p.id!==cfg.pala?`<button class="pri" data-a="usar" data-id="${p.id}">Usar esta</button>`:''}<button data-a="verpala" data-id="${p.id}">Análisis</button><button data-a="palasens" data-id="${p.id}">Sensaciones</button><button data-a="grip" data-id="${p.id}">Overgrip nuevo</button><button data-a="parecidas" data-id="${p.id}">Parecidas</button><button data-a="palaed" data-id="${p.id}">Editar</button></div></section>`}).join('');
+    <div class="acciones">${p.id!==cfg.pala?`<button class="pri" data-a="usar" data-id="${p.id}">Usar esta</button>`:''}<button data-a="verpala" data-id="${p.id}">Análisis</button><button data-a="palasens" data-id="${p.id}">Sensaciones</button><button data-a="grip" data-id="${p.id}">Overgrip nuevo</button><button data-a="parecidas" data-id="${p.id}">Parecidas</button></div></section>`}).join('');
   const c=palas.map(p=>({p,s:statsPala(p)})).filter(o=>o.s.r.n);
   if(c.length>1){
     const fila=(t,f,fmt,mejor=1)=>{const v=c.map(o=>f(o.s));if(v.every(x=>x===null))return '';const ok=v.filter(x=>x!==null),top=mejor>0?Math.max(...ok):Math.min(...ok);return `<tr><td>${t}</td>${v.map(x=>`<td class="${x!==null&&ok.length>1&&x===top&&new Set(ok).size>1?'top':''}">${x===null?'–':fmt(x)}</td>`).join('')}</tr>`};
@@ -614,17 +680,15 @@ function guardaPala(){
   const i=palas.findIndex(p=>p.id===pe.id), nueva=i<0;if(nueva)palas.push(pe);else palas[i]=pe;
   if($('p-asignar')?.checked){xs.forEach(x=>{if(!x.pala&&x.fecha>=pe.desde)x.pala=pe.id});guardar()}
   if(pe.retirada&&cfg.pala===pe.id)cfg.pala='';else if(nueva&&!pe.retirada)cfg.pala=pe.id;
-  pon('padel.cfg',cfg);borradas.forEach(quitaFoto);nuevasFotos=[];guardaPalas();cierra();pintar();aviso('Pala guardada');
+  pon('padel.cfg',cfg);borradas.forEach(quitaFoto);nuevasFotos=[];guardaPalas();cierra();pintar();hecho('Pala guardada');
 }
 function vAjustes(){
-  const {acc,bg}=colores();
+  const fila=(a,t,s)=>`<button data-a="${a}"><span>${t}<small>${s}</small></span>${ico('sigue')}</button>`;
   return volver('Ajustes')+`
-  <section class="caja"><h2>Tu nombre</h2><label style="margin:0">Aparece en marcadores y tarjetas<input id="minombre" maxlength="20" value="${esc(cfg.nombre||'')}" placeholder="Yo" autocomplete="off"></label><button data-a="hola" style="width:100%;margin-top:10px">Nivel, lado y qué buscas</button><button data-a="nombres" style="width:100%;margin-top:8px">Nombres de tu gente</button></section>
+  <section class="caja"><h2>Tu perfil</h2><label style="margin:0 0 14px">Nombre en marcadores y tarjetas<input id="minombre" maxlength="20" value="${esc(cfg.nombre||'')}" placeholder="Yo" autocomplete="off"></label><div class="lis dentro">${fila('hola','Nivel, lado y qué buscas','Cambia lo que ves en Inicio')}${fila('nombres','Nombres de tu gente','Une a quien tengas escrito de dos formas')}</div></section>
+  ${cajaColores()}
   <section class="caja"><h2>Modo entrenador</h2><p class="mut">${esEntr()?'Se cambia arriba, en Inicio. Si lo quitas, tus clases y sesiones siguen guardadas.':'Para quien da clases: prepara sesiones, dalas con cronómetro y lleva la cuenta de tus horas, aparte de tus partidos.'}</p><div class="fila">${esEntr()?`<button class="pri" data-a="rol" data-k="${modoE()?'jug':'entr'}">Pasar a ${modoE()?'jugador':'entrenador'}</button><button data-a="rolfuera">Quitarlo</button>`:'<button class="pri" data-a="rol" data-k="entr">Activar</button>'}</div></section>
-  <section class="caja"><h2>Colores</h2><div class="temas">${Object.entries(TEMAS).map(([k,t])=>`<button data-a="tema" data-k="${k}" aria-pressed="${cfg.tema===k&&!cfg.acc&&!cfg.bg}"><i style="background:linear-gradient(115deg,${t[1]} 55%,${t[2]} 55%)"></i>${t[0]}</button>`).join('')}</div>
-  <div class="fila" style="margin-top:12px"><span class="crece">Color principal</span><input type="color" data-c="acc" value="${acc}" aria-label="Color principal"></div><div class="fila"><span class="crece">Fondo</span><input type="color" data-c="bg" value="${bg}" aria-label="Color de fondo"></div></section>
-
-  <section class="caja"><h2>Mochila</h2>${mochila.map((m,i)=>`<div class="fila"><span class="crece">${esc(m)}</span><button data-a="quitam" data-i="${i}">Quitar</button></div>`).join('')}<div class="fila" style="margin-top:8px"><input id="nuevam" class="crece" maxlength="30" placeholder="Añadir objeto" aria-label="Añadir objeto a la mochila" style="min-height:44px;border-radius:12px;border:1.5px solid var(--campo);padding:8px;background:var(--card);font-size:16px"><button data-a="pontm">Añadir</button></div></section>
+  <section class="caja"><h2>Mochila</h2><p class="mut">Lo que repasas antes de cada partido. Toca algo para quitarlo.</p><div class="chips" style="margin-top:8px">${mochila.map((m,i)=>`<button data-a="quitam" data-i="${i}" aria-label="Quitar ${esc(m)}">${esc(m)} <span aria-hidden="true">×</span></button>`).join('')}</div><div class="fila" style="margin-top:12px"><input id="nuevam" class="crece" maxlength="30" placeholder="Añadir objeto" aria-label="Añadir objeto a la mochila" style="min-height:44px;border-radius:12px;border:1.5px solid var(--campo);padding:8px;background:var(--card);font-size:16px"><button data-a="pontm">Añadir</button></div></section>
   <section class="caja"><h2>Copia de seguridad</h2><p class="mut">Los datos y las fotos están solo en este móvil (a los grupos solo va lo que cuentas en ellos). Guarda una copia de vez en cuando. Al restaurarla se añade lo que falte; lo que ya tienes no cambia.</p><p>${(c=>c.f?'Última copia: '+larga(c.f)+'.':'Todavía no has guardado ninguna.')(leeCopia())}</p><div class="fila"><button class="pri" data-a="exportar">Guardar copia</button><button data-a="importar">Restaurar</button></div><p class="mut" id="prot"></p></section>
   <section class="caja"><h2>¿Algo va mal?</h2><p class="mut">Cuéntalo y la app prepara un mensaje con lo que hace falta para arreglarlo.</p><button data-a="fallo" style="width:100%">Contar un problema</button></section>
   <button data-a="instalar">Crear acceso directo</button><p style="text-align:center"><a href="privacidad.html" style="color:inherit;display:inline-block;padding:12px">Privacidad: qué se guarda y dónde</a><br><small class="mut">Versión ${VER}</small></p>`;
@@ -641,10 +705,10 @@ function pintar(){
   $('vista').classList.toggle('nueva',!tabsV.has(tab));tabsV.add(tab);
   /* algo de jugador abierto desde un enlace o un aviso: se pasa a su modo */
   if(modoE()&&!TABE.includes(tab)){cfg.rol='jug';pon('padel.cfg',cfg)}
-  const me=modoE();if(!me&&tab==='clases')tab='inicio';
+  const me=modoE();if(!me&&(tab==='clases'||tab==='grupo'))tab='inicio';if(tab==='grupo'&&!rutDe(grV))tab='clases';
   if(document.documentElement.classList.contains('me')!==me){document.documentElement.classList.toggle('me',me);tema()}
-  $('vista').innerHTML=(demo?'<div class="aviso"><span>Estás viendo datos de ejemplo.</span><button data-a="salirdemo">Salir</button></div>':'')+({inicio:vInicio,partidos:vPartidos,diario:vDiario,stats:vStats,palas:vPalas,progreso:vProgreso,gastos:vGastos,ajustes:vAjustes,fisico:vFisico,catalogo:vCatalogo,grupos:vGrupos,entrenador:vEntrenador,clases:vClases,torneo:vTorneo})[tab]();if(tab==='ajustes')pintaProt();if(tab==='inicio'||tab==='diario')pintaFotos($('vista'));
-  if(me){const act=tab==='entrenador'?(entV==='lista'?'lista':'sesiones'):tab;
+  $('vista').innerHTML=(demo?'<div class="aviso"><span>Estás viendo datos de ejemplo.</span><button data-a="salirdemo">Salir</button></div>':'')+({inicio:vInicio,partidos:vPartidos,diario:vDiario,stats:vStats,palas:vPalas,progreso:vProgreso,gastos:vGastos,ajustes:vAjustes,fisico:vFisico,catalogo:vCatalogo,grupos:vGrupos,entrenador:vEntrenador,clases:vClases,grupo:vGrupo,torneo:vTorneo})[tab]();if(tab==='ajustes')pintaProt();if(tab==='inicio'||tab==='diario')pintaFotos($('vista'));
+  if(me){const act=tab==='entrenador'?(entV==='lista'?'lista':'sesiones'):tab==='grupo'?'clases':tab;
     pintaNav([['inicio','Inicio','inicio'],['lista','Ejercicios','entrenador'],['mas','Apuntar','mas'],['sesiones','Sesiones','sesion'],['clases','Clases','lista']].map(([k,t,i])=>`<button ${k==='mas'?'class="mas" data-a="nuevoe"':`data-a="${k==='lista'||k==='sesiones'?'evista':'tab'}" data-k="${k}"`} ${k===act||k==='inicio'&&tab==='ajustes'?'aria-current="page"':''}>${ico(i)}${t}</button>`).join(''),me);return}
   pintaNav([['inicio','Inicio'],['partidos','Partidos'],['mas','Apuntar'],['stats','Tu juego'],['entrenador','Entrenar']].map(([k,t])=>`<button ${k==='mas'?'class="mas" data-a="nuevo"':`data-a="tab" data-k="${k}"`} ${k===(SITIO[tab]||'inicio')?'aria-current="page"':''}>${ico(k==='partidos'?'lista':k)}${t}</button>`).join(''),me);
 }
@@ -990,7 +1054,7 @@ function limpiaPartido(x){return alDia({...x,hora:/^\d\d:\d\d$/.test(x.hora)?x.h
   min:numO(x.min,0,400),rpe:numO(x.rpe,0,10),sensa:deLista(x.sensa,['Muy bien','Bien','Normal','Flojo','Con molestias']),golpes:notas15(x.golpes,GOLPES),sp:notas15(x.sp,SENSA),dolor:strs(x.dolor,20).filter(z=>ZD.includes(z)),fmt:Object.hasOwn(FMT,x.fmt)?x.fmt:'',st3:x.fmt==='inc'&&x.st3?1:undefined,
   objetivo:txt(x.objetivo,80),cumplido:cumpDe(logroOk(x.logro))||deLista(x.cumplido,['si','parcial','no']),logro:logroOk(x.logro)||undefined,notas:txt(x.notas),nComp:numO(x.nComp,0,7),nRiv:numO(x.nRiv,0,7),coste:numO(x.coste,0,999),lista:strs(x.lista,30),conf:enL(x.conf,HUEP),refl:limpiaRefl(x.refl),hecho:x.hecho?1:undefined,pala:x.pala||'',gr:limpiaLink(x.gr)})}
 function limpiaCfg(c){const o={};if(!c||typeof c!=='object')return o;
-  if(Object.hasOwn(TEMAS,c.tema))o.tema=c.tema;for(const k of ['acc','bg'])if(/^#[0-9a-f]{6}$/i.test(c[k]))o[k]=c[k];
+  if(Object.hasOwn(TEMAS,c.tema))o.tema=c.tema;if(idOk(c.gama))o.gama=c.gama;for(const k of ['acc','bg'])if(/^#[0-9a-f]{6}$/i.test(c[k]))o[k]=c[k];
   if(Array.isArray(c.metas))o.metas=c.metas.filter(m=>Object.hasOwn(METAS,m));for(const k of ['mas','entr','hola'])if(typeof c[k]==='boolean')o[k]=c[k];if(c.rol==='entr'||c.rol==='jug')o.rol=c.rol;
   if(typeof c.nombre==='string')o.nombre=c.nombre.slice(0,20);if(typeof c.well==='boolean')o.well=c.well;if(idOk(c.pala))o.pala=c.pala;if(['Drive','Revés'].includes(c.lado))o.lado=c.lado;
   if(['principiante','intermedio','avanzado','pro'].includes(c.nivCal))o.nivCal=c.nivCal;if(Object.hasOwn(ANOS,c.anos))o.anos=c.anos;if(+c.gripH>=2&&+c.gripH<=60)o.gripH=+c.gripH;if(hay(c.nivelIni)&&+c.nivelIni>=0&&+c.nivelIni<=7)o.nivelIni=+c.nivelIni;return o}
@@ -1004,7 +1068,7 @@ $('copia').onchange=async ev=>{
     for(const [k,u] of Object.entries(d.fotos||{}))if(idOk(k)&&usadas.has(k)&&String(u).startsWith('data:image/'))await ponFoto(k,u);
     xs=nx;palas=np;guardaPalas();gastos=suma(gastos,d.gastos||[]);guardaGastos();importaFase3(d);importaEntr(d);importaExtra(d);if(Array.isArray(d.deseos)){deseos=[...new Set([...deseos,...d.deseos.filter(x=>typeof x==='string'&&/^[a-z0-9-]{3,80}$/.test(x))])];guardaDeseos()}if(d.retos&&typeof d.retos==='object'){const r=limpiaRetos(d.retos);retos={metas:{...r.metas,...retos.metas},propios:suma(retos.propios||[],r.propios)};guardaRetos()}if(Array.isArray(d.niveles))niveles=suma(niveles,d.niveles.filter(n=>n&&esFecha(n.f)&&Number.isFinite(n.v)&&n.v>=0&&n.v<=7),'f').sort((a,b)=>a.f.localeCompare(b.f));
     /* ajustes y mochila de la copia: solo en un móvil sin estrenar */
-    if(virgen&&Array.isArray(d.mochila))mochila=strs(d.mochila,30);cfg=virgen?{...cfg,...limpiaCfg(d.cfg)}:{...limpiaCfg(d.cfg),...cfg};guardar();pon('padel.niveles',niveles);pon('padel.mochila',mochila);pon('padel.cfg',cfg);tema();pintar();aviso(`Copia restaurada: ${xs.length>antes?cuantos(xs.length-antes,'partido añadido','partidos añadidos'):'no faltaba ningún partido'}.${antes?' Lo que ya tenías sigue igual.':''}`)
+    if(virgen&&Array.isArray(d.mochila))mochila=strs(d.mochila,30);cfg=virgen?{...cfg,...limpiaCfg(d.cfg)}:{...(({acc,bg,gama,...r})=>r)(limpiaCfg(d.cfg)),...cfg};sueltosAGama();guardar();pon('padel.niveles',niveles);pon('padel.mochila',mochila);pon('padel.cfg',cfg);tema();pintar();aviso(`Copia restaurada: ${xs.length>antes?cuantos(xs.length-antes,'partido añadido','partidos añadidos'):'no faltaba ningún partido'}.${antes?' Lo que ya tenías sigue igual.':''}`)
   }catch(e){aviso('Ese archivo no es una copia válida')}ev.target.value='';
 };
 
@@ -1145,7 +1209,7 @@ function vGastos(){
   h+=`<div class="kpis"><div><b>${Math.round(t)} €</b><span class="mut">total</span></div><div><b>${ms.length?eur(t/ms.length):'–'}</b><span class="mut">por partido</span></div><div><b>${ms.length?eur(t/horasDe(ms)):'–'}</b><span class="mut">por hora</span></div></div>
   <button class="pri" data-a="gasto">Añadir gasto</button>`;
   if(cats.length)h+=`<section class="caja"><h2>En qué se va</h2>${cats.map(([c,v])=>barra(c,v,Math.round(v)+' €',cats[0][1])).join('')}</section>`;
-  h+=`<section class="caja"><h2>Movimientos</h2>${a.slice(0,limG).map(g=>`<button class="mov" data-a="${g.va||'gastoed'}" data-id="${g.id}"><span style="flex:1;min-width:0;overflow-wrap:anywhere">${esc(g.nota||g.cat)}<br><span class="mut">${larga(g.fecha)} · ${esc(g.cat)}</span></span><b>${eur(g.importe)}</b><span class="mut" aria-hidden="true">›</span></button>`).join('')+(a.length>limG?`<button data-a="masg" style="width:100%;margin-top:8px">Ver más (${a.length-limG})</button>`:'')||'<p class="mut">Sin gastos en este periodo.</p>'}<p class="mut">La pista se suma desde cada partido y el precio de las palas desde su ficha: no los apuntes dos veces.</p></section>`;
+  h+=`<section class="caja"><h2>Movimientos</h2>${a.slice(0,limG).map(g=>`<button class="mov" data-a="${g.va||'gastoed'}" data-id="${g.id}"><span style="flex:1;min-width:0;overflow-wrap:anywhere">${esc(g.nota||g.cat)}<br><span class="mut">${larga(g.fecha)} · ${esc(g.cat)}</span></span><b>${eur(g.importe)}</b><span class="mut" aria-hidden="true">›</span></button>`).join('')+(a.length>limG?`<button data-a="masg" style="width:100%;margin-top:8px">Ver más (${a.length-limG})</button>`:'')||(todo.length?'<p>Sin gastos en este periodo.</p>':'<p>Apunta bolas, clases o torneos y sabrás lo que te cuesta cada partido y cada hora de pista.</p>')}<p class="mut">La pista se suma desde cada partido y el precio de las palas desde su ficha: no los apuntes dos veces.</p></section>`;
   return h;
 }
 function formGasto(g){gEd=g||null;abre(`<h2>${g?'Editar gasto':'Nuevo gasto'}</h2><div class="dos">${campo('g-imp','Importe (€)',g?.importe??'','type="number" inputmode="decimal" step="0.01" min="0"')}${campo('g-fecha','Fecha',g?.fecha||hoy(),'type="date"')}</div><label>Categoría<select id="g-cat">${opciones(CATS.filter(c=>c!=='Palas'||g?.cat===c),g?.cat||'Bolas')}</select></label>${campo('g-nota','Concepto',g?.nota||'','maxlength="40"')}<div class="pie">${g?`<button data-a="quitagasto" data-id="${g.id}">Borrar</button>`:''}<button data-a="cancelar">Cancelar</button><button class="pri" data-a="pongasto">Guardar</button></div>`)}
@@ -1203,7 +1267,7 @@ function avisosInicio(falta){
   const sc=sinCompletar()[0], co=sc&&!demo?`<section class="caja"><h2>Completa tu partido</h2><p>${esc([larga(sc.fecha),conQuien(sc)].filter(Boolean).join(' · '))}. Puntúa tus golpes y cuenta cómo fue.</p><div class="fila"><button class="pri" data-a="completa" data-id="${sc.id}">Completar</button><button data-a="completano" data-id="${sc.id}">Así está bien</button></div></section>`:'';
   const l=[rec&&pc,cajaConfirma(),co,cajaCopia(),!rec&&pc,molestias().slice(0,1).map(o=>`<button class="wbtn" data-a="tab" data-k="fisico"><b>${o.z}: ojo</b><span>Molestias en ${o.n} de tus últimos ${o.t} partidos</span></button>`).join(''),cajaSemana(),cajaRecuerdo()].filter(Boolean);
   return (cfg.well&&!wellness.some(w=>w.fecha===hoy())?'<button class="wbtn" data-a="well"><b>¿Cómo estás hoy?</b><span>Se rellena en 20 segundos</span></button>':'')
-  +turnos(hoy(),hoy()).filter(t=>!t.ok).map(t=>`<button class="wbtn" data-a="turno" ${datT(t)}><b>Hoy, ${t.r.hora}</b><span>${esc(t.r.nombre)}${t.ses?' · '+esc(sesDe(t.ses).nombre):''}</span></button>`).join('')
+  +turnos(hoy(),hoy()).filter(t=>!t.ok).map(t=>`<button class="wbtn" data-a="turno" ${datT(t)}><b>Hoy${t.h?', '+t.h:''}</b><span>${esc(t.r.nombre)}${t.ses?' · '+esc(sesDe(t.ses).nombre):''}</span></button>`).join('')
   +l.slice(0,masAv?l.length:1).join('')+(l.length>1?`<button class="enl" data-a="masav" aria-expanded="${masAv}">${masAv?'Ver menos avisos':l.length===2?'Ver otro aviso':`Ver otros ${l.length-1} avisos`}</button>`:'');
 }
 /* ---------- modo entrenador ---------- */
@@ -1215,10 +1279,13 @@ function vInicioE(){
   const px=turnos(hoy(),menos(hoy(),-6)).find(t=>!t.ok);
   /* la sesión que toca: la usada hace menos, y si ninguna se ha usado, la última que has montado */
   const ses=[...sesiones].reverse().sort((a,b)=>(b.notas.at(-1)?.f||'').localeCompare(a.notas.at(-1)?.f||'')), k=(t,l)=>`<div><b>${l.length}</b><span class="mut">${t}<br>${num(hDe(l))} h</span></div>`;
+  const gs=gruposE().filter(enCurso);
   return `<header class="una"><div class="hola"><h1>${n?'Hola, '+esc(n):'¡Hola!'}</h1><p class="mut">Modo entrenador</p></div><button class="gear" data-a="tab" data-k="ajustes" aria-label="Ajustes">${ico('ajustes')}</button></header>
   ${rolSeg()}
-  ${px?`<section class="hero">${PISTA}<p>Próxima clase · ${px.r.hora}</p><div class="d">${cuandoT(px.f)}</div><p><b>${esc(px.r.nombre)}</b>${px.ses?' · '+esc(sesDe(px.ses).nombre):' · sin sesión todavía'}</p><div class="fila">${px.f===hoy()&&px.ses?`<button data-a="sempieza" data-id="${px.ses}">Empezar</button>`:`<button data-a="turno" ${datT(px)}>${px.ses?'Ver clase':'Elegir sesión'}</button>`}${px.f===hoy()?`<button class="sec" data-a="turnosi" ${datT(px)}>Ya la he dado</button>`:'<button class="sec" data-a="snueva">Preparar sesión</button>'}</div></section>`:`<section class="hero">${PISTA}<p>${s?`Tienes una a medias, con ${nEj(s)}`:'Tu próxima clase'}</p><div class="d jug">¿Qué toca?</div><div class="fila" style="margin-top:10px"><button data-a="snueva">${s?'Seguir con la sesión':'Preparar sesión'}</button><button class="sec" data-a="entreno" data-k="dada">Ya la he dado</button></div></section>`}
-  ${cajaConfirma()}${cajaCopia()}${cajaHorario()}
+  ${px?`<section class="hero">${PISTA}<p>Próxima clase${conH(px.h)}</p><div class="d">${cuandoT(px.f)}</div><p><b>${esc(px.r.nombre)}</b>${px.ses?' · '+esc(sesDe(px.ses).nombre):' · sin sesión todavía'}</p><div class="fila">${px.f===hoy()&&px.ses?`<button data-a="sempieza" data-id="${px.ses}">Empezar</button>`:px.ses?`<button data-a="turno" ${datT(px)}>Ver clase</button>`:`<button data-a="gses" ${datT(px)}>Nueva sesión</button>`}${px.f===hoy()?`<button class="sec" data-a="turnosi" ${datT(px)}>Ya la he dado</button>`:sesPlan(px)?'':px.ses?`<button class="sec" data-a="gses" ${datT(px)}>Hacer otra sesión</button>`:sesiones.length?`<button class="sec" data-a="turno" ${datT(px)}>Usar una guardada</button>`:''}</div></section>`:`<section class="hero">${PISTA}<p>${s?`Tienes una a medias, con ${nEj(s)}`:'Tu próxima clase'}</p><div class="d jug">¿Qué toca?</div><div class="fila" style="margin-top:10px"><button data-a="snueva">${s?'Seguir con la sesión':'Preparar sesión'}</button><button class="sec" data-a="entreno" data-k="dada">Ya la he dado</button></div></section>`}
+  ${cajaConfirma()}${cajaCopia()}
+  ${gs.length?`<div class="fila"><h3 class="crece" style="margin:0">Tus grupos</h3><button data-a="tab" data-k="clases">Ver todos</button></div><div class="gtira">${gs.map(r=>`<button data-a="grupo" data-id="${esc(r.id)}" style="${colG(r)}">${icoG(r)}<b>${esc(r.nombre)}</b><small>${esc(etiqG(r)[0]||cuandoR(r))}</small></button>`).join('')}<button class="nuevo" data-a="rutnueva">${ico('mas')}<b>Nuevo grupo</b></button></div>`:''}
+  ${cajaHorario()}
   ${ses.length?`<section class="caja"><div class="fila"><h2 class="crece" style="margin:0">Tus sesiones</h2>${ses.length>3?'<button data-a="evista" data-k="sesiones">Ver todas</button>':''}</div>${ses.slice(0,3).map(x=>`<div class="fila" style="margin-top:10px"><button class="entc crece" data-a="sver" data-id="${x.id}"><b>${esc(x.nombre)}</b><span class="mut">${resumenSes(x)}</span></button><button class="pri" data-a="sempieza" data-id="${x.id}">Empezar</button></div>`).join('')}</section>`
     :'<section class="caja"><h2>Monta tu primera sesión</h2><p>Elige ejercicios, ponles minutos y la app te los va enseñando en la pista con el tiempo.</p><button data-a="evista" data-k="lista" style="width:100%">Ver ejercicios</button></section>'}
   ${c.length?`<section class="caja"><h2>Clases dadas</h2><div class="kpis">${k('esta semana',c.filter(e=>e.fecha>=L))}${k('este mes',c.filter(e=>e.fecha.startsWith(m)))}${k('en '+m.slice(0,4),c.filter(e=>e.fecha.startsWith(m.slice(0,4))))}</div></section>
@@ -1229,9 +1296,10 @@ function vClases(){
   const c=dadas(), l=c.filter(e=>e.fecha.startsWith(mesC)).reverse(), v=new Map();
   l.filter(e=>e.contenido).forEach(e=>{const q=claveN(e.contenido);v.set(q,{k:e.contenido,n:(v.get(q)?.n||0)+1})});const g=[...v.values()].filter(x=>x.n>1).sort((a,b)=>b.n-a.n).slice(0,3);
   const cab=`<header><h1>Clases</h1><button class="pri" data-a="entreno" data-k="dada">Apuntar</button></header>`;
-  const fj=rutinas.filter(r=>r.rol==='entr').length, hor=`<button data-a="${fj?'horario':'rutnueva'}">${fj?`Tu horario: ${cuantos(fj,'clase fija','clases fijas')}`:'Crear una clase fija semanal'}</button>`;
-  if(!c.length)return cab+hor+cajaGruposE()+'<section class="caja"><h2>Aquí irán tus clases</h2><p>Apunta cada clase que des, o empieza una sesión en la pista y se apunta al terminar. Verás tus horas de cada mes.</p></section>';
-  return cab+hor+cajaGruposE()+`<div class="fila"><button data-a="mesc" data-n="-1" aria-label="Mes anterior">${ico('atras')}</button><b class="crece d" style="text-align:center;text-transform:none">${mesTxt(mesC)}</b><button data-a="mesc" data-n="1" aria-label="Mes siguiente" ${mesC>=hoy().slice(0,7)?'disabled':''}>${ico('sigue')}</button></div>
+  const sub=`<div class="sub">${[['grupos','Grupos'],['horas','Horas dadas']].map(([q,t])=>`<button data-a="clv" data-k="${q}" ${clV===q?'aria-current="page"':''}>${t}</button>`).join('')}</div>`;
+  if(clV==='grupos')return cab+sub+vGruposE();
+  if(!c.length)return cab+sub+'<section class="caja"><h2>Aquí irán tus horas</h2><p>Apunta cada clase que des, o empieza una sesión en la pista y se apunta al terminar. Verás lo que llevas cada mes.</p><button class="pri" data-a="entreno" data-k="dada" style="width:100%;margin-top:8px">Apuntar una clase</button></section>';
+  return cab+sub+`<div class="fila"><button data-a="mesc" data-n="-1" aria-label="Mes anterior">${ico('atras')}</button><b class="crece d" style="text-align:center;text-transform:none">${mesTxt(mesC)}</b><button data-a="mesc" data-n="1" aria-label="Mes siguiente" ${mesC>=hoy().slice(0,7)?'disabled':''}>${ico('sigue')}</button></div>
   ${l.length?`<section class="caja"><div class="kpis" style="grid-template-columns:1fr 1fr"><div><b>${l.length}</b><span class="mut">${l.length===1?'clase':'clases'}</span></div><div><b>${num(hDe(l))}</b><span class="mut">horas</span></div></div>${g.length?`<p>Lo que más has trabajado: ${juntaY(g.map(x=>`<b>${esc(x.k)}</b>`))}.</p>`:''}<button data-a="clcopia" style="width:100%;margin-top:10px">Copiar horas del mes</button></section>${l.slice(0,limC).map(entradaD).join('')}${l.length>limC?`<button data-a="clmas" style="width:100%">Ver más (${l.length-limC})</button>`:''}`:'<p class="mut" style="text-align:center">Ninguna clase apuntada ese mes.</p>'}`;
 }
 function formHorasC(){
@@ -1240,24 +1308,24 @@ function formHorasC(){
 }
 function formApuntarE(){
   const p=(a,i,t,s,c='')=>`<button class="paso ${c}" ${a}>${ico(i)}<span><b>${t}</b><small>${s}</small></span></button>`;
-  abre(`<h2>¿Qué toca?</h2>${p('data-a="entreno" data-k="dada"','listo','Apuntar una clase','Ya la has dado: día, duración y qué trabajasteis','pri')}${p('data-a="esnueva"','sesion',sesA.ej.length?'Seguir con la sesión a medias':'Preparar una sesión','Eliges ejercicios y minutos')}${p('data-a="rutnueva"','lista','Poner una clase fija','El mismo día y hora, todas las semanas')}${sesiones.length?p('data-a="esesiones"','sigue','Empezar una sesión en pista','Con cronómetro; al acabar se apunta sola la duración'):''}<div class="pie"><button data-a="cancelar">Cerrar</button></div>`);
+  abre(`<h2>¿Qué toca?</h2>${p('data-a="entreno" data-k="dada"','listo','Apuntar una clase','Ya la has dado: día, duración y qué trabajasteis','pri')}${p('data-a="esnueva"','sesion',sesA.ej.length?'Seguir con la sesión a medias':'Preparar una sesión','Eliges ejercicios y minutos')}${p('data-a="rutnueva"','gente','Crear un grupo','Con su edad, su nivel y sus días')}${sesiones.length?p('data-a="esesiones"','sigue','Empezar una sesión en pista','Con cronómetro; al acabar se apunta sola la duración'):''}<div class="pie"><button data-a="cancelar">Cerrar</button></div>`);
 }
 /* lo que no tiene pestaña propia, más lo que hayas dicho que buscas */
 function losMenus(){
   const n=nivelPropio(), gm=total(todosGastos().filter(g=>g.fecha.startsWith(hoy().slice(0,7)))), M=+hoy().slice(5,7), anio=M===1?+hoy().slice(0,4)-1:+hoy().slice(0,4);
   const mt=cfg.metas||[], u=n.h.at(-1), p=palaDe(cfg.pala), s=p&&statsPala(p), grip=s&&s.gripAv==='toca';
-  const f=(a,t,sub,v='')=>`<button ${a}><span>${t}${sub?`<small>${sub}</small>`:''}</span><b>${v}</b>${ico('sigue')}</button>`, ir=k=>`data-a="tab" data-k="${k}"`;
+  const f=(i,a,t,sub,v='')=>`<button ${a}><i class="ici" aria-hidden="true">${ico(i)}</i>${v?`<b>${v}</b>`:''}<span>${t}${sub?`<small>${sub}</small>`:''}</span></button>`, ir=k=>`data-a="tab" data-k="${k}"`;
   /* Grupos sube solo si ya tienes uno o has dicho que lo buscas */
-  const gr=f(ir('grupos'),'Grupos',demo||!misGr.length?'Un ranking con tu gente':esc(misGr.map(g=>g.nombre).join(' · '))), arriba=mt.includes('grupo')||misGr.length>0, nR=[...xs,...entrenos].filter(x=>x.refl).length;
+  const gr=f('gente',ir('grupos'),'Grupos',demo||!misGr.length?'Un ranking con tu gente':esc(misGr.map(g=>g.nombre).join(' · '))), arriba=mt.includes('grupo')||misGr.length>0, nR=[...xs,...entrenos].filter(x=>x.refl).length;
   return `<h3 class="tl">También tienes</h3><div class="lis cua">${[arriba&&gr,
-    (jugados().length||entrenos.length)&&f('data-a="dir" data-k="mes"','Tu diario',nR?`${nR} ${nR===1?'reflexión escrita':'reflexiones escritas'}`:'Lo que te llevas de cada partido'),
-    u&&n.h.length<3&&f(ir('progreso'),'Tu nivel',`Último partido: ${u.d>=0?'+':''}${dec(u.d)}`,dec(n.R)),
-    mt.includes('mejorar')&&f(ir('entrenador'),'Ejercicios','Para entrenar tú, con dibujo animado'),
-    mt.includes('cuerpo')&&f(ir('fisico'),'Calentamiento','Guiado, antes de jugar'),
-    p?f(ir('palas'),esc(nombrePala(p)),grip?`Toca cambiar el overgrip: ${num(s.gripH)} h`:'La pala que usas ahora',s.r.d?s.r.pc+' %':''):f(ir('palas'),'Palas','Mira con cuál juegas mejor'),
-    f(ir('gastos'),'Gastos',todosGastos().length?'Este mes':'Cuánto te cuesta jugar',todosGastos().length?Math.round(gm)+' €':''),
-    jugados().some(x=>x.fecha.startsWith(String(anio)))&&f(`data-a="wrapped" data-n="${anio}"`,`Tu ${anio} en pista`,M===12||M===1?'El resumen del año ya está listo':'Resumen del año, hasta hoy'),
-    !arriba&&gr,!esEntr()&&f('data-a="rol" data-k="entr"','Modo entrenador','Si das clases: sesiones y horas')].filter(Boolean).join('')}</div>`;
+    (jugados().length||entrenos.length)&&f('diario','data-a="dir" data-k="mes"','Tu diario',nR?`${nR} ${nR===1?'reflexión escrita':'reflexiones escritas'}`:'Lo que te llevas de cada partido'),
+    u&&n.h.length<3&&f('nota',ir('progreso'),'Tu nivel',`Último partido: ${u.d>=0?'+':''}${dec(u.d)}`,dec(n.R)),
+    mt.includes('mejorar')&&f('entrenador',ir('entrenador'),'Ejercicios','Para entrenar tú, con dibujo animado'),
+    mt.includes('cuerpo')&&f('fisico',ir('fisico'),'Calentamiento','Guiado, antes de jugar'),
+    p?f('palas',ir('palas'),esc(nombrePala(p)),grip?`Toca cambiar el overgrip: ${num(s.gripH)} h`:'La pala que usas ahora',s.r.d?s.r.pc+' %':''):f('palas',ir('palas'),'Palas','Mira con cuál juegas mejor'),
+    f('euro',ir('gastos'),'Gastos',todosGastos().length?'Este mes':'Cuánto te cuesta jugar',todosGastos().length?Math.round(gm)+' €':''),
+    jugados().some(x=>x.fecha.startsWith(String(anio)))&&f('copa',`data-a="wrapped" data-n="${anio}"`,`Tu ${anio} en pista`,M===12||M===1?'El resumen del año ya está listo':'Resumen del año, hasta hoy'),
+    !arriba&&gr,!esEntr()&&f('sesion','data-a="rol" data-k="entr"','Modo entrenador','Si das clases: sesiones y horas')].filter(Boolean).join('')}</div>`;
 }
 
 /* wrapped */
@@ -1331,7 +1399,8 @@ function clicFase2(a,k,n,id,b){
 const anima=(e,c)=>{if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c);e.addEventListener('animationend',()=>e.classList.remove(c),{once:true})};
 document.addEventListener('click',e=>{const s=e.target.closest?.('summary'), d=s?.parentElement;if(d&&!d.open)anima(d,'abriendo')},true);
 const abS=new Set();
-const plega=(id,t,sub,cont,h=2)=>`<details class="${h===2?'caja ':''}des" data-pl="${id}" ${abS.has(id)?'open':''}><summary><span>${t}${sub?`<small>${sub}</small>`:''}</span>${ico('sigue')}</summary>${cont}</details>`;
+const ICPL={mo:'reloj',pr:'gente',cx:'pin',go:'palas',ob:'diana',cf:'fisico',dobj:'diana'};
+const plega=(id,t,sub,cont,h=2,dib='')=>`<details class="${h===2?'caja ':''}des" data-pl="${id}" ${abS.has(id)?'open':''}><summary>${dib||ICPL[id]?`<span class="ici" aria-hidden="true">${dib||ico(ICPL[id])}</span>`:''}<span>${t}${sub?`<small>${sub}</small>`:''}</span>${ico('sigue')}</summary>${cont}</details>`;
 document.addEventListener('toggle',e=>{const k=e.target.dataset?.pl;if(k)abS[e.target.open?'add':'delete'](k)},true);
 
 /* ---------- fase 3: voz, QR, entrenos, físico, wellness ---------- */
@@ -1463,7 +1532,7 @@ function formEntreno(e,tipo,con){
   const da=esDada(ee), fijos=e||con?[]:turnos(ee.fecha,ee.fecha).filter(t=>!t.ok);
   abre(`<h2>${e?'Editar':'Apuntar'} ${da?'clase':'entreno'}</h2>
   <div class="chips" role="group" aria-label="Tipo de sesión" ${da?'hidden':''}>${Object.entries(TIPOS).filter(([k])=>da||k!=='dada').map(([k,t])=>`<button data-a="etipo" data-k="${k}" aria-pressed="${ee.tipo===k}">${t}</button>`).join('')}</div>
-  ${fijos.length?`<h3>¿Es ${da?'una de tus clases fijas':'uno de tus entrenos fijos'}?</h3><div class="chips" role="group">${fijos.map(t=>`<button type="button" data-a="erut" ${datT(t)} aria-pressed="false">${t.r.hora} · ${esc(t.r.nombre)}</button>`).join('')}</div>`:''}
+  ${fijos.length?`<h3>¿Es ${da?'la clase de uno de tus grupos':'uno de tus entrenos fijos'}?</h3><div class="chips" role="group">${fijos.map(t=>`<button type="button" data-a="erut" ${datT(t)} aria-pressed="false">${t.h?t.h+' · ':''}${esc(t.r.nombre)}</button>`).join('')}</div>`:''}
   <div class="dos">${campo('e-fecha','Fecha',ee.fecha,'type="date"')}${campo('e-min','Duración (min)',ee.min,'type="number" inputmode="numeric" min="0" max="400"')}</div>
   <div ${da?'hidden':''}>${campo('e-rpe','Esfuerzo (0 a 10)',ee.rpe,'type="number" inputmode="decimal" min="0" max="10" step="0.5"')}</div>
   ${campo('e-cont',da?'Qué habéis trabajado':'Qué has trabajado',ee.contenido,`maxlength="80" placeholder="Ej.: bandeja cruzada y salida de pared"${da?' list="l-ses"':''}`)}${da?`<datalist id="l-ses">${sesiones.map(s=>`<option value="${esc(s.nombre)}">`).join('')}</datalist>`:''}
@@ -1482,7 +1551,7 @@ function guardaEntreno(){
   Object.assign(ee,{fecha:v('e-fecha'),min:numO(v('e-min'),0,400),rpe:numO(v('e-rpe'),0,10),contenido:v('e-cont').slice(0,80),notas:v('e-notas').slice(0,600)});ponRefl(ee);
   if(esDada(ee)){ee.asis=numO(v('e-asis'),0,99);if(!ee.temas?.length){const s=sesiones.find(x=>x.nombre===ee.contenido);if(s)ee.temas=temasEj(s.ej)}}
   const i=entrenos.findIndex(e=>e.id===ee.id);if(i<0)entrenos.push(ee);else entrenos[i]=ee;
-  entrenos.sort((a,b)=>a.fecha.localeCompare(b.fecha));guardaEntrenos();cierra();pintar();aviso(esDada(ee)?'Clase guardada':'Entreno guardado');
+  entrenos.sort((a,b)=>a.fecha.localeCompare(b.fecha));guardaEntrenos();cierra();pintar();hecho(esDada(ee)?'Clase guardada':'Entreno guardado');
 }
 const cargaE=e=>(+e.min||0)*(e.rpe===''?0:+e.rpe||0);
 const cargaEn=(desde,hasta)=>xs.filter(x=>x.fecha>=desde&&x.fecha<=hasta).reduce((t,x)=>t+carga(x),0)+entrenos.filter(e=>e.fecha>=desde&&e.fecha<=hasta).reduce((t,e)=>t+cargaE(e),0);
@@ -1676,7 +1745,7 @@ function pintaR(){
 }
 function finR(completo){
   clearInterval(R.int);try{R.luz?.release()}catch(e){}const vale=completo||R.i>=Math.floor(R.L.length/2);R=null;$('guia').hidden=true;$('guia').innerHTML='';document.body.style.overflow='';
-  if(vale){if(!calent.some(c=>c.fecha===hoy())){calent.push({fecha:hoy()});guardaCalent()}aviso('Calentamiento apuntado')}pintar();
+  if(vale){if(!calent.some(c=>c.fecha===hoy())){calent.push({fecha:hoy()});guardaCalent()}hecho('Calentamiento apuntado')}pintar();
 }
 /* ---------- la «i»: explicaciones sencillas. [título, qué es, para qué sirve, en qué se apoya] ---------- */
 const INFO={
@@ -1859,7 +1928,7 @@ function vFisico(){
 }
 
 /* datos de ejemplo */
-function ejemploEntrenos(){const t=[['clase',60,6,'Bandeja cruzada y salida de pared',['bandeja','pared']],['gym',50,7,'Fuerza de piernas y core',[]],['entreno',75,5,'Peloteo y puntos a 2 sets',[]],['dada',60,'','Volea y posición en la red',[]]], R={2:'Han entendido la posición en cuanto la han visto dibujada en la pista.',1:'La bandeja sale mejor si preparo antes, sin prisa.',5:'Si cruzo la salida de pared tengo tiempo de volver al sitio.'};return [...Array(10)].map((_,i)=>{const [tipo,min,rpe,contenido,golpes]=t[i%4];return{id:'demoe'+i,fecha:menos(hoy(),3*(9-i)+1),tipo,min,rpe,contenido,golpes,notas:'',...(R[9-i]?{refl:{p:PREG[tipo]?.[0]||PREG.otro[0],t:R[9-i]}}:{})}})}
+function ejemploEntrenos(){const t=[['clase',60,6,'Bandeja cruzada y salida de pared',['bandeja','pared']],['gym',50,7,'Fuerza de piernas y core',[]],['entreno',75,5,'Peloteo y puntos a 2 sets',[]],['dada',60,'','Volea y posición en la red',[]]], R={2:'Han entendido la posición en cuanto la han visto dibujada en la pista.',1:'La bandeja sale mejor si preparo antes, sin prisa.',5:'Si cruzo la salida de pared tengo tiempo de volver al sitio.'};return [...Array(10)].map((_,i)=>{const [tipo,min,rpe,contenido,golpes]=t[i%4];return{id:'demoe'+i,fecha:menos(hoy(),3*(9-i)+1),tipo,min,rpe,contenido,golpes,notas:'',...(tipo==='dada'?{rut:{r:'demoh1',f:menos(hoy(),3*(9-i)+1),n:'Iniciación martes'},temas:['volea','tactica'],asis:7-i%3}:{}),...(R[9-i]?{refl:{p:PREG[tipo]?.[0]||PREG.otro[0],t:R[9-i]}}:{})}})}
 function ejemploWell(){return [...Array(14)].map((_,i)=>({fecha:menos(hoy(),13-i),s:2+i%3,e:2+(i*2)%3,f:2+(i*3)%4,a:1+i%3,dolor:i>=11?{Codo:3+i-11}:{}}))}
 
 function importaFase3(d){
@@ -2287,7 +2356,7 @@ function clicGr(a,k,n,id,b){
   else if(a==='grotro')formUnir(grPend.c.replace(/[^a-z0-9]/gi,''),grPend.y);
   else if(a==='grsoy')haz(b,async()=>grDentro(await rpc('g_unirse',{p_codigo:grPend.c,p_nombre:grPend.y,p_reclama:true}),'Ya estás dentro'));
   else if(a==='grsinapp')abre(`<h2>Añadir sin app</h2><p class="mut">Para quien juega con vosotros y no tiene la app. Si luego se la instala y entra con el mismo nombre, se queda con su ficha.</p>${campo('g-i','Nombre','','maxlength="30" autocomplete="off"')}${grFallo}<div class="pie"><button data-a="cancelar">Cancelar</button><button class="pri" data-a="grsinappok" data-id="${esc(id)}">Añadir</button></div>`);
-  else if(a==='grsinappok')haz(b,async()=>{await rpc('g_invitado',{p_grupo:id,p_nombre:v('g-i')});await traeGr();cierra();pintar();aviso('Añadido al grupo')});
+  else if(a==='grsinappok')haz(b,async()=>{await rpc('g_invitado',{p_grupo:id,p_nombre:v('g-i')});await traeGr();cierra();pintar();hecho('Añadido al grupo')});
   else if(a==='grquitar'){if(seguro(b,'¿Seguro? Quitar'))haz(b,async()=>{await rpc('g_quitar',{p_miembro:k});await traeGr();gestiona(id);pintar()})}
   else if(a==='grcodigo'){if(seguro(b,'¿Seguro? Cambiar'))haz(b,async()=>{await rpc('g_nuevo_codigo',{p_grupo:id});await traeGr();cierra();pintar();aviso('Código cambiado: el viejo ya no vale')})}
   else if(a==='grsalir'){if(seguro(b,'¿Seguro? Salir'))haz(b,async()=>{await rpc('g_salir',{p_grupo:id});misGr=misGr.filter(g=>g.id!==id);await traeGr();cierra();pintar();aviso('Has salido del grupo')})}
@@ -2518,7 +2587,9 @@ function cargaEj(){
 }
 /* datos guardados */
 const limpiaSes=s=>s&&typeof s==='object'&&Array.isArray(s.ej)?{id:idOk(s.id)?s.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),nombre:txt(s.nombre,60),
-  ej:s.ej.filter(x=>x&&ejOk(x.e)).slice(0,40).map(x=>({e:x.e,m:Math.round(numO(x.m,1,90)||10)})),notas:(Array.isArray(s.notas)?s.notas:[]).filter(n=>n&&esFecha(n.f)).slice(-200).map(n=>({f:n.f,v:['bien','regular','mal'].includes(n.v)?n.v:'',t:txt(n.t,600)}))}:null;
+  ej:s.ej.filter(x=>x&&ejOk(x.e)).slice(0,40).map(x=>({e:x.e,m:Math.round(numO(x.m,1,90)||10)})),notas:(Array.isArray(s.notas)?s.notas:[]).filter(n=>n&&esFecha(n.f)).slice(-200).map(n=>({f:n.f,v:['bien','regular','mal'].includes(n.v)?n.v:'',t:txt(n.t,600)})),
+  /* sesión hecha para un grupo: cuál, qué día y a qué hora. Las que no llevan grupo siguen igual que antes */
+  ...Object.fromEntries(Object.entries({gr:idOk(s.gr)?s.gr:'',f:esFecha(s.f)?s.f:'',h:/^\d\d:\d\d$/.test(s.h)?s.h:'',dur:numO(s.dur,0,400)||'',obj:txt(s.obj,120),prep:txt(s.prep,600)}).filter(([,v])=>v))}:null;
 const leeEntr=()=>{const f=lee('padel.ejfav',[]), s=lee('padel.sesiones',[]);ejfav=Array.isArray(f)?f.filter(ejOk):[];sesiones=(Array.isArray(s)?s:[]).map(limpiaSes).filter(Boolean);sesA=limpiaSes(lee('padel.sesborr',null))||sesNueva()};
 const sesNueva=()=>({id:'',nombre:'',ej:[],notas:[]});
 let ejfav=[], sesiones=[], sesA=sesNueva();leeEntr();
@@ -2642,11 +2713,11 @@ function rejEj(){
   /* con «Niños», primero lo que es solo para ellos */
   if(ef.para==='nino')l.sort((a,b)=>ES(a).adulto-ES(b).adulto);
   /* lista larga sin buscar ni elegir golpe: por temas y plegada, que se llega antes que bajando 60 fichas */
-  if(l.length>12&&!ef.q.trim()&&!ef.g.length&&!ef.fav){const g=TEMAE.map(t=>[t,[]]);l.forEach(e=>g.find(([t])=>t[2].some(x=>e.g.includes(x)))[1].push(e));return g.filter(x=>x[1].length).map(([[k,t],a])=>plega('e'+k,t,nEj(a.length),ul(a))).join('')}
+  if(l.length>12&&!ef.q.trim()&&!ef.g.length&&!ef.fav){const g=TEMAE.map(t=>[t,[]]);l.forEach(e=>g.find(([t])=>t[2].some(x=>e.g.includes(x)))[1].push(e));return g.filter(x=>x[1].length).map(([[k,t],a])=>plega('e'+k,t,nEj(a.length),ul(a),2,pistaMini(a[0]))).join('')}
   return ul(l);
 }
 const resumenSes=s=>`${nEj(ejDe(s).length)} · ${minSes(s)} min`;
-const barraSes=()=>sesA.ej.length&&entV==='lista'?`<div class="cbar"><span>${resumenSes(sesA)}</span><button class="pri" data-a="evista" data-k="montar">Ver sesión</button></div>`:'';
+const barraSes=()=>(sesA.ej.length||grA())&&entV==='lista'?`<div class="cbar"><span>${sesA.ej.length?totalA():'Toca + para añadir'}</span><button class="pri" data-a="evista" data-k="montar">Ver sesión</button></div>`:'';
 const cuentaEj=()=>EJE?nEj(ejLista().length):'';
 const favT=()=>'♥ Favoritos'+(ejfav.length?` (${ejfav.length})`:''), filT=()=>'Filtros'+(nEF()?` (${nEF()})`:'');
 const hayEF=()=>!!(ef.para||ef.fav||ef.q.trim()||nEF());
@@ -2667,6 +2738,7 @@ function vEntrenador(){
   <div class="cmarcas" style="margin-top:0">${modoE()?`<span role="group" aria-label="Para quién" style="display:contents">${[['','Todos'],['nino','Niños'],['adulto','Adultos']].map(([k,t])=>`<button data-a="epara" data-k="${k}" aria-pressed="${ef.para===k}">${t}</button>`).join('')}</span>`:''}<button data-a="esolofav" aria-pressed="${ef.fav}">${favT()}</button></div>
   <div class="enivs" role="group" aria-label="Nivel">${Object.entries(NIVT4).map(([k,t])=>`<button data-a="eniv" data-k="${k}" aria-pressed="${ef.v.includes(k)}">${t}</button>`).join('')}</div>
   <div><div class="iw" style="min-height:44px"><b id="ecount" role="status">${cuentaEj()}</b>${inf('entr')}<button id="eq0" class="enl" data-a="eftodo" style="margin-left:auto" ${hayEF()?'':'hidden'}>Quitar filtros</button></div></div>
+  ${grA()?`<div class="para" style="${colG(grA())}">${icoG(grA())}<span>Eligiendo para <b>${esc(grA().nombre)}</b></span></div>`:''}
   <div id="elista">${rejEj()}</div><div id="ebarw">${barraSes()}</div>`;
 }
 /* el número de cada opción es lo que saldría al tocarla con el resto de filtros puestos */
@@ -2699,33 +2771,40 @@ function fichaEj(id){
 function vMontar(){
   if(!EJE)return rejEj();
   const l=sesA.ej;
-  return `<label style="margin:0">Nombre<input id="snom" maxlength="60" placeholder="Ej.: Globo y red, nivel intermedio" value="${esc(sesA.nombre)}" autocomplete="off"></label>
-  <div class="fila"><b class="crece" id="stot" role="status">${l.length?resumenSes(sesA):'Todavía sin ejercicios'}</b><button data-a="evista" data-k="lista">+ Ejercicios</button></div>
-  ${l.length?`<ol class="slist">${l.map((x,i)=>{const n=EJS[x.e]?esc(EJS[x.e].n):'Ejercicio retirado';return `<li><div class="fila"><b class="crece">${i+1}. ${n}</b><button class="gear" data-a="squita" data-n="${i}" aria-label="Quitar ${n}">×</button></div>
+  return `${formSesG()}
+  <div class="fila"><b class="crece" id="stot" role="status">${l.length?totalA():'Todavía sin ejercicios'}</b><button data-a="evista" data-k="lista" ${l.length?'':'class="pri"'}>+ Ejercicios</button></div>${reglaA()}
+  ${l.length?`<ol class="slist">${l.map((x,i)=>{const n=EJS[x.e]?esc(EJS[x.e].n):'Ejercicio retirado';return `<li><div class="fila">${EJS[x.e]?pistaMini(EJS[x.e]):''}<b class="crece">${i+1}. ${n}</b><button class="gear" data-a="squita" data-n="${i}" aria-label="Quitar ${n}">×</button></div>
    <div class="fila"><button class="gear" data-a="smueve" data-n="${i}" data-k="-1" aria-label="Subir ${n}" ${i?'':'disabled'}>↑</button><button class="gear" data-a="smueve" data-n="${i}" data-k="1" aria-label="Bajar ${n}" ${i<l.length-1?'':'disabled'}>↓</button><span class="crece"></span><button class="gear" data-a="smin" data-n="${i}" data-k="-1" aria-label="Un minuto menos">−</button><b class="smin">${x.m} min</b><button class="gear" data-a="smin" data-n="${i}" data-k="1" aria-label="Un minuto más">+</button></div></li>`}).join('')}</ol>
   <p class="mut">El tiempo es solo de ejercicio. Cuenta aparte el calentamiento, las explicaciones y recoger bolas.</p>
   <div class="acciones"><button class="pri" data-a="sguarda">Guardar</button><button data-a="spista">Guardar y empezar</button><button data-a="svacia">${sesA.id?'Descartar cambios':'Vaciar'}</button></div>`
-   :'<section class="caja"><p>Toca «+ Ejercicios» y añade los que quieras con el botón +. Puedes filtrar o usar tus favoritos.</p></section>'}`;
+   :`<p>Toca «+ Ejercicios» y añade los que quieras. Al volver aquí les pones minutos y orden.</p>${grA()?'<button data-a="svacia">Descartar</button>':''}`}`;
 }
 function vSesiones(){
-  return `<button class="pri" data-a="snueva">${sesA.ej.length?'Seguir con la sesión a medias':'Montar una sesión'}</button>
-  ${sesiones.length?[...sesiones].reverse().map(s=>{const u=s.notas.at(-1);return `<section class="caja"><button class="erv" data-a="sver" data-id="${s.id}"><span><b>${esc(s.nombre)}</b><span class="mut">${resumenSes(s)}${u?` · última nota, ${larga(u.f)}`:''}</span></span></button><div class="fila"><button class="pri crece" data-a="sempieza" data-id="${s.id}">Empezar</button><button data-a="scomparte" data-id="${s.id}">Compartir</button></div></section>`}).join('')
-   :'<section class="caja"><p>Aquí se guardan tus sesiones para repetirlas, compartirlas y apuntar cómo fueron.</p></section>'}
+  /* las de un grupo son cosa del modo entrenador */
+  const e=modoE(), L=sesiones.filter(s=>e||!s.gr), gs=e?gruposE().filter(r=>L.some(s=>s.gr===r.id)):[];if(sesF&&!gs.some(r=>r.id===sesF)&&sesF!=='sin')sesF='';
+  const l=[...L].reverse().filter(s=>!e||!sesF||(sesF==='sin'?!rutDe(s.gr):s.gr===sesF));
+  return `<button class="pri" data-a="snueva">${sesA.ej.length||grA()?'Seguir con la sesión a medias':'Montar una sesión'}</button>
+  ${gs.length?`<div class="cmarcas" style="margin-top:0" role="group" aria-label="Ver las de">${[['','Todas'],...gs.map(r=>[r.id,puntoG(r)+esc(r.nombre)]),...(L.some(s=>!rutDe(s.gr))?[['sin','Sin grupo']]:[])].map(([k,t])=>`<button data-a="sesf" data-k="${k}" aria-pressed="${sesF===k}">${t}</button>`).join('')}</div>`:''}
+  ${l.length?l.map(s=>{const u=s.notas.at(-1), r=e&&rutDe(s.gr);return `<section class="caja ses">${r?`<button class="deg" data-a="grupo" data-id="${esc(r.id)}">${puntoG(r)}${esc(r.nombre)}${s.f?` · ${larga(s.f)}`:' · sin fecha'}</button>`:''}<button class="entc" data-a="sver" data-id="${s.id}"><b>${esc(s.nombre)}</b><span class="mut">${resumenSes(s)}${u?` · última nota, ${larga(u.f)}`:''}</span>${tiraEj(s)}</button><div class="fila"><button class="pri crece" data-a="sempieza" data-id="${s.id}">Empezar</button><button data-a="scomparte" data-id="${s.id}">Compartir</button></div></section>`}).join('')
+   :`<section class="caja"><h2>Tu primera sesión</h2><p>Elige ejercicios y ponles minutos. Aquí se guarda para repetirla, compartirla y apuntar cómo fue.</p></section>`}
   <button data-a="spegar">Pegar una sesión que me han pasado</button>`;
 }
 const VAL={bien:'Fue bien',regular:'Regular',mal:'No funcionó'};
 function fichaSes(id){
   const s=sesDe(id);if(!s)return;ejAtras=null;
-  abre(`<h2>${esc(s.nombre)}</h2><p class="mut">${resumenSes(s)}</p><ol class="slist">${ejDe(s).map(x=>{const e=EJS[x.e];return e?`<li><button class="erv" data-a="everdes" data-k="${e.id}" data-id="${id}"><span><b>${esc(e.n)}</b><span class="eo">${esc(e.o)}</span><span class="mut">${x.m} min${e.w.length?' · '+esc(e.w.join(', ')):''}</span></span></button></li>`:''}).join('')}</ol>
+  const r=modoE()&&rutDe(s.gr);
+  abre(`<h2>${esc(s.nombre)}</h2>${r?`<p class="deg">${puntoG(r)}${esc(r.nombre)}${s.f?` · ${larga(s.f)}${conH(horaT(r,s.f))}`:' · sin fecha'}</p>`:''}<p class="mut">${resumenSes(s)}${+s.dur?` de ${s.dur} min de clase`:''}</p>${s.obj?`<div class="eobj"><b>Objetivo</b><p>${esc(s.obj)}</p></div>`:''}${s.prep?`<p style="white-space:pre-wrap"><b>Notas:</b> ${esc(s.prep)}</p>`:''}<ol class="slist">${ejDe(s).map(x=>{const e=EJS[x.e];return e?`<li><button class="erv" data-a="everdes" data-k="${e.id}" data-id="${id}"><span><b>${esc(e.n)}</b><span class="eo">${esc(e.o)}</span><span class="mut">${x.m} min${e.w.length?' · '+esc(e.w.join(', ')):''}</span></span></button></li>`:''}).join('')}</ol>
   ${s.notas.length?`<h3>Notas</h3>${[...s.notas].reverse().slice(0,20).map(n=>`<p><b>${larga(n.f)}</b>${n.v?' · '+VAL[n.v]:''}${n.t?`<br>${esc(n.t)}`:''}</p>`).join('')}`:''}
   <div class="acciones"><button class="pri" data-a="sempieza" data-id="${id}">Empezar en pista</button><button data-a="seditar" data-id="${id}">Editar</button><button data-a="rutnueva" data-id="${id}">Cada semana</button><button data-a="scomparte" data-id="${id}">Compartir</button><button data-a="sduplica" data-id="${id}">Duplicar</button><button data-a="sborra" data-id="${id}">Borrar</button></div>
   <div class="pie"><button data-a="cancelar">Cerrar</button></div>`);
 }
 function guardaSesion(){
+  const r=grA();if(r&&sesA.f){const o=sesPlan(turno(r,sesA.f));if(o&&o.id!==sesA.id){aviso(`Ese día ya tiene «${o.nombre}». Cambia la fecha`);$('sf')?.focus();return null}}
   if(!sesA.ej.length){aviso('Añade al menos un ejercicio');return null}
-  const s=limpiaSes({...sesA,nombre:sesA.nombre.trim()||'Sesión del '+larga(hoy())}), i=sesiones.findIndex(x=>x.id===s.id);
-  if(i<0)sesiones.push(s);else sesiones[i]={...s,notas:sesiones[i].notas};
-  guardaSesis();sesA=sesNueva();guardaSesB();return s.id;
+  /* si el grupo se ha borrado, la sesión se guarda suelta; en modo jugador no se toca */
+  const s=limpiaSes({...sesA,...(r||!modoE()?{}:{gr:'',f:'',h:'',dur:''}),nombre:sesA.nombre.trim()||(r?r.nombre.slice(0,40)+' · '+larga(sesA.f||hoy()):'Sesión del '+larga(hoy()))}), i=sesiones.findIndex(x=>x.id===s.id);
+  quitaAgenda(sesiones[i]);if(i<0)sesiones.push(s);else sesiones[i]={...s,notas:sesiones[i].notas};
+  ponAgenda(s);guardaSesis();guardaRut();sesA=sesNueva();guardaSesB();return s.id;
 }
 /* compartir: texto para WhatsApp y enlace que abre la sesión en la app. Las notas no salen */
 const codSes=s=>b64(JSON.stringify([1,s.nombre,ejDe(s).map(x=>[x.e,x.m])]));
@@ -2831,16 +2910,16 @@ function clicEntr(a,k,n,id,b){
   else if(a==='emas')masEj(k,b);
   else if(a==='squita'){sesA.ej.splice(n,1);guardaSesB();pintar()}
   else if(a==='smueve'){const j=n+ +k,[x]=sesA.ej.splice(n,1);sesA.ej.splice(j,0,x);guardaSesB();pintar();const f=[...document.querySelectorAll(`[data-a="smueve"][data-n="${j}"]:not(:disabled)`)];(f.find(y=>y.dataset.k===k)||f[0])?.focus({preventScroll:true})}
-  else if(a==='smin'){const x=sesA.ej[n];x.m=Math.min(90,Math.max(1,x.m+ +k));guardaSesB();b.parentElement.querySelector('.smin').textContent=x.m+' min';$('stot').textContent=resumenSes(sesA)}
-  else if(a==='svacia'){if(!confirma(b,'¿Seguro?'))return true;const v=sesA.id;sesA=sesNueva();guardaSesB();vaEntr(v?'sesiones':'lista')}
-  else if(a==='snueva'){const v=sesA.ej.length;vaEntr(v?'montar':'lista');if(!v)aviso('Elige ejercicios con el botón +')}
-  else if(a==='sguarda'||a==='spista'){const i=guardaSesion();if(!i)return true;vaEntr('sesiones');if(a==='spista')empiezaSes(i);else aviso('Sesión guardada')}
+  else if(a==='smin'){const x=sesA.ej[n];x.m=Math.min(90,Math.max(1,x.m+ +k));guardaSesB();b.parentElement.querySelector('.smin').textContent=x.m+' min';$('stot').textContent=totalA();const z=$('sregla');if(z)z.outerHTML=reglaA()}
+  else if(a==='svacia'){if(!confirma(b,'¿Seguro?'))return true;const v=sesA.id, g=grA();sesA=sesNueva();guardaSesB();if(g){ef=EF0();verGrupo(g.id)}else vaEntr(v?'sesiones':'lista')}
+  else if(a==='snueva'){const v=sesA.ej.length||grA();vaEntr(v?'montar':'lista');if(!v)aviso('Elige ejercicios con el botón +')}
+  else if(a==='sguarda'||a==='spista'){const g=grA(), i=guardaSesion();if(!i)return true;const s=sesDe(i);if(g){ef=EF0();verGrupo(g.id);if(s.f){gMes=s.f.slice(0,7);pintar()}const z=document.querySelector(`#vista [data-ses="${i}"]`);if(z){z.scrollIntoView({block:'center'});anima(z,'guardado')}}else vaEntr('sesiones');if(a==='spista')empiezaSes(i);else hecho(g?`Sesión guardada para ${g.nombre}${s.f?', '+larga(s.f):''}`:'Sesión guardada')}
   else if(a==='sver')cargaEj().then(()=>EJE?fichaSes(id):aviso('No he podido cargar los ejercicios'));
   else if(a==='sempieza')empiezaSes(id);
   else if(a==='scomparte')comparteSes(id);
   else if(a==='seditar'){const s=sesDe(id);if(!s||sesA.ej.length&&sesA.id!==id&&!confirma(b,'¿Perder la sesión a medias?'))return true;if(sesA.id!==id)sesA=structuredClone(s);guardaSesB();cierra();vaEntr('montar')}
-  else if(a==='sduplica'){const s=sesDe(id);if(!s)return true;sesiones.push(limpiaSes({nombre:s.nombre.slice(0,52)+' (copia)',ej:s.ej}));guardaSesis();cierra();pintar();aviso('Sesión duplicada')}
-  else if(a==='sborra'){if(!confirma(b))return true;const v=sesiones, w=sesA;sesiones=sesiones.filter(s=>s.id!==id);guardaSesis();if(sesA.id===id){sesA=sesNueva();guardaSesB()}cierra();pintar();avisoDes('Sesión borrada',()=>{sesiones=v;sesA=w;guardaSesis();guardaSesB()})}
+  else if(a==='sduplica'){const s=sesDe(id);if(!s)return true;sesiones.push(limpiaSes({...s,id:'',f:'',h:'',notas:[],nombre:s.nombre.slice(0,52)+' (copia)'}));guardaSesis();cierra();pintar();aviso('Sesión duplicada')}
+  else if(a==='sborra'){if(!confirma(b))return true;const v=sesiones, w=sesA, rv0=structuredClone(rutinas);quitaAgenda(sesDe(id));guardaRut();sesiones=sesiones.filter(s=>s.id!==id);guardaSesis();if(sesA.id===id){sesA=sesNueva();guardaSesB()}cierra();pintar();avisoDes('Sesión borrada',()=>{sesiones=v;sesA=w;rutinas=rv0;guardaRut();guardaSesis();guardaSesB()})}
   else if(a==='srec'){if(sesRec){sesiones.push(sesRec);sesRec=null;guardaSesis()}cierra();vaEntr('sesiones');aviso('Sesión guardada')}
   else if(a==='spegar')pegaSes();
   else if(a==='spegado'){const m=/#s=([A-Za-z0-9_-]+)/.exec($('spegado').value);if(m)recibeSes(m[1]);else aviso('Ahí no hay ningún enlace de sesión')}
@@ -2851,15 +2930,15 @@ function clicEntr(a,k,n,id,b){
 
   else if(a==='nguarda'){
     const s=sesDe(notaS.id);if(s){s.notas.push({f:hoy(),v:notaS.v,t:$('ntxt').value.trim().slice(0,600)});guardaSesis()}
-    const fijo=turnos(hoy(),hoy(),notaS.yo?'jug':'entr').find(t=>!t.ok&&t.ses===notaS.id);
-    entrenos.push({id:'e'+Date.now().toString(36),...(fijo?{rut:entDe(fijo).rut}:{}),fecha:hoy(),tipo:notaS.yo?'clase':'dada',min:numO($('n-min').value,0,400),rpe:notaS.yo?numO($('n-rpe').value,0,10):'',contenido:txt(s?.nombre||'Sesión de entrenamiento',80),golpes:notaS.yo?notaS.gs:[],...(notaS.yo?{}:{temas:notaS.tm,asis:numO($('n-asis').value,0,99)}),notas:'',refl:limpiaRefl({p:PRSES,t:$('ntxt').value})});entrenos.sort((x,y)=>x.fecha.localeCompare(y.fecha));guardaEntrenos();
-    cierra();pintar();aviso(notaS.yo?'Apuntado en la sesión y en tus entrenos':'Apuntado en la sesión y en Clases')}
+    const gD=!notaS.yo&&s&&rutDe(s.gr), hy=turnos(hoy(),hoy(),notaS.yo?'jug':'entr').filter(t=>!t.ok), fijo=hy.find(t=>t.ses===notaS.id)||gD&&hy.find(t=>t.r===gD);
+    entrenos.push({id:'e'+Date.now().toString(36),...(fijo?{rut:entDe(fijo).rut}:gD?{rut:{r:gD.id,f:hoy(),n:gD.nombre}}:{}),fecha:hoy(),tipo:notaS.yo?'clase':'dada',min:numO($('n-min').value,0,400),rpe:notaS.yo?numO($('n-rpe').value,0,10):'',contenido:txt(s?.nombre||'Sesión de entrenamiento',80),golpes:notaS.yo?notaS.gs:[],...(notaS.yo?{}:{temas:notaS.tm,asis:numO($('n-asis').value,0,99)}),notas:'',refl:limpiaRefl({p:PRSES,t:$('ntxt').value})});entrenos.sort((x,y)=>x.fecha.localeCompare(y.fecha));guardaEntrenos();
+    cierra();pintar();hecho(notaS.yo?'Apuntado en la sesión y en tus entrenos':'Apuntado en la sesión y en Clases')}
   else if(a==='demo'){ejfav=['globo-y-red','bandeja-recupera','nino-torre'];sesA=sesNueva();sesiones=[{id:'demos1',nombre:'Quitar la red con el globo',ej:[['volea-red-red',8],['globo-altura',10],['globo-y-red',15],['conquista-red',15]].map(([e,m])=>({e,m})),notas:[{f:menos(hoy(),6),v:'bien',t:'El globo cruzado, mucho mejor. Repetir con más ritmo.'}]}];return false}
   else if(a==='salirdemo'){leeEntr();return false}
   else return false;
   return true;
 }
-document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='eq'){ef.q=t.value;refrescaEj()}else if(t.id==='snom'){sesA.nombre=t.value.slice(0,60);guardaSesB()}});
+document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='eq'){ef.q=t.value;refrescaEj()}else if(t.id==='snom'){sesA.nombre=t.value.slice(0,60);guardaSesB()}else if(t.id==='sobj'||t.id==='sprep'){sesA[t.id.slice(1)]=t.value;guardaSesB()}});
 
 /* ---------- eventos ---------- */
 /* ---------- v19: momento, foco de la semana, resumen, marcador, quién viene y torneos ---------- */
@@ -3031,7 +3110,7 @@ function clicDiario(a,k,n,id,b){
   const x=id&&cosaDe(id);
   if(a==='rotra'){RF.i=(RF.i+1)%RF.L.length;$('r-p').textContent=RF.L[RF.i]}
   else if(a==='refl')formRefl(id);
-  else if(a==='rguarda'){if(x){ponRefl(x);guardaCosa(x)}cierra();pintar();aviso('Guardado en tu diario')}
+  else if(a==='rguarda'){if(x){ponRefl(x);guardaCosa(x)}cierra();pintar();hecho('Guardado en tu diario')}
   else if(a==='rfav'){if(x?.refl){if(x.refl.fav)delete x.refl.fav;else x.refl.fav=true;guardaCosa(x);pintar();document.querySelector(`[data-a=rfav][data-id="${id}"]`)?.focus({preventScroll:true})}}
   else if(a==='dper'){dP=k;if(dF>hoy())dF=hoy();limD=8;pintar();document.querySelector(`[data-a=dper][data-k="${k}"]`)?.focus({preventScroll:true})}
   else if(a==='dmueve'){dF=mueveD(dP,dF,n);if(dF>hoy())dF=hoy();limD=8;pintar();document.querySelector(`[data-a=dmueve][data-n="${n}"]:not(:disabled)`)?.focus({preventScroll:true})}
@@ -3240,15 +3319,19 @@ function pintaProt(){navigator.storage?.persisted?.().then(p=>{const e=$('prot')
 /* @horario-inicio */
 const nDia=f=>{const [y,m,d]=f.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5}, semN=f=>Math.floor((nDia(f)+3)/7), diaS=f=>(nDia(f)+3)%7+1;
 const deN=n=>new Date(n*864e5).toISOString().slice(0,10);
-const tocaR=(r,f)=>f>=r.desde&&(!r.hasta||f<=r.hasta)&&r.dias.includes(diaS(f))&&!r.fuera.includes(f);
+/* r.mas: clases sueltas o a otra hora, {fecha:hora} */
+const suelta=(r,f)=>!!r.mas&&Object.hasOwn(r.mas,f), horaT=(r,f)=>suelta(r,f)&&r.mas[f]||r.hora;
+const tocaR=(r,f)=>!r.fuera.includes(f)&&(suelta(r,f)||f>=r.desde&&(!r.hasta||f<=r.hasta)&&r.dias.includes(diaS(f)));
 /* con varias sesiones, una por semana y en orden; al acabar se vuelve a la primera */
 const sesTurno=(r,f,vale=()=>true)=>{if(r.camb[f]!==undefined)return vale(r.camb[f])?r.camb[f]:'';const l=r.ses.filter(vale), n=l.length;return n?l[((semN(f)-semN(r.base))%n+n)%n]:''};
 const diasR=(r,a,b)=>{const l=[];for(let n=nDia(a);n<=nDia(b);n++)if(tocaR(r,deN(n)))l.push(deN(n));return l};
 function icsRut(l,sello){
   const e=s=>String(s).replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\r?\n/g,' '), q=f=>f.replace(/-/g,''), BY=['MO','TU','WE','TH','FR','SA','SU'];
-  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//padel//ES',...l.flatMap(r=>{const h='T'+r.hora.replace(':','')+'00', lib={...r,fuera:[]}, p=diasR(lib,r.desde,deN(nDia(r.desde)+6))[0];
-    return p?['BEGIN:VEVENT','UID:'+r.id+'@padel','DTSTAMP:'+sello,'DTSTART:'+q(p)+h,'DURATION:PT'+(+r.min||60)+'M','RRULE:FREQ=WEEKLY;BYDAY='+r.dias.map(d=>BY[d-1]).join(',')+(r.hasta?';UNTIL='+q(r.hasta)+'T235959':''),
-      ...r.fuera.filter(f=>tocaR(lib,f)).map(f=>'EXDATE:'+q(f)+h),'SUMMARY:'+e((r.rol==='entr'?'Clase: ':'Entreno: ')+r.nombre),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(r.nombre),'TRIGGER:-PT1H','END:VALARM','END:VEVENT']:[]}),'END:VCALENDAR'].join('\r\n');
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//padel//ES',...l.flatMap(r=>{const hd=x=>'T'+x.replace(':','')+'00', h=hd(r.hora), lib={...r,fuera:[],mas:{}}, p=diasR(lib,r.desde,deN(nDia(r.desde)+6))[0], su=Object.keys(r.mas||{});
+    const ev=(id,ini,x)=>['BEGIN:VEVENT','UID:'+id+'@padel','DTSTAMP:'+sello,ini,...x,'SUMMARY:'+e((r.rol==='entr'?'Clase: ':'Entreno: ')+r.nombre),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(r.nombre),'TRIGGER:-PT1H','END:VALARM','END:VEVENT'], dur='DURATION:PT'+(+r.min||60)+'M';
+    return [...(p?ev(r.id,'DTSTART:'+q(p)+h,[dur,'RRULE:FREQ=WEEKLY;BYDAY='+r.dias.map(d=>BY[d-1]).join(',')+(r.hasta?';UNTIL='+q(r.hasta)+'T235959':''),
+      ...[...new Set([...r.fuera,...su])].filter(f=>tocaR(lib,f)).map(f=>'EXDATE:'+q(f)+h)]):[]),
+      ...su.filter(f=>tocaR(r,f)).flatMap(f=>{const x=horaT(r,f);return ev(r.id+'-'+q(f),x?'DTSTART:'+q(f)+hd(x):'DTSTART;VALUE=DATE:'+q(f),x?[dur]:[])})]}),'END:VCALENDAR'].join('\r\n');
 }
 /* plan de un grupo: cuántas clases quieres dedicar a cada tema, cuántas llevas y si caben en las que quedan */
 const cuentaPlan=(p,clases,quedan)=>{const f=Object.entries(p.g).map(([k,n])=>{const h=clases.filter(c=>(c.temas||[]).includes(k)).length;return{k,n,h,falta:Math.max(0,n-h)}});const mas=f.reduce((m,x)=>Math.max(m,x.falta),0);return{f,quedan,falta:f.reduce((t,x)=>t+x.falta,0),cabe:mas<=quedan}};
@@ -3263,21 +3346,102 @@ const quedanDe=r=>r.plan?diasR(r,hoy()>r.plan.i?hoy():r.plan.i,r.plan.f).filter(
 const estadoPlan=r=>cuentaPlan(r.plan,clasesDe(r,r.plan.i,r.plan.f),quedanDe(r));
 const vienen=(r,l=clasesDe(r))=>{const v=l.filter(e=>hay(e.asis)).slice(-10);return v.length?`vienen ${num(media(v.map(e=>+e.asis)))}${r.plazas?' de '+r.plazas:''}`:''};
 const hayPlan=r=>r.plan&&r.plan.f>=hoy();
-/* tus grupos, en Clases */
-function cajaGruposE(){
-  const l=rutinas.filter(r=>r.rol==='entr'&&(!r.hasta||r.hasta>=hoy()));if(!l.length)return '';
-  return `<section class="caja"><h2>Tus grupos</h2><div class="lis dentro">${l.map(r=>{const p=hayPlan(r)&&estadoPlan(r);return `<button data-a="plan" data-id="${esc(r.id)}"><span>${esc(r.nombre)}<small>${[cuantos(clasesDe(r).length,'clase dada','clases dadas'),vienen(r),p?(p.falta?`plan: ${cuantos(p.f.filter(x=>!x.falta).length,'tema hecho','temas hechos')} de ${p.f.length}`:'plan completo'):'sin plan'].filter(Boolean).join(' · ')}</small></span>${ico('sigue')}</button>`}).join('')}</div></section>`;
+/* ---- grupos del entrenador: tarjetas, ficha y sesiones hechas para cada uno ---- */
+let clV='grupos', grV='', gMes=hoy().slice(0,7), limH=6, sesF='';
+const gruposE=()=>rutinas.filter(r=>r.rol==='entr'), enCurso=r=>!r.hasta||r.hasta>=hoy(), grA=()=>modoE()&&sesA.gr?rutDe(sesA.gr):undefined;
+const colG=r=>{const c=(COLG[r.col]||COLG.azul)[0];return `--g:${c};--sg:${sobreDe(c)}`};
+const puntoG=r=>r.rol==='entr'?`<i class="pun" style="${colG(r)}" aria-hidden="true"></i>`:'';
+/* el dibujo dice la edad de un vistazo: niños, y jóvenes o adultos; sin edad, gente */
+const icoG=r=>`<span class="gico" aria-hidden="true">${ico(r.pub==='13'?'adulto':r.pub?'nino':'gente')}</span>`;
+const etiqG=r=>[r.pub&&PUBG[r.pub],r.niv&&NIVT4[r.niv]].filter(Boolean), etis=l=>l.length?`<p class="etis">${l.map(t=>`<span>${t}</span>`).join('')}</p>`:'';
+const vinoT=e=>hay(e.asis)?` · ${+e.asis===1?'vino 1':+e.asis?'vinieron '+e.asis:'no vino nadie'}`:'';
+const proxG=(r,f=()=>true)=>diasR(r,hoy(),menos(hoy(),-60)).map(x=>turno(r,x)).find(t=>!t.ok&&f(t));
+const porDar=r=>sesiones.filter(s=>s.gr===r.id&&(!s.f||!hechoT(r.id,s.f))).sort((a,b)=>(a.f||'9').localeCompare(b.f||'9'));
+const verGrupo=id=>{if(grV!==id){limH=6;gMes=hoy().slice(0,7)}grV=id;tab='grupo';pintar();scrollTo(0,0)};
+/* la sesión hecha para un día sale en el horario; si ese día no tocaba, se suma como clase suelta */
+function quitaAgenda(s){const r=s&&s.f&&rutDe(s.gr);if(!r)return;if(r.camb[s.f]===s.id)delete r.camb[s.f];if(suelta(r,s.f)&&!hechoT(r.id,s.f)){delete r.mas[s.f];if(!Object.keys(r.mas).length)delete r.mas}}
+function ponAgenda(s){const r=s.f&&rutDe(s.gr);if(!r)return;r.fuera=r.fuera.filter(f=>f!==s.f);if(!tocaR(r,s.f)||s.h&&s.h!==r.hora)r.mas={...r.mas,[s.f]:s.h||''};r.camb[s.f]=s.id}
+function tarjetaG(r){
+  const n=clasesDe(r), p=proxG(r), u=n.at(-1), d=porDar(r).length;
+  return `<article class="grp" style="${colG(r)}"><button class="gcab" data-a="grupo" data-id="${esc(r.id)}">${icoG(r)}<span><b>${esc(r.nombre)}</b><small>${esc(cuandoR(r))}</small></span>${ico('sigue')}</button>
+  <div class="gcu">${etis([...etiqG(r),r.plazas&&cuantos(r.plazas,'alumno','alumnos')].filter(Boolean))}
+  <dl>${`<dt>Próxima</dt><dd>${p?`${diaG(p.f)}${conH(p.h)}<small>${p.ses?esc(sesDe(p.ses).nombre):'Sin sesión preparada'}</small>`:'Sin fecha'}</dd>`}<dt>Última</dt><dd>${u?`${diaG(u.fecha)}${vinoT(u)}<small>${esc(u.contenido||'Clase')}</small>`:'Todavía ninguna'}</dd></dl>
+  <p class="cue"><span><b>${n.length}</b> ${n.length===1?'clase dada':'clases dadas'}</span>${d?`<span><b>${d}</b> ${d===1?'sesión preparada':'sesiones preparadas'}</span>`:''}</p>
+  <div class="fila"><button class="pri crece" data-a="gses" data-id="${esc(r.id)}">Nueva sesión</button><button data-a="grupo" data-id="${esc(r.id)}">Ver grupo</button></div></div></article>`;
 }
-function fichaPlan(r){
-  const p=r.plan&&estadoPlan(r), u=clasesDe(r).slice(-6).reverse();
-  abre(`<h2>${esc(r.nombre)}</h2><p class="mut">${esc(diasT(r))}, a las ${r.hora}${vienen(r)?' · '+vienen(r):''}</p>
-  ${p?`<h3>Plan, hasta el ${larga(r.plan.f)}</h3>${p.f.map(x=>barra(TEMASC[x.k],Math.min(x.h,x.n),`${x.h} de ${x.n}`,x.n)).join('')}
-  <p>${r.plan.f<hoy()?'Este plan ya ha terminado.':!p.falta?'<b>Plan completo.</b>':`${p.quedan===1?'Queda 1 clase':`Quedan ${p.quedan} clases`}. ${p.cabe?'':'<b>No caben todas las que faltan de algún tema:</b> bájalo o alarga la fecha.'}`}</p>`:'<p>Decide a cuántas clases quieres dedicar cada tema en los próximos tres meses. La app cuenta las que llevas.</p>'}
-  <button class="${p?'':'pri'}" data-a="planed" data-id="${esc(r.id)}" style="width:100%">${p?(r.plan.f<hoy()?'Hacer otro plan':'Cambiar el plan'):'Hacer el plan'}</button>
-  ${u.length?`<h3>Últimas clases</h3>${u.map(e=>`<p style="margin:6px 0"><b>${larga(e.fecha)}</b> · ${esc(e.contenido||'Clase')}${e.temas?.length?`<br><small class="mut">${e.temas.map(k=>TEMASC[k]).join(', ')}</small>`:''}</p>`).join('')}`:''}
-  <div class="pie">${p?`<button class="izq" data-a="planfuera" data-id="${esc(r.id)}">Quitar plan</button>`:''}<button data-a="cancelar">Cerrar</button></div>`);
+const diaG=f=>f===hoy()?'Hoy':f===menos(hoy(),-1)?'Mañana':larga(f)[0].toUpperCase()+larga(f).slice(1);
+function vGruposE(){
+  const g=gruposE(), a=g.filter(enCurso), z=g.filter(r=>!enCurso(r));
+  if(!g.length)return `<section class="caja vacio">${ico('gente')}<h2>Empieza creando tu primer grupo</h2><p>Ponle nombre, edad, nivel y días. Desde su tarjeta le haces las sesiones y ves todo lo que habéis trabajado.</p><button class="pri" data-a="rutnueva">Crear un grupo</button></section>`;
+  return `<div class="fila"><button class="crece" data-a="rutnueva">+ Nuevo grupo</button><button class="crece" data-a="horario">Horario</button></div>${a.map(tarjetaG).join('')}${z.length?plega('gter','Terminados',cuantos(z.length,'grupo','grupos'),`<div class="lis dentro">${z.map(r=>`<button data-a="grupo" data-id="${esc(r.id)}">${puntoG(r)}<span>${esc(r.nombre)}<small>${cuantos(clasesDe(r).length,'clase dada','clases dadas')}</small></span>${ico('sigue')}</button>`).join('')}</div>`):''}`;
 }
-const pintaPlanT=()=>{const z=$('pl-t');if(z)z.textContent=`Con ese horario hay ${cuantos(diasR(rutDe(pl.r),$('pl-i').value,$('pl-f').value).length,'clase','clases')} entre las dos fechas. Una clase puede contar para varios temas.`};
+/* calendario del grupo: lleno, clase dada; con borde, clase que viene; con punto, sesión ya preparada */
+function calG(r){
+  const [y,m]=gMes.split('-').map(Number), n=new Date(y,m,0).getDate(), hechas=new Set(clasesDe(r).flatMap(e=>[e.fecha,e.rut.f]));let c='LMXJVSD'.split('').map(d=>`<small>${d}</small>`).join('')+'<span></span>'.repeat((new Date(y,m-1,1).getDay()+6)%7);
+  for(let d=1;d<=n;d++){const f=gMes+'-'+pad(d), si=hechas.has(f), t=!si&&tocaR(r,f)&&turno(r,f), s=t&&t.ses;c+=`<button data-a="gdia" data-id="${esc(r.id)}" data-d="${f}" class="${si?'gsi':t?s?'gno ses':'gno':''} ${f===hoy()?'hoy':''}" aria-label="${larga(f)}${si?', clase dada':t?`, clase${s?' con sesión':' sin sesión'}`:''}">${d}</button>`}
+  return `<section class="caja" id="gcal"><div class="fila"><button data-a="gmes" data-n="-1" aria-label="Mes anterior">${ico('atras')}</button><b class="crece d" style="text-align:center">${mesTxt(gMes)}</b><button data-a="gmes" data-n="1" aria-label="Mes siguiente">${ico('sigue')}</button></div><div class="cal" style="margin-top:10px">${c}</div><p class="ley"><span class="gsi">Dada</span><span class="gno ses">Con sesión</span><span class="gno">Sin sesión</span></p></section>`;
+}
+function vGrupo(){
+  const r=rutDe(grV), n=clasesDe(r), h=[...n].reverse(), pd=porDar(r), px=proxG(r), v=n.filter(e=>hay(e.asis)).slice(-10), p=r.plan&&estadoPlan(r), id=esc(r.id), min=n.reduce((s,e)=>s+(+e.min||0),0)/60;
+  return `<div class="gfi" style="${colG(r)}"><section class="ghero"><div class="fila"><button class="gear" data-a="tab" data-k="clases" aria-label="Volver a tus grupos">${ico('atras')}</button><span class="crece"></span><button data-a="ruted" data-id="${id}">Editar</button></div><div class="fila">${icoG(r)}<div class="crece"><h1>${esc(r.nombre)}</h1><p>${esc(cuandoR(r))}${enCurso(r)?'':' · terminado'}</p></div></div>${etis(etiqG(r))}</section>
+  <button class="pri" data-a="gses" data-id="${id}">Nueva sesión para este grupo</button>
+  <section class="caja"><div class="kpis"><div><b>${n.length}</b><span class="mut">${n.length===1?'clase dada':'clases dadas'}</span></div><div><b>${num(min)}</b><span class="mut">${min===1?'hora':'horas'}</span></div><div><b>${v.length?num(media(v.map(e=>+e.asis))):r.plazas||'–'}</b><span class="mut">${v.length?`vienen${r.plazas?' de '+r.plazas:''}`:'alumnos'}</span></div></div></section>
+  ${px?`<section class="caja"><h2>Próxima clase</h2><div class="lis dentro"><button data-a="turno" ${datT(px)}><span>${diaG(px.f)}${conH(px.h)}<small>${px.ses?esc(sesDe(px.ses).nombre):'Sin sesión preparada'}</small></span>${ico('sigue')}</button></div></section>`:''}
+  ${calG(r)}
+  ${pd.length?`<section class="caja"><h2>Sesiones preparadas</h2><div class="lis dentro">${pd.map(s=>`<button data-a="sver" data-id="${s.id}" data-ses="${s.id}"><span>${esc(s.nombre)}<small>${s.f?larga(s.f)+conH(horaT(r,s.f))+(s.f<hoy()?' · sin confirmar':''):'Sin fecha'} · ${resumenSes(s)}</small></span>${ico('sigue')}</button>`).join('')}</div></section>`:''}
+  <section class="caja"><h2>Historial</h2>${h.length?`<div class="lis dentro">${h.slice(0,limH).map(e=>`<button data-a="verentreno" data-id="${esc(e.id)}"><span>${esc(e.contenido||'Clase')}<small>${larga(e.fecha)}${+e.min?` · ${e.min} min`:''}${vinoT(e)}${e.temas?.length?`<br>${e.temas.map(k=>TEMASC[k]).join(', ')}`:''}</small></span>${ico('sigue')}</button>`).join('')}</div>${h.length>limH?`<button data-a="ghmas" style="width:100%;margin-top:22px">Ver más (${h.length-limH})</button>`:''}`:'<p>Aquí saldrán las clases que le des, con lo que trabajasteis y cuántos vinieron.</p>'}</section>
+  <section class="caja"><h2>Plan</h2>${p?`<p class="mut">Hasta el ${larga(r.plan.f)}</p>${p.f.map(x=>barra(TEMASC[x.k],Math.min(x.h,x.n),`${x.h} de ${x.n}`,x.n)).join('')}
+  <p>${r.plan.f<hoy()?'Este plan ya ha terminado.':!p.falta?'<b>Plan completo.</b>':!r.dias.length?'':`${p.quedan===1?'Queda 1 clase':`Quedan ${p.quedan} clases`}. ${p.cabe?'':'<b>No caben todas las que faltan de algún tema:</b> bájalo o alarga la fecha.'}`}</p>`:'<p>Decide a cuántas clases quieres dedicar cada tema en los próximos tres meses. La app cuenta las que llevas.</p>'}
+  <div class="fila" style="margin-top:10px"><button class="crece" data-a="planed" data-id="${id}">${p?(r.plan.f<hoy()?'Hacer otro plan':'Cambiar el plan'):'Hacer el plan'}</button>${p?`<button data-a="planfuera" data-id="${id}">Quitar</button>`:''}</div></section>
+  ${r.dias.length?`<button data-a="rutcal" data-id="${id}">Pasar sus clases al calendario del móvil</button>`:''}</div>`;
+}
+/* sesión nueva ya atada al grupo: su siguiente clase sin preparar, su hora y su duración */
+const fechaSes=r=>proxG(r,t=>!sesPlan(t));
+async function nuevaSesG(r,f){
+  await cargaEj();const t=f?turno(r,f):fechaSes(r);
+  sesA={...sesNueva(),gr:r.id,f:t?.f||hoy(),h:t?.h||r.hora,dur:+r.min||60};guardaSesB();filtraG(r);if(dlg.open)cierra();vaEntr('montar');
+}
+function filtraG(r){ef=EF0();if(r.pub){ef.e=[r.pub];ef.para=r.pub==='13'?'adulto':'nino'}if(r.niv)ef.v=[r.niv];if(EJE&&!ejLista().length)ef.v=[]}
+const totalA=()=>resumenSes(sesA)+(grA()&&+sesA.dur?` de ${sesA.dur}`:'');
+/* cuánto de la clase está ya cubierto */
+const reglaA=()=>{const d=+sesA.dur, m=EJE?minSes(sesA):0;return grA()&&d&&sesA.ej.length?`<div id="sregla"><div class="regla"><u style="width:${Math.min(100,m/d*100)}%"></u></div><p class="mut">${m>d?`Te pasas ${m-d} min de la clase.`:m===d?'Ocupa toda la clase: no queda tiempo para calentar ni explicar.':`Quedan ${d-m} min para calentar, explicar y recoger.`}</p></div>`:''};
+/* arriba de la sesión: para quién es, cuándo y qué se busca. En modo jugador, solo el nombre */
+function formSesG(){
+  const nom=`<label style="margin:0">Nombre${grA()?' (opcional)':''}<input id="snom" maxlength="60" placeholder="Ej.: Globo y red" value="${esc(sesA.nombre)}" autocomplete="off"></label>`;
+  if(!modoE())return nom;const g=gruposE().filter(r=>enCurso(r)||r.id===sesA.gr), r=grA();
+  if(!g.length)return nom;
+  const sel=`<label style="margin:0">Grupo<select id="sgr"><option value="">Sin grupo</option>${g.map(x=>`<option value="${esc(x.id)}" ${x.id===sesA.gr?'selected':''}>${esc(x.nombre)}</option>`).join('')}</select></label>`;
+  if(!r)return nom+sel;
+  const falta=hayPlan(r)?estadoPlan(r).f.filter(x=>x.falta).sort((a,b)=>b.falta-a.falta).slice(0,4):[];
+  return `<section class="caja" style="${colG(r)}"><div class="para" style="margin-bottom:12px">${icoG(r)}<span><b>${esc(r.nombre)}</b><small>${esc([...etiqG(r),cuandoR(r)].join(' · '))}</small></span></div>${sel}
+  <div class="dos"><label>Fecha<input id="sf" type="date" value="${sesA.f||''}"></label><label>Hora<input id="sh" type="time" value="${sesA.h||''}"></label></div><p class="mut" id="sfn">${notaF()}</p>
+  <label>Duración de la clase (min)<input id="sdur" type="number" inputmode="numeric" min="0" max="400" value="${sesA.dur||''}"></label>
+  <label>Objetivo<input id="sobj" maxlength="120" placeholder="Ej.: subir a la red después del globo" value="${esc(sesA.obj||'')}" autocomplete="off"></label>
+  <label>Notas para ti<textarea id="sprep" rows="2" maxlength="600" placeholder="Material, avisos… sin nombres de alumnos">${esc(sesA.prep||'')}</textarea></label><div style="margin-top:10px">${nom}</div></section>
+  ${falta.length?`<section class="caja"><b>Del plan le falta</b><div class="chips" style="margin-top:8px">${falta.map(x=>`<button data-a="gplan" data-k="${x.k}">${TEMASC[x.k]} (${x.falta})</button>`).join('')}</div><p class="mut">Toca uno para ver ejercicios de ese tema.</p></section>`:''}`;
+}
+const notaF=()=>{const r=grA(), f=sesA.f;if(!r||!f)return 'Sin fecha, se queda preparada en el grupo.';const o=sesPlan(turno(r,f));return o&&o.id!==sesA.id?`<b>Ese día ya tiene «${esc(o.nombre)}».</b>`:hechoT(r.id,f)?'Ese día ya está apuntada la clase.':r.dias.length&&!tocaR({...r,mas:{},fuera:[]},f)?'No es su día de clase: se suma como clase suelta.':r.dias.length?'Es su día de clase.':''};
+/* los dibujos de los primeros ejercicios, para reconocer la sesión sin leerla */
+const tiraEj=s=>{const l=EJE?ejDe(s):[];return l.length?`<span class="tira" aria-hidden="true">${l.slice(0,5).map(x=>pistaMini(EJS[x.e])).join('')}${l.length>5?`<i>+${l.length-5}</i>`:''}</span>`:''};
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='sgr'){const r=rutDe(t.value);if(r){const p=fechaSes(r);Object.assign(sesA,{gr:r.id,f:p?.f||hoy(),h:p?.h||r.hora,dur:sesA.dur||+r.min||60});filtraG(r)}else{for(const k of ['gr','f','h','dur'])delete sesA[k];ef=EF0()}guardaSesB();pintar();$('sgr')?.focus({preventScroll:true})}
+  else if(t.id==='sf'||t.id==='sh'||t.id==='sdur'){sesA[{sf:'f',sh:'h',sdur:'dur'}[t.id]]=t.id==='sdur'?numO(t.value,0,400):t.id==='sh'?t.value.slice(0,5):t.value;guardaSesB();$('sfn').innerHTML=notaF();if(t.id==='sdur'&&sesA.ej.length){$('stot').textContent=totalA();$('sregla')?.remove();$('stot').parentElement.insertAdjacentHTML('afterend',reglaA())}}
+});
+function clicGrupo(a,k,n,id,b){
+  const r=id&&rutDe(id), d=b.dataset.d;
+  if(a==='grupo'){if(r){if(dlg.open)cierra();verGrupo(id)}}
+  else if(a==='clv'){clV=k;pintar();anima($('vista'),'aparece')}
+  else if(a==='sesf'){sesF=k;pintar()}
+  else if(a==='gses'){if(!r||(sesA.ej.length&&!confirma(b,'¿Perder la que tienes a medias?')))return true;nuevaSesG(r,d)}
+  else if(a==='gmes'){const [y,m]=gMes.split('-').map(Number);gMes=iso(new Date(y,m-1+n,1)).slice(0,7);pintar();anima(document.querySelector('#gcal .cal'),n>0?'masmes':'menosmes');document.querySelector(`[data-a=gmes][data-n="${n}"]`)?.focus({preventScroll:true})}
+  else if(a==='ghmas'){limH+=20;pintar()}
+  else if(a==='gdia'){if(!r)return true;const e=clasesDe(r).find(x=>x.fecha===d||x.rut.f===d);if(e)formEntreno(e);else if(tocaR(r,d))fichaTurno(id,d);
+    else abre(`<h2>${larga(d)}</h2><p>${esc(r.nombre)} no tiene clase ese día.</p><button class="pri" data-a="gses" data-id="${esc(id)}" data-d="${d}" style="width:100%">Crear sesión para este día</button><div class="pie"><button data-a="cancelar">Cerrar</button></div>`)}
+  else if(a==='gplan'){ef.g=GEJ[k]||[];ef.t=k==='tactica'?['tac']:k==='fisico'?['fis']:[];if(EJE&&!ejLista().length)ef.v=[];vaEntr('lista')}
+  else return false;
+  return true;
+}
+const pintaPlanT=()=>{const z=$('pl-t');if(z)z.textContent=!rutDe(pl.r).dias.length?'Una clase puede contar para varios temas.':`Con ese horario hay ${cuantos(diasR(rutDe(pl.r),$('pl-i').value,$('pl-f').value).length,'clase','clases')} entre las dos fechas. Una clase puede contar para varios temas.`};
 function formPlan(r){
   const v=hayPlan(r)?r.plan:null;pl={r:r.id,g:{...(v||r.plan)?.g}};
   abre(`<h2>Plan de ${esc(r.nombre)}</h2><div class="dos">${campo('pl-i','Desde',v?.i||(r.desde>hoy()?r.desde:hoy()),'type="date"')}${campo('pl-f','Hasta',v?.f||menos(hoy(),-90),'type="date"')}</div><p class="mut" id="pl-t"></p>
@@ -3288,82 +3452,99 @@ document.addEventListener('change',e=>{if(e.target.id==='pl-i'||e.target.id==='p
 function ponPlan(){
   const r=rutDe(pl.r), i=$('pl-i').value, f=$('pl-f').value;if(!esFecha(i))return falla('pl-i','Falta la fecha.');if(!esFecha(f)||f<i)return falla('pl-f','Acaba antes de empezar.');
   if(!Object.keys(pl.g).length)return aviso('Pon al menos una clase en algún tema');
-  r.plan=limpiaPlan({i,f,g:pl.g});guardaRut();pintar();fichaPlan(r);aviso('Plan guardado');
+  r.plan=limpiaPlan({i,f,g:pl.g});guardaRut();cierra();pintar();hecho('Plan guardado');
 }
 /* cuántos han venido: solo el número, sin nombres */
 function formAsis(t){
   abre(`<h2>¿Cuántos han venido?</h2><p class="mut">${esc(t.r.nombre)}, ${larga(t.f)}. Solo el número: no apuntes nombres.</p><div class="chips">${[...Array(t.r.plazas+1)].map((_,i)=>`<button data-a="turnoasis" ${datT(t)} data-n="${i}">${i}</button>`).join('')}</div><div class="pie"><button data-a="cancelar">Cancelar</button><button data-a="turnoasis" ${datT(t)} data-n="-1">No lo sé</button></div>`);
 }
+const PUBG={4:'4 a 7 años',8:'8 a 12 años',13:'Desde 13 años'};
+const COLG={azul:['#2f6fed','Azul'],verde:['#217a3c','Verde'],naranja:['#f08c00','Naranja'],violeta:['#7c4dff','Violeta'],rosa:['#d6336c','Rosa'],turquesa:['#0ca5a5','Turquesa'],amarillo:['#e6b800','Amarillo'],rojo:['#d0343a','Rojo']};
 const DSEM=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
-const limpiaRut=r=>{if(!r||typeof r!=='object'||!idOk(r.id)||!esFecha(r.desde))return null;const dias=[...new Set((Array.isArray(r.dias)?r.dias:[]).filter(d=>Number.isInteger(d)&&d>=1&&d<=7))].sort();if(!dias.length||!/^\d\d:\d\d$/.test(r.hora))return null;
-  const rol=r.rol==='entr'?'entr':'jug';return{id:r.id,rol,nombre:txt(r.nombre,40)||(rol==='entr'?'Clase':'Entreno'),tipo:rol==='entr'?'dada':deLista(r.tipo,['clase','gym','entreno','otro'],'clase'),dias,hora:r.hora,min:numO(r.min,0,400),ses:strs(r.ses,40).filter(idOk).slice(0,30),desde:r.desde,base:esFecha(r.base)?r.base:r.desde,hasta:esFecha(r.hasta)?r.hasta:'',plazas:rol==='entr'?Math.round(numO(r.plazas,0,30))||0:0,plan:rol==='entr'?limpiaPlan(r.plan):undefined,
+const limpiaRut=r=>{if(!r||typeof r!=='object'||!idOk(r.id)||!esFecha(r.desde))return null;const dias=[...new Set((Array.isArray(r.dias)?r.dias:[]).filter(d=>Number.isInteger(d)&&d>=1&&d<=7))].sort(), hOk=/^\d\d:\d\d$/.test(r.hora), rol=r.rol==='entr'?'entr':'jug';
+  /* un grupo de entrenador puede no tener día fijo; un entreno fijo, no */
+  if(dias.length?!hOk:rol==='jug')return null;
+  const mas=Object.fromEntries(Object.entries(r.mas&&typeof r.mas==='object'?r.mas:{}).filter(([f,h])=>esFecha(f)&&(h===''||/^\d\d:\d\d$/.test(h))).slice(-120));
+  return{...(rol==='entr'?{niv:Object.hasOwn(NIVT4,r.niv)?String(r.niv):'',pub:Object.hasOwn(PUBG,r.pub)?String(r.pub):'',col:Object.hasOwn(COLG,r.col)?r.col:''}:{}),...(Object.keys(mas).length?{mas}:{}),id:r.id,rol,nombre:txt(r.nombre,40)||(rol==='entr'?'Clase':'Entreno'),tipo:rol==='entr'?'dada':deLista(r.tipo,['clase','gym','entreno','otro'],'clase'),dias,hora:hOk?r.hora:'',min:numO(r.min,0,400),ses:strs(r.ses,40).filter(idOk).slice(0,30),desde:r.desde,base:esFecha(r.base)?r.base:r.desde,hasta:esFecha(r.hasta)?r.hasta:'',plazas:rol==='entr'?Math.round(numO(r.plazas,0,30))||0:0,plan:rol==='entr'?limpiaPlan(r.plan):undefined,
     fuera:(Array.isArray(r.fuera)?r.fuera:[]).filter(esFecha).slice(-120),camb:Object.fromEntries(Object.entries(r.camb&&typeof r.camb==='object'?r.camb:{}).filter(([f,s])=>esFecha(f)&&(s===''||idOk(s))).slice(-120))}};
-const limpiaRuts=l=>(Array.isArray(l)?l:[]).map(limpiaRut).filter(Boolean);
+/* cada grupo tiene su color; a los que no lo tenían se les da uno que no esté cogido */
+const colLibre=l=>{const u=l.map(r=>r.col);return Object.keys(COLG).find(c=>!u.includes(c))||Object.keys(COLG)[l.length%8]};
+const limpiaRuts=l=>{const v=(Array.isArray(l)?l:[]).map(limpiaRut).filter(Boolean);v.forEach(r=>{if(r.rol==='entr'&&!r.col)r.col=colLibre(v)});return v};
 let rutinas=limpiaRuts(lee('padel.rutinas',[])), ru=null;
 const guardaRut=()=>pon('padel.rutinas',rutinas), rolA=()=>modoE()?'entr':'jug', rutDe=id=>rutinas.find(r=>r.id===id);
 const hechoT=(id,f)=>entrenos.some(e=>e.rut?.r===id&&e.rut.f===f);
-const turno=(r,f)=>({r,f,ses:sesTurno(r,f,s=>!!sesDe(s)),ok:hechoT(r.id,f)});
-const turnos=(a,b,rol=rolA())=>rutinas.filter(r=>r.rol===rol).flatMap(r=>diasR(r,a,b).map(f=>turno(r,f))).sort((x,y)=>(x.f+x.r.hora).localeCompare(y.f+y.r.hora));
+const turno=(r,f)=>({r,f,h:horaT(r,f),ses:sesTurno(r,f,s=>!!sesDe(s)),ok:hechoT(r.id,f)});
+/* la sesión hecha a propósito para ese grupo y ese día, no la que toca por rotación */
+const sesPlan=t=>{const s=t.ses&&sesDe(t.ses);return s&&s.gr===t.r.id&&s.f===t.f?s:null}, minT=t=>sesPlan(t)?.dur||t.r.min, conH=h=>h?' · '+h:'';
+const turnos=(a,b,rol=rolA())=>rutinas.filter(r=>r.rol===rol).flatMap(r=>diasR(r,a,b).map(f=>turno(r,f))).sort((x,y)=>(x.f+x.h).localeCompare(y.f+y.h));
 const sinConfirmar=()=>turnos(menos(hoy(),14),menos(hoy(),1)).filter(t=>!t.ok).reverse();
 const cuandoT=f=>f===hoy()?'Hoy':f===menos(hoy(),-1)?'Mañana':DSEM[diaS(f)-1][0].toUpperCase()+DSEM[diaS(f)-1].slice(1);
-const diasT=r=>juntaY(r.dias.map(d=>DSEM[d-1])), datT=t=>`data-id="${esc(t.r.id)}" data-d="${t.f}"`;
-const entDe=t=>({tipo:t.r.tipo,fecha:t.f,min:t.r.min,contenido:(t.ses?sesDe(t.ses).nombre:t.r.nombre).slice(0,80),rut:{r:t.r.id,f:t.f,n:t.r.nombre},...(t.r.rol==='entr'?{temas:t.ses?temasEj(sesDe(t.ses).ej):[]}:{})});
-const filaT=t=>`<button data-a="turno" ${datT(t)}><span>${esc(t.r.nombre)}<small>${t.f<=menos(hoy(),-7)||t.f<hoy()?larga(t.f):cuandoT(t.f)} · ${t.r.hora}${t.ses?' · '+esc(sesDe(t.ses).nombre):''}</small></span>${t.ok?`<b>${ico('listo')}</b>`:''}${ico('sigue')}</button>`;
+const diasT=r=>juntaY(r.dias.map(d=>DSEM[d-1])), cuandoR=r=>r.dias.length?`${diasT(r)}, a las ${r.hora}`:'sin día fijo', datT=t=>`data-id="${esc(t.r.id)}" data-d="${t.f}"`;
+const entDe=t=>({tipo:t.r.tipo,fecha:t.f,min:minT(t),contenido:(t.ses?sesDe(t.ses).nombre:t.r.nombre).slice(0,80),rut:{r:t.r.id,f:t.f,n:t.r.nombre},...(t.r.rol==='entr'?{temas:t.ses?temasEj(sesDe(t.ses).ej):[]}:{})});
+const filaT=t=>`<button data-a="turno" ${datT(t)}>${puntoG(t.r)}<span>${esc(t.r.nombre)}<small>${t.f<=menos(hoy(),-7)||t.f<hoy()?larga(t.f):cuandoT(t.f)}${conH(t.h)}${t.ses?' · '+esc(sesDe(t.ses).nombre):''}</small></span>${t.ok?`<b>${ico('listo')}</b>`:''}${ico('sigue')}</button>`;
 /* los próximos 7 días, o la invitación a crear el horario */
 function cajaHorario(){
   const e=modoE(), hay=rutinas.some(r=>r.rol===rolA()), l=turnos(hoy(),menos(hoy(),-6));
-  if(!hay)return `<section class="caja"><h2>${e?'Clases fijas':'Entrenos fijos'}</h2><p>${e?'¿Das clase los mismos días? Ponlas una vez y cada semana te salen con su sesión.':'¿Entrenas los mismos días? Ponlo una vez y cada semana te sale aquí.'}</p><button data-a="rutnueva" style="width:100%">${e?'Crear una clase fija':'Crear un entreno fijo'}</button></section>`;
+  if(!hay&&e)return `<section class="caja vacio">${ico('gente')}<h2>Empieza creando tu primer grupo</h2><p>Con su edad, su nivel y sus días. Cada semana te sale su clase y le haces las sesiones desde su ficha.</p><button class="pri" data-a="rutnueva">Crear un grupo</button></section>`;
+  if(!hay)return `<section class="caja"><h2>${e?'Tus grupos':'Entrenos fijos'}</h2><p>${e?'Crea un grupo con su edad, su nivel y sus días. Cada semana te sale su clase, y le haces las sesiones desde su ficha.':'¿Entrenas los mismos días? Ponlo una vez y cada semana te sale aquí.'}</p><button data-a="rutnueva" style="width:100%">${e?'Crear un grupo':'Crear un entreno fijo'}</button></section>`;
   return `<section class="caja"><div class="fila" style="margin-bottom:10px"><h2 class="crece" style="margin:0">Próximos 7 días</h2><button data-a="horario">Horario</button></div>${l.length?`<div class="lis dentro">${l.map(filaT).join('')}</div>`:'<p class="mut">Nada en los próximos 7 días.</p>'}</section>`;
 }
 /* lo que ya ha pasado y no se sabe si se hizo: así las horas salen bien sin apuntar nada a mano */
 function cajaConfirma(){
   const l=sinConfirmar(), e=modoE();if(!l.length)return '';
-  return `<section class="caja"><h2>${e?(l.length>1?'¿Diste estas clases?':'¿Diste esta clase?'):l.length>1?'¿Hiciste estos entrenos?':'¿Hiciste este entreno?'}</h2>${l.slice(0,3).map(t=>`<div class="fila" style="margin-top:8px"><span class="crece"><b>${esc(t.r.nombre)}</b><br><small class="mut">${larga(t.f)} · ${t.r.hora}</small></span><button data-a="turnono" ${datT(t)} aria-label="No: ${esc(t.r.nombre)}, ${larga(t.f)}">No</button><button class="pri" data-a="turnosi" ${datT(t)} aria-label="Sí: ${esc(t.r.nombre)}, ${larga(t.f)}">Sí</button></div>`).join('')}${l.length>3?`<p class="mut">Y ${l.length-3} más.</p>`:''}${e&&l.length>1?`<button data-a="turnotodas" style="width:100%;margin-top:10px">Sí a las ${l.length}</button>`:''}</section>`;
+  return `<section class="caja"><h2>${e?(l.length>1?'¿Diste estas clases?':'¿Diste esta clase?'):l.length>1?'¿Hiciste estos entrenos?':'¿Hiciste este entreno?'}</h2>${l.slice(0,3).map(t=>`<div class="fila" style="margin-top:8px"><span class="crece"><b>${esc(t.r.nombre)}</b><br><small class="mut">${larga(t.f)}${conH(t.h)}</small></span><button data-a="turnono" ${datT(t)} aria-label="No: ${esc(t.r.nombre)}, ${larga(t.f)}">No</button><button class="pri" data-a="turnosi" ${datT(t)} aria-label="Sí: ${esc(t.r.nombre)}, ${larga(t.f)}">Sí</button></div>`).join('')}${l.length>3?`<p class="mut">Y ${l.length-3} más.</p>`:''}${e&&l.length>1?`<button data-a="turnotodas" style="width:100%;margin-top:10px">Sí a las ${l.length}</button>`:''}</section>`;
 }
 function formHorario(){
   const l=rutinas.filter(r=>r.rol===rolA()), e=modoE();
-  abre(`<h2>${e?'Tus clases fijas':'Tus entrenos fijos'}</h2>${l.length?`<div class="lis">${l.map(r=>`<button data-a="ruted" data-id="${esc(r.id)}"><span>${esc(r.nombre)}<small>${esc(diasT(r))}, a las ${r.hora}${r.hasta?(r.hasta<hoy()?' · terminado el ':' · hasta el ')+larga(r.hasta):''}</small></span>${ico('sigue')}</button>`).join('')}</div><button data-a="rutcal" style="width:100%;margin-top:12px">Pasarlo al calendario del móvil</button><p class="mut">Así te avisa una hora antes. Si luego cambias el horario, borra lo antiguo del calendario y vuelve a pasarlo.</p>`:'<p>Todavía no hay ninguno.</p>'}<div class="pie"><button data-a="cancelar">Cerrar</button><button class="pri" data-a="rutnueva">Añadir</button></div>`);
+  abre(`<h2>${e?'Horario de tus grupos':'Tus entrenos fijos'}</h2>${l.length?`<div class="lis">${l.map(r=>`<button data-a="ruted" data-id="${esc(r.id)}"><span>${esc(r.nombre)}<small>${esc(cuandoR(r))}${r.hasta?(r.hasta<hoy()?' · terminado el ':' · hasta el ')+larga(r.hasta):''}</small></span>${ico('sigue')}</button>`).join('')}</div><button data-a="rutcal" style="width:100%;margin-top:12px">Pasarlo al calendario del móvil</button><p class="mut">Así te avisa una hora antes. Si luego cambias el horario, borra lo antiguo del calendario y vuelve a pasarlo.</p>`:'<p>Todavía no hay ninguno.</p>'}<div class="pie"><button data-a="cancelar">Cerrar</button><button class="pri" data-a="rutnueva">Añadir</button></div>`);
 }
 const chipsSes=()=>sesiones.map(s=>{const i=ru.ses.indexOf(s.id);return `<button type="button" data-a="rutses" data-k="${s.id}" aria-pressed="${i>=0}">${i>=0&&ru.ses.length>1?i+1+'. ':''}${esc(s.nombre)}</button>`}).join('');
 const notaSesR=()=>ru.ses.length>1?`Cambia cada semana en ese orden: ${ru.ses.length} semanas y vuelta a empezar.`:'Marca una para repetirla, o varias para que vaya cambiando cada semana.';
 function formRut(r,con){
-  const e=r?r.rol==='entr':modoE();ru=r?structuredClone(r):{id:'h'+Date.now().toString(36),rol:e?'entr':'jug',nombre:'',tipo:e?'dada':'clase',dias:[],hora:'',min:60,ses:[],desde:hoy(),base:hoy(),hasta:'',fuera:[],camb:{},...(con||{})};ru.ses=ru.ses.filter(sesDe);
-  abre(`<h2>${e?'Clase fija':'Entreno fijo'}</h2>
+  const e=r?r.rol==='entr':modoE();ru=r?structuredClone(r):{id:'h'+Date.now().toString(36),rol:e?'entr':'jug',nombre:'',tipo:e?'dada':'clase',dias:[],hora:'',min:60,ses:[],desde:hoy(),base:hoy(),hasta:'',fuera:[],camb:{},...(e?{col:colLibre(gruposE())}:{}),...(con||{})};ru.ses=ru.ses.filter(sesDe);
+  const ch=(c,o)=>`<div class="chips" role="group">${Object.entries(o).map(([k,t])=>`<button type="button" data-a="rutdat" data-c="${c}" data-k="${k}" aria-pressed="${ru[c]===k}">${t}</button>`).join('')}</div>`;
+  abre(`<h2>${e?(r?'Editar grupo':'Nuevo grupo'):'Entreno fijo'}</h2>
   ${campo('ru-n','Nombre',ru.nombre,`maxlength="40" placeholder="${e?'Ej.: grupo de iniciación':'Ej.: fuerza de piernas'}"`)}${e?'<p class="mut">No escribas nombres de alumnos.</p>':`<div class="chips" role="group" aria-label="Tipo" style="margin-top:8px">${Object.entries(TIPOS).filter(([k])=>k!=='dada').map(([k,t])=>`<button type="button" data-a="ruttipo" data-k="${k}" aria-pressed="${ru.tipo===k}">${t}</button>`).join('')}</div>`}
-  ${e?campo('ru-p','Alumnos en el grupo (opcional)',ru.plazas||'','type="number" inputmode="numeric" min="0" max="30"'):''}
-  <h3>¿Qué días?</h3><div class="dsem" id="ru-d" role="group" aria-label="Días">${DSEM.map((d,i)=>`<button type="button" data-a="rutdia" data-n="${i+1}" aria-pressed="${ru.dias.includes(i+1)}" aria-label="${d}">${'LMXJVSD'[i]}</button>`).join('')}</div>
+  ${e?`<h3>Color</h3><div class="cols" role="group" aria-label="Color del grupo">${Object.entries(COLG).map(([k,[c,t]])=>`<button type="button" data-a="rutdat" data-c="col" data-k="${k}" aria-pressed="${ru.col===k}" aria-label="${t}" style="--g:${c};--sg:${sobreDe(c)}">${ico('listo')}</button>`).join('')}</div>
+  <h3>Edad</h3>${ch('pub',PUBG)}<h3>Nivel</h3>${ch('niv',NIVT4)}<p class="mut">Con la edad y el nivel, al hacerle una sesión ves primero los ejercicios que le van.</p>
+  ${campo('ru-p','Alumnos (opcional)',ru.plazas||'','type="number" inputmode="numeric" min="0" max="30"')}`:''}
+  <h3>¿Qué días?</h3>${e?'<p class="mut">Sin marcar ninguno, el grupo no tiene día fijo.</p>':''}<div class="dsem" id="ru-d" role="group" aria-label="Días">${DSEM.map((d,i)=>`<button type="button" data-a="rutdia" data-n="${i+1}" aria-pressed="${ru.dias.includes(i+1)}" aria-label="${d}">${'LMXJVSD'[i]}</button>`).join('')}</div>
   <div class="dos">${campo('ru-h','Hora',ru.hora,'type="time"')}${campo('ru-m','Duración (min)',ru.min,'type="number" inputmode="numeric" min="0" max="400"')}</div>
-  ${sesiones.length?`<h3>Sesión <span class="mut">(opcional)</span></h3><div class="chips" id="ru-s" role="group" aria-label="Sesiones">${chipsSes()}</div><p class="mut" id="ru-sn">${notaSesR()}</p>`:e?'<p class="mut">Cuando montes sesiones, podrás asignarlas aquí.</p>':''}
+  ${sesiones.length?`<h3>${e?'Sesiones que se repiten':'Sesión'} <span class="mut">(opcional)</span></h3><div class="chips" id="ru-s" role="group" aria-label="Sesiones">${chipsSes()}</div><p class="mut" id="ru-sn">${notaSesR()}</p>`:''}
   <div class="dos">${campo('ru-i','Desde',ru.desde,'type="date"')}${campo('ru-f','Hasta (opcional)',ru.hasta,'type="date"')}</div>
   <div class="pie">${r?'<button class="izq" data-a="rutborra">Borrar</button>':''}<button data-a="cancelar">Cancelar</button><button class="pri" data-a="rutpon">Guardar</button></div>`);dlgIni=estadoDlg();
 }
 function ponRut(){
-  const v=id=>$(id).value.trim(), viejo=rutDe(ru.id);
-  if(!ru.dias.length)return falla('ru-d','Marca al menos un día.');if(!/^\d\d:\d\d/.test(v('ru-h')))return falla('ru-h','Pon la hora.');
+  const v=id=>$(id).value.trim(), viejo=rutDe(ru.id), e=ru.rol==='entr';
+  if(e&&!v('ru-n'))return falla('ru-n','Ponle un nombre al grupo.');
+  if(!ru.dias.length&&!e)return falla('ru-d','Marca al menos un día.');if(ru.dias.length&&!/^\d\d:\d\d/.test(v('ru-h')))return falla('ru-h','Pon la hora.');
   if(!esFecha(v('ru-i')))return falla('ru-i','Falta la fecha de inicio.');if(v('ru-f')&&v('ru-f')<v('ru-i'))return falla('ru-f','Acaba antes de empezar.');
   Object.assign(ru,{nombre:v('ru-n'),hora:v('ru-h').slice(0,5),min:numO(v('ru-m'),0,400),desde:v('ru-i'),hasta:v('ru-f'),plazas:$('ru-p')?+numO(v('ru-p'),0,30)||0:0});
   if(!viejo)ru.base=ru.desde;
   /* al cambiar los días de uno que ya estaba en marcha, lo pasado no se vuelve a preguntar */
   else if(viejo.dias.join()!==ru.dias.join()&&ru.desde<hoy())ru.desde=hoy();
-  const n=limpiaRut(ru), fin=n.hasta&&n.hasta<deN(nDia(n.desde)+7)?n.hasta:deN(nDia(n.desde)+7);if(!diasR({...n,fuera:[]},n.desde,fin).length)return falla('ru-f',`Entre esas fechas no cae ningún ${DSEM[n.dias[0]-1]}.`);
-  rutinas=viejo?rutinas.map(r=>r.id===n.id?n:r):[...rutinas,n];guardaRut();pintar();
-  abre(`<h2>Guardado</h2><p><b>${esc(n.nombre)}</b>: ${esc(diasT(n))}, a las ${n.hora}.</p><p>La app no puede mandarte avisos por su cuenta. Si lo pasas al calendario del móvil, te avisa una hora antes.</p>${viejo?'<p class="mut">Si ya lo tenías en el calendario, borra antes el antiguo.</p>':''}<div class="pie"><button data-a="cancelar">Ahora no</button><button class="pri" data-a="rutcal" data-id="${n.id}">Al calendario</button></div>`);
+  const n=limpiaRut(ru), fin=n.hasta&&n.hasta<deN(nDia(n.desde)+7)?n.hasta:deN(nDia(n.desde)+7);if(n.dias.length&&!diasR({...n,fuera:[]},n.desde,fin).length)return falla('ru-f',`Entre esas fechas no cae ningún ${DSEM[n.dias[0]-1]}.`);
+  rutinas=viejo?rutinas.map(r=>r.id===n.id?n:r):[...rutinas,n];guardaRut();
+  if(e&&!viejo){cierra();verGrupo(n.id);return hecho('Grupo creado')}pintar();
+  if(e&&viejo.dias.join()===n.dias.join()&&viejo.hora===n.hora){cierra();return hecho('Grupo guardado')}
+  abre(`<h2>Guardado</h2><p><b>${esc(n.nombre)}</b>: ${esc(cuandoR(n))}.</p><p>La app no puede mandarte avisos por su cuenta. Si lo pasas al calendario del móvil, te avisa una hora antes.</p>${viejo?'<p class="mut">Si ya lo tenías en el calendario, borra antes el antiguo.</p>':''}<div class="pie"><button data-a="cancelar">Ahora no</button><button class="pri" data-a="rutcal" data-id="${n.id}">Al calendario</button></div>`);
 }
 /* un día concreto: empezarlo, apuntarlo, cambiarle la sesión o quitarlo */
 function fichaTurno(id,f){
   const r=rutDe(id);if(!r)return;const t=turno(r,f), e=r.rol==='entr', s=t.ses&&sesDe(t.ses);
-  abre(`<h2>${esc(r.nombre)}</h2><p class="mut">${larga(f)} · ${r.hora}${r.min?` · ${r.min} min`:''}</p>${t.ok?`<p><b>${e?'Clase apuntada.':'Entreno apuntado.'}</b></p>`:''}
-  ${s?`<button class="entc" data-a="sver" data-id="${s.id}"><b>${esc(s.nombre)}</b><span class="mut">${resumenSes(s)}</span></button>`:''}
+  abre(`<h2>${esc(r.nombre)}</h2><p class="mut">${larga(f)}${conH(t.h)}${minT(t)?` · ${minT(t)} min`:''}${e&&suelta(r,f)?' · fuera de su horario':''}</p>${t.ok?`<p><b>${e?'Clase apuntada.':'Entreno apuntado.'}</b></p>`:''}
+  ${s?`<button class="entc" data-a="sver" data-id="${s.id}"><b>${esc(s.nombre)}</b><span class="mut">${resumenSes(s)}</span></button>${s.obj?`<p><b>Objetivo:</b> ${esc(s.obj)}</p>`:''}`:''}
+  ${e&&!t.ok&&!sesPlan(t)?`<button class="${s&&f<=hoy()?'':'pri'}" data-a="gses" data-id="${esc(id)}" data-d="${f}" style="width:100%;margin-top:10px">Nueva sesión para este día</button>`:''}
   ${e&&!t.ok&&hayPlan(r)?(l=>l.length?`<p><b>Del plan te falta:</b> ${l.slice(0,4).map(x=>`${TEMASC[x.k].toLowerCase()} (${x.falta})`).join(', ')}.</p>`:'')(estadoPlan(r).f.filter(x=>x.falta).sort((a,b)=>b.falta-a.falta)):''}
   ${sesiones.length?`<label>Sesión de este día<select id="tu-s" data-id="${esc(id)}" data-d="${f}"><option value="">Sin sesión</option>${sesiones.map(x=>`<option value="${x.id}" ${x.id===t.ses?'selected':''}>${esc(x.nombre)}</option>`).join('')}</select></label>`:''}
   ${t.ok||f>hoy()?'':`<div class="acciones">${s&&f===hoy()?`<button class="pri" data-a="sempieza" data-id="${s.id}">Empezar en pista</button>`:''}<button ${s&&f===hoy()?'':'class="pri"'} data-a="turnosi" ${datT(t)}>${e?'Ya la he dado':'Ya lo he hecho'}</button></div>`}
-  <div class="acciones" style="margin-top:8px">${t.ok?'':`<button data-a="turnono" ${datT(t)}>${f<hoy()?'No se hizo':'Ese día no hay'}</button>`}<button data-a="ruted" data-id="${esc(id)}">Cambiar el horario</button></div><div class="pie"><button data-a="cancelar">Cerrar</button></div>`);
+  <div class="acciones" style="margin-top:8px">${t.ok?'':`<button data-a="turnono" ${datT(t)}>${f<hoy()?'No se hizo':'Ese día no hay'}</button>`}${e?`<button data-a="grupo" data-id="${esc(id)}">Ver el grupo</button>`:`<button data-a="ruted" data-id="${esc(id)}">Cambiar el horario</button>`}</div><div class="pie"><button data-a="cancelar">Cerrar</button></div>`);
 }
 function apuntaT(l,asis=''){
   const v=entrenos;entrenos=[...entrenos,...l.map((t,i)=>({id:'e'+Date.now().toString(36)+i,rpe:'',golpes:[],notas:'',...entDe(t),asis}))].sort((a,b)=>a.fecha.localeCompare(b.fecha));
   guardaEntrenos();cierra();pintar();avisoDes(l.length===1?'Clase apuntada':`${l.length} clases apuntadas`,()=>{entrenos=v;guardaEntrenos()});
 }
-document.addEventListener('change',e=>{const t=e.target;if(t.id!=='tu-s')return;const r=rutDe(t.dataset.id);if(!r)return;r.camb[t.dataset.d]=t.value;guardaRut();pintar();fichaTurno(r.id,t.dataset.d);aviso('Cambiada solo para ese día')});
+document.addEventListener('change',e=>{const t=e.target;if(t.id!=='tu-s')return;const r=rutDe(t.dataset.id);if(!r)return;const p=sesPlan(turno(r,t.dataset.d));if(p&&p.id!==t.value){p.f='';p.h='';guardaSesis()}r.camb[t.dataset.d]=t.value;guardaRut();pintar();fichaTurno(r.id,t.dataset.d);aviso('Cambiada solo para ese día')});
 function clicHor(a,k,n,id,b){
   const d=b.dataset.d, r=id&&rutDe(id);
   if(a==='horario')formHorario();
@@ -3372,7 +3553,6 @@ function clicHor(a,k,n,id,b){
   else if(a==='completa'){const x=xs.find(y=>y.id===id);if(x)momento(x,[],true)}
   else if(a==='completano'){const x=xs.find(y=>y.id===id);if(x){x.hecho=1;guardar();pintar();avisoDes('Vale, así se queda',()=>{delete x.hecho;guardar()})}}
   else if(a==='recquien')recibe(recibido.code,n);
-  else if(a==='plan'){if(r)fichaPlan(r)}
   else if(a==='planed'){if(r)formPlan(r)}
   else if(a==='planmas'){const v=Math.min(40,Math.max(0,(pl.g[k]||0)+n));if(v)pl.g[k]=v;else delete pl.g[k];$('pl-'+k).textContent=v;pintaPlanT()}
   else if(a==='planpon')ponPlan();
@@ -3385,22 +3565,86 @@ function clicHor(a,k,n,id,b){
   else if(a==='ruttipo'){ru.tipo=k;b.parentElement.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===b))}
   else if(a==='rutses'){ru.ses=ru.ses.includes(k)?ru.ses.filter(x=>x!==k):[...ru.ses,k];$('ru-s').innerHTML=chipsSes();$('ru-sn').textContent=notaSesR();$('ru-s').querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true})}
   else if(a==='rutpon')ponRut();
-  else if(a==='rutborra'){if(!confirma(b))return true;const v=rutinas;rutinas=rutinas.filter(x=>x.id!==ru.id);guardaRut();cierra();pintar();avisoDes('Borrado. Lo ya apuntado sigue',()=>{rutinas=v;guardaRut()})}
+  else if(a==='rutdat'){const c=b.dataset.c;ru[c]=ru[c]===k&&c!=='col'?'':k;b.parentElement.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y.dataset.k===ru[c]))}
+  else if(a==='rutborra'){if(!confirma(b))return true;const v=rutinas;rutinas=rutinas.filter(x=>x.id!==ru.id);guardaRut();cierra();pintar();avisoDes(ru.rol==='entr'?'Grupo borrado. Sus clases y sesiones siguen':'Borrado. Lo ya apuntado sigue',()=>{rutinas=v;guardaRut()})}
   else if(a==='rutcal'){const l=(r?[r]:rutinas.filter(x=>x.rol===rolA())).filter(x=>!x.hasta||x.hasta>=hoy());if(!l.length)aviso('No hay nada por venir');else comparte(new Blob([icsRut(l,new Date().toISOString().replace(/[-:]|\.\d+/g,''))],{type:'text/calendar'}),'horario-padel.ics')}
   else if(a==='turno')fichaTurno(id,d);
   else if(a==='turnosi'){if(!r)return true;const t=turno(r,d);if(t.ok)return true;if(r.rol==='entr'){if(r.plazas)formAsis(t);else apuntaT([t])}else formEntreno(null,'',entDe(t))}
   else if(a==='turnotodas')apuntaT(sinConfirmar());
-  else if(a==='turnono'){if(!r)return true;r.fuera=[...r.fuera,d];guardaRut();cierra();pintar();avisoDes('Quitado ese día',()=>{r.fuera=r.fuera.filter(f=>f!==d);guardaRut()})}
+  else if(a==='turnono'){if(!r)return true;const v=structuredClone(rutinas), w=structuredClone(sesiones), p=sesPlan(turno(r,d));if(p){quitaAgenda(p);p.f='';p.h='';guardaSesis()}r.fuera=[...r.fuera,d];guardaRut();cierra();pintar();avisoDes(p?'Quitado ese día. La sesión queda sin fecha':'Quitado ese día',()=>{rutinas=v;sesiones=w;guardaRut();guardaSesis()})}
   else if(a==='erut'){const t=turno(r,d), e=entDe(t);Object.assign(ee,{rut:e.rut});if(e.temas){ee.temas=e.temas;$('e-temas')?.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',ee.temas.includes(y.dataset.k)))}$('e-min').value=e.min;$('e-cont').value=e.contenido;$('e-fecha').value=e.fecha;b.parentElement.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===b))}
+  else if(clicGama(a,k,n,id,b)||clicGrupo(a,k,n,id,b))return true;
   else return false;
   return true;
 }
-const extraCopia=()=>({foco,torneos,rivales:rivN,rutinas});
+const extraCopia=()=>({foco,torneos,rivales:rivN,rutinas,gamas});
 function importaExtra(d){
   const f=limpiaFoco(d.foco);if(f&&!foco){foco=f;guardaFoco()}
   if(d.torneos){torneos=suma(torneos,limpiaTor(d.torneos));guardaTor()}
   if(d.rivales){rivN={...limpiaRiv(d.rivales),...rivN};guardaRiv()}
   if(d.rutinas){rutinas=suma(rutinas,limpiaRuts(d.rutinas));guardaRut()}
+  if(d.gamas){gamas=suma(gamas,limpiaGamas(d.gamas)).slice(0,MAXG);guardaGamas()}
+}
+/* ---------- gamas de color propias: cinco colores con nombre. La activa va en cfg.gama; si falta, manda cfg.tema ---------- */
+const MAXG=24, CAMG={acc:['Principal','Botones y lo importante'],sec:['Secundario','Opciones elegidas'],bg:['Fondo','Toda la pantalla'],card:['Tarjetas','Lo que va encima del fondo'],ink:['Texto','Títulos y letra']};
+const limpiaGama=g=>g&&typeof g==='object'&&idOk(g.id)&&txt(g.nombre,24).trim()&&Object.keys(CAMG).every(k=>/^#[0-9a-f]{6}$/i.test(g[k]))?{id:g.id,nombre:txt(g.nombre,24).trim(),...Object.fromEntries(Object.keys(CAMG).map(k=>[k,g[k].toLowerCase()]))}:null;
+const limpiaGamas=l=>(Array.isArray(l)?l:[]).map(limpiaGama).filter(Boolean).slice(0,MAXG);
+let gamas=limpiaGamas(lee('padel.gamas',[])), gm=null;
+const guardaGamas=()=>pon('padel.gamas',gamas), nombreTema=()=>gamas.find(g=>g.id===cfg.gama)?.nombre||(TEMAS[cfg.tema]||TEMAS.laser)[0];
+/* hasta la v38 se cambiaban dos colores sueltos: quien los tuviera los encuentra como una gama suya, igual que estaban */
+function sueltosAGama(){
+  if(!cfg.acc&&!cfg.bg)return;const t=TEMAS[cfg.tema]||TEMAS.laser, g={id:'g'+Date.now().toString(36),nombre:'Mis colores',...baseG(cfg.acc||t[1],cfg.bg||t[2])};
+  if(gamas.length<MAXG){gamas.push(g);guardaGamas();cfg.gama=g.id}delete cfg.acc;delete cfg.bg;pon('padel.cfg',cfg);
+}
+sueltosAGama();
+const mues=g=>`<span class="mues" aria-hidden="true">${[g.acc,g.bg,g.sec].map(c=>`<i style="background:${c}"></i>`).join('')}</span>`;
+function cajaColores(){
+  const mia=gamas.some(g=>g.id===cfg.gama);
+  return `<section class="caja"><h2>Colores</h2><p style="margin-bottom:12px">Ahora: <b>${esc(nombreTema())}</b></p>
+  ${gamas.length?`<h3>Tus gamas</h3><ul class="gamas">${gamas.map(g=>`<li><button data-a="gapon" data-id="${g.id}" aria-pressed="${g.id===cfg.gama}">${mues(g)}<span>${esc(g.nombre)}</span></button><button class="gear" data-a="gaed" data-id="${g.id}" aria-label="Editar ${esc(g.nombre)}">${ico('lapiz')}</button></li>`).join('')}</ul>`:''}
+  <button data-a="ganueva" class="${gamas.length?'':'pri'}" style="width:100%">Crear una gama</button>
+  <h3>Gamas de la app</h3><div class="temas">${Object.entries(TEMAS).map(([k,t])=>`<button data-a="tema" data-k="${k}" aria-pressed="${!mia&&cfg.tema===k}"><i style="background:linear-gradient(115deg,${t[1]} 55%,${t[2]} 55%)"></i>${t[0]}</button>`).join('')}</div></section>`;
+}
+/* al crear, tarjetas, texto y secundario siguen a los otros dos hasta que los tocas */
+function formGama(g){
+  if(!g&&gamas.length>=MAXG)return aviso(`Hay sitio para ${MAXG} gamas: borra alguna`);
+  gm=g?{...g,suyo:Object.keys(CAMG)}:{id:'',nombre:'',...(({acc,sec,bg,card,ink})=>({acc,sec,bg,card,ink}))(colores()),suyo:[]};
+  abre(`<h2>${g?'Editar gama':'Nueva gama'}</h2>
+  <div class="gv" id="ga-v" aria-hidden="true"><div class="hero">${PISTA}<p style="font-size:13px">Así se verá</p><div class="d">Hoy, 19:30</div><span class="bt">Ver previa</span></div><div class="caja"><b>Último partido</b><p class="mut">Texto pequeño y fechas</p><p style="margin-top:8px"><span class="bt on">Elegido</span> <span class="bt">Sin elegir</span></p></div></div>
+  <div id="ga-e"></div>
+  ${campo('ga-n','Nombre',gm.nombre,'maxlength="24" placeholder="Ej.: Noche de liga" autocomplete="off"')}
+  <h3>Colores</h3>${Object.entries(CAMG).map(([k,[t,s]])=>`<label class="gcol"><span>${t}<small>${s}</small></span><input type="color" id="ga-${k}" data-ga="${k}" value="${gm[k]}"></label>`).join('')}
+  ${g?`<button data-a="gacopia" style="width:100%;margin-top:10px">Duplicar para hacer otra</button>`:'<p class="mut">Cambia el principal y el fondo: los otros tres se ajustan solos hasta que los toques.</p>'}
+  <div class="pie">${g?'<button class="izq" data-a="gaborra">Borrar</button>':''}<button data-a="cancelar">Cancelar</button><button class="pri" data-a="gaguarda">${g?'Guardar':'Guardar y usar'}</button></div>`);pintaGama();
+}
+function pintaGama(){
+  $('ga-v').style.cssText=varsG(gm);const n=leeG(gm), dec1=x=>nota1(Math.floor(x*10)/10), pega=['acc','sec'].filter(k=>Math.min(contraste(gm[k],gm.bg),contraste(gm[k],gm.card))<1.5).map(k=>CAMG[k][0].toLowerCase());
+  $('ga-e').innerHTML=n<4.5?`<div class="est mal" role="status">${ico('ojo')}<span>El texto se lee mal: contraste ${dec1(n)} y hace falta 4,5.</span><button data-a="gaarregla">Ajustar</button></div>`
+    :pega.length?`<div class="est mal" role="status">${ico('ojo')}<span>El color ${pega.join(' y el ')} casi no se distingue del fondo o de las tarjetas.</span></div>`
+    :`<div class="est" role="status">${ico('listo')}<span>Se lee bien: contraste ${dec1(n)} (mínimo 4,5)</span></div>`;
+}
+document.addEventListener('input',e=>{const k=e.target.dataset?.ga;if(!k||!gm)return;gm[k]=e.target.value.toLowerCase();if(!gm.suyo.includes(k))gm.suyo.push(k);
+  if(k==='acc'||k==='bg'){const b=baseG(gm.acc,gm.bg);for(const c of ['card','ink','sec'])if(!gm.suyo.includes(c)){gm[c]=b[c];$('ga-'+c).value=b[c]}}pintaGama()});
+function guardaGama(){
+  const nombre=$('ga-n').value.trim(), otra=gamas.some(g=>g.id!==gm.id&&claveN(g.nombre)===claveN(nombre))||Object.values(TEMAS).some(t=>claveN(t[0])===claveN(nombre));
+  if(!nombre)return falla('ga-n','Ponle un nombre para encontrarla luego.');if(otra)return falla('ga-n','Ya hay una gama con ese nombre.');
+  const mal=leeG(gm)<4.5, {suyo,...r}=arreglaG(gm), g=limpiaGama({...r,nombre,id:gm.id||'g'+Date.now().toString(36)}), i=gamas.findIndex(x=>x.id===g.id), usa=i<0||cfg.gama===g.id;
+  if(i<0){gamas.push(g);cfg.gama=g.id;pon('padel.cfg',cfg)}else gamas[i]=g;
+  guardaGamas();cierra();tema();pintar();hecho(`Gama «${g.nombre}» guardada${usa?' y en uso':''}.${mal?' He ajustado el texto para que se lea.':''}`);
+}
+function clicGama(a,k,n,id,b){
+  const g=id&&gamas.find(x=>x.id===id);
+  if(a==='ganueva')formGama();
+  else if(a==='gaed'){if(g)formGama(g)}
+  else if(a==='gapon'){if(!g)return true;cfg.gama=g.id;pon('padel.cfg',cfg);tema();pintar();hecho(`«${g.nombre}» en uso`)}
+  else if(a==='gaarregla'){Object.assign(gm,arreglaG(gm));for(const c in CAMG)$('ga-'+c).value=gm[c];pintaGama()}
+  else if(a==='gaguarda')guardaGama();
+  else if(a==='gacopia'){const v=gm;formGama();for(const c in CAMG){gm[c]=v[c];$('ga-'+c).value=v[c]}gm.suyo=Object.keys(CAMG);pintaGama();$('ga-n').focus()}
+  else if(a==='gaborra'){if(!confirma(b))return true;const v=gamas, x=gamas.find(y=>y.id===gm.id), act=cfg.gama===gm.id;gamas=gamas.filter(y=>y!==x);if(act){delete cfg.gama;pon('padel.cfg',cfg)}guardaGamas();cierra();tema();pintar();
+    avisoDes(`«${x.nombre}» borrada${act?`: vuelves a ${(TEMAS[cfg.tema]||TEMAS.laser)[0]}`:''}`,()=>{gamas=v;guardaGamas();if(act){cfg.gama=x.id;pon('padel.cfg',cfg)}tema()})}
+  else if(a==='salirdemo'){gamas=limpiaGamas(lee('padel.gamas',[]));return false}
+  else return false;
+  return true;
 }
 function sesFoco(){
   if(!EJE)return aviso('No he podido cargar los ejercicios');
@@ -3411,7 +3655,7 @@ function clicNuevo(a,k,n,id,b){
   if(a==='mmin'){ed.min=+ed.min===+k?'':+k;marcaUno(b,ed.min)}
   else if(a==='msensa'){ed.sensa=ed.sensa===k?'':k;marcaUno(b,ed.sensa)}
   else if(a==='mrpe'){ed.rpe=+ed.rpe===+k?'':+k;marcaUno(b,ed.rpe)}
-  else if(a==='mguarda'){const x=xs.find(y=>y.id===ed.id);if(x){Object.assign(x,{golpes:ed.golpes,min:ed.min,rpe:ed.rpe,sensa:ed.sensa,cumplido:ed.cumplido,logro:ed.logro||undefined});ponRefl(x);guardar()}cierra();pintar();aviso('Guardado')}
+  else if(a==='mguarda'){const x=xs.find(y=>y.id===ed.id);if(x){Object.assign(x,{golpes:ed.golpes,min:ed.min,rpe:ed.rpe,sensa:ed.sensa,cumplido:ed.cumplido,logro:ed.logro||undefined});ponRefl(x);guardar()}cierra();pintar();hecho('Guardado')}
   else if(a==='felige')formFoco();
   else if(a==='fpon')ponFoco(k);
   else if(a==='fquita'){const v=foco;foco=null;guardaFoco();cierra();pintar();avisoDes('Foco quitado',()=>{foco=v;guardaFoco()})}
@@ -3433,7 +3677,7 @@ function clicNuevo(a,k,n,id,b){
   else if(a==='rivl'){rv.l=rv.l===k?'':k;marcaUno(b,rv.l)}
   else if(a==='rivg'){const l=rv[id],i=l.indexOf(k);if(i<0)l.push(k);else l.splice(i,1);b.setAttribute('aria-pressed',i<0)}
   else if(a==='rivatras')ficha(rv.id);
-  else if(a==='rivpon'){const t=$('riv-t').value.trim();if(rv.l||rv.f.length||rv.d.length||t)rivN[rv.k]={l:rv.l,f:rv.f,d:rv.d,t};else delete rivN[rv.k];guardaRiv();ficha(rv.id);aviso('Guardado')}
+  else if(a==='rivpon'){const t=$('riv-t').value.trim();if(rv.l||rv.f.length||rv.d.length||t)rivN[rv.k]={l:rv.l,f:rv.f,d:rv.d,t};else delete rivN[rv.k];guardaRiv();ficha(rv.id);hecho('Guardado')}
   else if(a==='torneos'){torV='';tab='torneo';pintar();scrollTo(0,0)}
   else if(a==='tver'){torV=id;pintar();scrollTo(0,0)}
   else if(a==='tnuevo')formTor();
@@ -3445,7 +3689,7 @@ function clicNuevo(a,k,n,id,b){
   else if(a==='trespon')guardaRes();
   else if(a==='tcomparte'){const t=torDe(torV);mandaTexto(`${t.nombre}\n${clasif(t).map((x,i)=>`${i+1}. ${x.n}: ${t.tipo==='ame'?`${x.f} puntos (media ${puestoT(t,x)})`:`${x.g} ${x.g===1?'victoria':'victorias'} (${x.f}-${x.e})`}`).join('\n')}`)}
   else if(a==='tborra'){if(!confirma(b))return true;const v=torneos;torneos=torneos.filter(t=>t.id!==torV);torV='';guardaTor();pintar();scrollTo(0,0);avisoDes('Torneo borrado',()=>{torneos=v;guardaTor()})}
-  else if(a==='demo'){rutinas=limpiaRuts([['demoh1','entr','Grupo de los martes','dada',2,'18:00'],['demoh2','jug','Fuerza','gym',4,'19:30']].map(([id,rol,nombre,tipo,d,hora])=>({id,rol,nombre,tipo,dias:[d],hora,min:60,desde:hoy(),ses:rol==='entr'?['demos1']:[]})));foco=null;MC=null;torneos=[];rivN={[claveN('Lucía')]:{l:'Drive',f:['volea'],d:['globo'],t:'Se adelanta mucho en la red.'}};return false}
+  else if(a==='demo'){rutinas=limpiaRuts([['demoh1','entr','Iniciación martes','dada',[2],'18:00',{niv:'1',pub:'13',plazas:8,col:'azul',ses:['demos1'],plan:{i:menos(hoy(),30),f:menos(hoy(),-60),g:{volea:4,globo:3,tactica:2}}}],['demoh3','entr','Escuela del sábado','dada',[6],'10:30',{niv:'1',pub:'8',plazas:6,col:'verde'}],['demoh4','entr','Competición','dada',[1,3],'20:00',{niv:'4',pub:'13',plazas:4,col:'violeta'}],['demoh2','jug','Fuerza','gym',[4],'19:30',{}]].map(([id,rol,nombre,tipo,dias,hora,x])=>({id,rol,nombre,tipo,dias,hora,min:60,desde:hoy(),ses:[],...x})));foco=null;MC=null;torneos=[];rivN={[claveN('Lucía')]:{l:'Drive',f:['volea'],d:['globo'],t:'Se adelanta mucho en la red.'}};return false}
   else if(a==='salirdemo'){rutinas=limpiaRuts(lee('padel.rutinas',[]));foco=limpiaFoco(lee('padel.foco',null));MC=limpiaMarc(lee('padel.marc',null));rivN=limpiaRiv(lee('padel.rivales',{}));torneos=limpiaTor(lee('padel.torneos',[]));torV='';return false}
   else return false;
   return true;
@@ -3466,7 +3710,7 @@ document.addEventListener('click',ev=>{
   else if(a==='rol')ponRol(k==='entr'?'entr':'jug');
   else if(a==='rolfuera'){cfg.entr=false;cfg.rol='jug';if(cfg.metas)cfg.metas=cfg.metas.filter(m=>m!=='clase');pon('padel.cfg',cfg);pintar();aviso('Modo entrenador quitado. Tus clases y sesiones siguen guardadas')}
   else if(a==='nuevoe')formApuntarE();
-  else if(a==='esnueva'){cierra();const v=sesA.ej.length;vaEntr(v?'montar':'lista');if(!v)aviso('Elige ejercicios con el botón +')}
+  else if(a==='esnueva'){cierra();const v=sesA.ej.length||grA();vaEntr(v?'montar':'lista');if(!v)aviso('Elige ejercicios con el botón +')}
   else if(a==='esesiones'){cierra();vaEntr('sesiones')}
   else if(a==='mesc'){mesC=mesAnt(mesC,-n);limC=10;pintar()}
   else if(a==='clmas'){limC+=20;pintar()}
@@ -3496,7 +3740,7 @@ document.addEventListener('click',ev=>{
   else if(a==='foto')$('archivo').click();
   else if(a==='palasens')formSens(id);
   else if(a==='sens'){if(sn.sp[k]===n)delete sn.sp[k];else sn.sp[k]=n;b.parentElement.querySelectorAll('button').forEach(y=>y.classList.toggle('on',sn.sp[k]>=+y.dataset.n))}
-  else if(a==='sensok'){const p=palaDe(sn.id);if(p){p.sp=sn.sp;guardaPalas()}cierra();pintar();aviso('Sensaciones guardadas')}
+  else if(a==='sensok'){const p=palaDe(sn.id);if(p){p.sp=sn.sp;guardaPalas()}cierra();pintar();hecho('Sensaciones guardadas')}
   else if(a==='dolor'){ed.dolor=ed.dolor.includes(k)?ed.dolor.filter(z=>z!==k):[...ed.dolor,k];b.setAttribute('aria-pressed',ed.dolor.includes(k))}
   else if(a==='palanueva')formPala();
   else if(a==='palaed')formPala(palaDe(id));
@@ -3513,8 +3757,8 @@ document.addEventListener('click',ev=>{
   else if(a==='mes'||a==='ano'){const [y,m]=mes.split('-').map(Number);mes=iso(new Date(a==='ano'?y+n:y,m-1+(a==='mes'?n:0),1)).slice(0,7);dia='';pintar();anima(document.querySelector('#pmes .cal'),n>0?'masmes':'menosmes')}
   else if(a==='periodo'){periodo=k;pintar()}
   else if(a==='galeria')galeria();
-  else if(a==='tema'){cfg.tema=k;delete cfg.acc;delete cfg.bg;pon('padel.cfg',cfg);tema();pintar()}
-  else if(a==='quitam'){mochila.splice(+b.dataset.i,1);pon('padel.mochila',mochila);pintar()}
+  else if(a==='tema'){cfg.tema=k;delete cfg.acc;delete cfg.bg;delete cfg.gama;pon('padel.cfg',cfg);tema();pintar()}
+  else if(a==='quitam'){const v=[...mochila], [m]=mochila.splice(+b.dataset.i,1);pon('padel.mochila',mochila);pintar();avisoDes(`«${m}» quitado`,()=>{mochila=v;pon('padel.mochila',mochila)})}
   else if(a==='pontm'){const v=$('nuevam').value.trim();if(v&&!mochila.includes(v)){mochila.push(v);pon('padel.mochila',mochila);pintar()}}
   else if(a==='nivel')nivel();
   else if(a==='ponnivel'){const v=parseFloat($('n-v').value.replace(',','.')),f=$('n-f').value;if(!(v>=0&&v<=7)||!f)return falla(f?'n-v':'n-f',f?'El nivel va de 0 a 7.':'Falta la fecha.');niveles=niveles.filter(y=>y.f!==f).concat({f,v}).sort((p,q)=>p.f.localeCompare(q.f));pon('padel.niveles',niveles);cierra();pintar()}
@@ -3534,8 +3778,7 @@ document.addEventListener('click',ev=>{
 });
 document.addEventListener('change',ev=>{
   const t=ev.target;
-  if(t.dataset.c){cfg[t.dataset.c]=t.value;pon('padel.cfg',cfg);tema();pintar()}
-  else if(t.id==='nivelini'){const v=parseFloat(t.value);if(v>=0&&v<=7)cfg.nivelIni=v;else delete cfg.nivelIni;pon('padel.cfg',cfg);pintar()}
+  if(t.id==='nivelini'){const v=parseFloat(t.value);if(v>=0&&v<=7)cfg.nivelIni=v;else delete cfg.nivelIni;pon('padel.cfg',cfg);pintar()}
   else if(t.id==='griph'){cfg.gripH=Math.min(60,Math.max(2,+t.value||10));pon('padel.cfg',cfg);pintar()}
   else if(t.id==='minombre'){cfg.nombre=t.value.trim();pon('padel.cfg',cfg)}
   else if(t.dataset.m!==undefined){ed.lista=[...dlg.querySelectorAll('[data-m]:checked')].map(c=>mochila[c.dataset.m]);guardar()}

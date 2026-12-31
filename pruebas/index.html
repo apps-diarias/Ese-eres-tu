@@ -69,6 +69,26 @@ try{
     es('y pasado por QR',ev('(x=>[x.fmt,x.st3,x.sets[2]])(decPartido(codPartido(xs.find(y=>y.id==="zz1"))).x)'),['inc',1,[7,6]]);ev('xs=xs.filter(y=>y.id!=="zz1");guardar()');
     /* restaurar: lo del móvil no cambia y solo entra lo que falta */
     es('suma',ev('suma([{id:"a",n:1}],[{id:"a",n:2},{id:"b",n:3}])'),[{id:'a',n:1},{id:'b',n:3}]);
+    /* gamas propias: guardar, aplicar, borrar la activa y texto siempre legible */
+    ev('formGama()');toca('[data-a=gaguarda]');es('gama sin nombre',d.getElementById('err')?.innerText.includes('nombre'),true);
+    ev('$("ga-n").value="césped";guardaGama()');es('nombre de una de la app',d.getElementById('err')?.innerText.includes('Ya hay'),true);
+    ev('$("ga-n").value="Noche";for(const [k,v] of [["bg","#101820"],["acc","#22cc88"],["ink","#303840"]]){$("ga-"+k).value=v;$("ga-"+k).dispatchEvent(new Event("input",{bubbles:true}))}');es('avisa si el texto no se lee',!!d.querySelector('#ga-e .mal'),true);
+    toca('[data-a=gaguarda]');const G=()=>JSON.parse(localStorage.getItem('padel.gamas'));es('gama guardada y en uso',[G().length,G()[0].nombre,ev('cfg.gama===gamas[0].id')],[1,'Noche',true]);
+    es('texto ajustado hasta leerse',ev('leeG(gamas[0])>=4.5'),true);es('se aplica a toda la app',d.documentElement.style.getPropertyValue('--bg'),'#101820');
+    ev('formGama(gamas[0])');toca('[data-a=gaborra]');toca('[data-a=gaborra]');es('borrar la activa vuelve a la de antes',[ev('gamas.length'),ev('cfg.gama===undefined'),ev('colores().acc')],[0,true,'#ff5a1f']);toca('[data-a=deshacer]');es('y se recupera',[ev('gamas.length'),ev('colores().bg')],[1,'#101820']);
+    ev('cfg.gama="noexiste";tema()');es('gama que ya no está',ev('colores().acc'),'#ff5a1f');ev('gamas=[];guardaGamas();cfg={tema:"laser",acc:"#112233"};sueltosAGama()');es('colores sueltos de antes',[ev('gamas[0].acc'),ev('colores().bg'),ev('cfg.acc===undefined')],['#112233','#fff3e3',true]);ev('gamas=[];guardaGamas();cfg={tema:"laser"};tema()');
+    /* grupos y sesiones por grupo; lo guardado antes sigue valiendo */
+    ev('ponRol("entr");rutinas=limpiaRuts([{id:"g1",rol:"entr",nombre:"Martes",dias:[2],hora:"18:00",min:90,ses:[],desde:"2026-01-01",fuera:[],camb:{}},{id:"g2",rol:"entr",nombre:"Sueltos",dias:[],hora:"",min:60,ses:[],desde:"2026-01-01",niv:"1",pub:"8"},{id:"j1",rol:"jug",nombre:"Gym",dias:[],hora:""}]);guardaRut();sesiones=[limpiaSes({id:"vieja",nombre:"Vieja",ej:[{e:"globo-altura",m:10}]})];guardaSesis();tab="clases";pintar()');
+    es('grupo viejo con color, y sin días solo si es de entrenador',ev('rutinas.map(r=>[r.id,!!r.col])'),[['g1',true],['g2',true]]);es('colores distintos',ev('rutinas[0].col!==rutinas[1].col'),true);es('dos tarjetas',d.querySelectorAll('#vista .grp').length,2);
+    es('sesión vieja sin campos nuevos',ev('Object.keys(sesiones[0]).sort().join()'),'ej,id,nombre,notas');
+    ev('sesA={...sesNueva(),gr:"g1",f:proxG(rutDe("g1")).f,h:"18:00",dur:90,obj:"Subir",ej:[{e:"globo-altura",m:20}]};globalThis.s1=guardaSesion();');es('queda en su día',ev('[proxG(rutDe("g1")).ses===s1,rutDe("g1").mas===undefined,porDar(rutDe("g1")).length]'),[true,true,1]);
+    ev('sesA={...sesNueva(),gr:"g1",f:sesDe(s1).f,ej:[{e:"globo-altura",m:20}]};globalThis.s2=guardaSesion()');es('dos el mismo día, no',ev('s2'),null);
+    ev('sesA={...sesNueva(),gr:"g2",f:menos(hoy(),-3),h:"10:00",dur:45,ej:[{e:"globo-altura",m:20}]};globalThis.s3=guardaSesion()');es('clase suelta en el horario',ev('turnos(hoy(),menos(hoy(),-6)).filter(t=>t.r.id==="g2").map(t=>[t.h,minT(t),t.ses===s3])'),[['10:00',45,true]]);
+    ev('verGrupo("g2")');es('sale en la ficha del grupo',!!d.querySelector('#vista [data-ses]'),true);es('la vieja sigue sin grupo',ev('sesiones.filter(s=>!s.gr).map(s=>s.id)'),['vieja']);
+    ev('sesA=structuredClone(sesDe(s3));sesA.f=menos(hoy(),-4);guardaSesion()');es('cambiar la fecha no deja la antigua',ev('Object.keys(rutDe("g2").mas).length'),1);
+    ev('apuntaT(turnos(menos(hoy(),-4),menos(hoy(),-4)).filter(t=>t.r.id==="g2"),5)');es('dada: pasa al historial',ev('[clasesDe(rutDe("g2")).length,clasesDe(rutDe("g2"))[0].min,porDar(rutDe("g2")).length]'),[1,45,0]);
+    es('ida y vuelta de la copia',ev('(()=>{const o=v=>v&&typeof v==="object"&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort().map(([k,x])=>[k,o(x)])):Array.isArray(v)?v.map(o):v, j=v=>JSON.stringify(o(v));return j(limpiaRuts(JSON.parse(JSON.stringify(rutinas))))===j(rutinas)&&j(sesiones.map(limpiaSes))===j(sesiones)})()'),true);
+    ev('rutinas=[];guardaRut();sesiones=[];guardaSesis();entrenos=[];guardaEntrenos();sesA=sesNueva();guardaSesB();ponRol("jug");cfg={tema:"laser"};tab="inicio";pintar()');
     /* preparar no pregunta lo que solo se sabe después */
     toca('nav .mas');toca('[data-a=prepara]');es('preparar sin golpes ni resultado',[...['f-gol','f-res']].map(i=>!!d.getElementById(i).offsetParent),[false,false]);ev('dlgIni=estadoDlg();cierra()');
     /* pasar a un rival: se ve desde su lado y dos giros dejan el marcador igual */
@@ -76,9 +96,14 @@ try{
     es('pareja',gira(0),['Yo','Bea','Cris',[[6,3],[6,4]]]);es('rival 1',gira(1),['Cris','Yo','Ana',[[3,6],[4,6]]]);es('rival 2',gira(2),['Bea','Yo','Ana',[[3,6],[4,6]]]);
     /* todas las pantallas con los datos de ejemplo, en los dos modos */
     ev('localStorage.clear();xs=[];cfg={tema:"laser"};tab="inicio";pintar()');toca('[data-a=demo]');
-    for(const [rol,l] of [['jug',['inicio','partidos','diario','stats','progreso','fisico','entrenador','palas','gastos','grupos','ajustes']],['entr',['inicio','entrenador','clases','ajustes']]]){ev(`ponRol('${rol}')`);for(const t of l){ev(`tab='${t}';pintar()`);es(`${rol} ${t} tiene título`,!!d.querySelector('#vista h1')?.innerText.trim(),true);es(`${rol} ${t} cabe a lo ancho`,d.documentElement.scrollWidth<=375,true);es(`${rol} ${t} sin huecos`,/undefined|NaN|\[object/.test(d.getElementById('vista').innerText),false)}}
+    for(const [rol,l] of [['jug',['inicio','partidos','diario','stats','progreso','fisico','entrenador','palas','gastos','grupos','ajustes']],['entr',['inicio','entrenador','clases','grupo','ajustes']]]){if(rol==='entr')ev('grV="demoh1"');ev(`ponRol('${rol}')`);for(const t of l){ev(`tab='${t}';pintar()`);es(`${rol} ${t} tiene título`,!!d.querySelector('#vista h1')?.innerText.trim(),true);es(`${rol} ${t} cabe a lo ancho`,d.documentElement.scrollWidth<=375,true);es(`${rol} ${t} sin huecos`,/undefined|NaN|\[object/.test(d.getElementById('vista').innerText),false)}}
     es('el ejemplo no guarda nada',localStorage.getItem('padel.partidos'),null);es('sin fallos en pantallas',fallos,[]);localStorage.clear();m.remove();
   }
+  /* color: ninguna gama, por rara que sea, deja texto sin contraste AA */
+  {const l=/const lum=[^\n]*\n|const contraste=[^\n]*\n/g, C=new Function([...html.matchAll(l)].map(m=>m[0]).join('')+/\/\* @color-inicio[\s\S]*?@color-fin \*\//.exec(html)[0]+';return{contraste,baseG,arreglaG,tokens,leeG}')();
+  let z=7;const az=()=>'#'+[0,0,0].map(()=>{z=(z*16807)%2147483647;return (z%256).toString(16).padStart(2,'0')}).join('');
+  const T=eval('('+/const TEMAS=(\{.*?\});/.exec(html)[1]+')'), prueba=(t,g)=>{const k=C.tokens(g);for(const [a,b] of [['ink','bg'],['ink','card'],['ink','tinte'],['mut','bg'],['mut','card'],['sobre','acc'],['sobresec','sec'],['navt','tinte'],['ok','card'],['ko','card'],['ok','bg'],['ko','bg']]){n++;if(C.contraste(k[a],k[b])<4.5)mal.push(`contraste ${t} ${a}/${b} ${C.contraste(k[a],k[b]).toFixed(2)}`)}};
+  for(const [k,t] of Object.entries(T))prueba(k,C.baseG(t[1],t[2]));for(let i=0;i<1500;i++)prueba('azar '+i,C.arreglaG({acc:az(),sec:az(),bg:az(),card:az(),ink:az()}))}
   /* diario: periodos y batería de preguntas */
   const d=/\/\* @diario-inicio[\s\S]*?@diario-fin \*\//.exec(html)[0], {PREG,preguntasDe:Q,rangoD:P,mueveD:V}=new Function(d+';return{PREG,preguntasDe,rangoD,mueveD}')();
   es('semana con cambio de año',P('sem','2026-12-31'),{i:'2026-12-28',f:'2027-01-03'});es('semana en domingo',P('sem','2027-01-03'),{i:'2026-12-28',f:'2027-01-03'});es('semana en lunes',P('sem','2026-12-28').i,'2026-12-28');
