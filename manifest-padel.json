@@ -5,21 +5,21 @@
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#fff3e3",
- "theme_color": "#fff3e3",
+ "background_color": "#f3f7f2",
+ "theme_color": "#f3f7f2",
  "icons": [
   {
-   "src": "icono-padel-192.png",
+   "src": "marca-192.png",
    "sizes": "192x192",
    "type": "image/png"
   },
   {
-   "src": "icono-padel-512.png",
+   "src": "marca-512.png",
    "sizes": "512x512",
    "type": "image/png"
   },
   {
-   "src": "icono-padel-mask.png",
+   "src": "marca-mask.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"

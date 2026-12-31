@@ -28,6 +28,11 @@ try{
   es('formato por los sets',[[[6,4],[6,3]],[[6,4],[3,6],[10,8]],[[6,4]],[[9,7]]].map(s=>fmtDeSets(s)),['','stb','uno','largo']);
   es('mensaje en 10-7',/súper tie-break/.test(R([[6,4],[3,6],[10,7]]).t),true);
 
+  /* iconos: todo lo que se enlaza existe y mide lo que dice */
+  {const lee=async u=>(await fetch('../'+u)).text(), man=JSON.parse(await lee('manifest-padel.json')), swt=await lee('sw-padel.js'), mide=u=>new Promise((s,n)=>{const i=new Image();i.onload=()=>s(i.naturalWidth+'x'+i.naturalHeight);i.onerror=()=>s('no carga '+u);i.src='../'+u});
+  for(const i of man.icons)es('icono '+i.src,[await mide(i.src),swt.includes(`'${i.src}'`)],[i.sizes,true]);
+  for(const [u,z] of [['marca-180.png','180x180'],['marca-48.png','48x48'],['compartir.png','1200x630']])es('icono '+u,[await mide(u),html.includes(u)],[z,true]);
+  es('icono vectorial',[(await mide('marca.svg')).startsWith('no'),html.includes('marca.svg')],[false,true]);es('sin rastro del logo anterior',[html,swt,JSON.stringify(man),await lee('privacidad.html')].some(t=>t.includes('icono-padel')),false)}
   es('misma versión en la página y en la copia sin conexión',/const VER=(\d+)/.exec(html)[1],/padel-v(\d+)/.exec(await (await fetch('../sw-padel.js')).text())[1]);
   /* horario fijo: días, rotación de sesiones y calendario */
   const hh=/\/\* @horario-inicio[\s\S]*?@horario-fin \*\//.exec(html)[0], H=new Function(hh+';return{nDia,semN,diaS,deN,tocaR,sesTurno,diasR,icsRut}')();
@@ -75,8 +80,11 @@ try{
     ev('$("ga-n").value="Noche";for(const [k,v] of [["bg","#101820"],["acc","#22cc88"],["ink","#303840"]]){$("ga-"+k).value=v;$("ga-"+k).dispatchEvent(new Event("input",{bubbles:true}))}');es('avisa si el texto no se lee',!!d.querySelector('#ga-e .mal'),true);
     toca('[data-a=gaguarda]');const G=()=>JSON.parse(localStorage.getItem('padel.gamas'));es('gama guardada y en uso',[G().length,G()[0].nombre,ev('cfg.gama===gamas[0].id')],[1,'Noche',true]);
     es('texto ajustado hasta leerse',ev('leeG(gamas[0])>=4.5'),true);es('se aplica a toda la app',d.documentElement.style.getPropertyValue('--bg'),'#101820');
-    ev('formGama(gamas[0])');toca('[data-a=gaborra]');toca('[data-a=gaborra]');es('borrar la activa vuelve a la de antes',[ev('gamas.length'),ev('cfg.gama===undefined'),ev('colores().acc')],[0,true,'#ff5a1f']);toca('[data-a=deshacer]');es('y se recupera',[ev('gamas.length'),ev('colores().bg')],[1,'#101820']);
-    ev('cfg.gama="noexiste";tema()');es('gama que ya no está',ev('colores().acc'),'#ff5a1f');ev('gamas=[];guardaGamas();cfg={tema:"laser",acc:"#112233"};sueltosAGama()');es('colores sueltos de antes',[ev('gamas[0].acc'),ev('colores().bg'),ev('cfg.acc===undefined')],['#112233','#fff3e3',true]);ev('gamas=[];guardaGamas();cfg={tema:"laser"};tema()');
+    ev('formGama(gamas[0])');toca('[data-a=gaborra]');toca('[data-a=gaborra]');es('borrar la activa vuelve a la de antes',[ev('gamas.length'),ev('cfg.gama===undefined'),ev('colores().acc')],[0,true,'#12704b']);toca('[data-a=deshacer]');es('y se recupera',[ev('gamas.length'),ev('colores().bg')],[1,'#101820']);
+    ev('cfg.gama="noexiste";tema()');es('gama que ya no está',ev('colores().acc'),'#12704b');ev('gamas=[];guardaGamas();cfg={tema:"laser",acc:"#112233"};sueltosAGama()');es('colores sueltos de antes',[ev('gamas[0].acc'),ev('colores().bg'),ev('cfg.acc===undefined')],['#112233','#fff3e3',true]);ev('gamas=[];guardaGamas();cfg={tema:"laser"};tema()');
+    /* verde de serie: pasa una vez quien seguía con la naranja de serie; quien eligió otra cosa no se toca */
+    es('paso al verde',ev('[{},{tema:"laser",nombre:"Ana"},{tema:"laser",gv:1},{tema:"magenta"},{tema:"laser",gama:"g1"},{tema:"laser",acc:"#112233"}].map(c=>alVerde(c).tema)'),['club','club','laser','magenta','laser','laser']);
+    ev('cfg=alVerde({});tema();tab="ajustes";pintar()');toca('[data-a=tema][data-k=laser]');es('volver a la naranja se respeta',ev('alVerde(lee("padel.cfg",{})).tema'),'laser');ev('cfg={tema:"laser"};tema()');
     /* grupos y sesiones por grupo; lo guardado antes sigue valiendo */
     ev('ponRol("entr");rutinas=limpiaRuts([{id:"g1",rol:"entr",nombre:"Martes",dias:[2],hora:"18:00",min:90,ses:[],desde:"2026-01-01",fuera:[],camb:{}},{id:"g2",rol:"entr",nombre:"Sueltos",dias:[],hora:"",min:60,ses:[],desde:"2026-01-01",niv:"1",pub:"8"},{id:"j1",rol:"jug",nombre:"Gym",dias:[],hora:""}]);guardaRut();sesiones=[limpiaSes({id:"vieja",nombre:"Vieja",ej:[{e:"globo-altura",m:10}]})];guardaSesis();tab="clases";pintar()');
     es('grupo viejo con color, y sin días solo si es de entrenador',ev('rutinas.map(r=>[r.id,!!r.col])'),[['g1',true],['g2',true]]);es('colores distintos',ev('rutinas[0].col!==rutinas[1].col'),true);es('dos tarjetas',d.querySelectorAll('#vista .grp').length,2);
@@ -158,7 +166,7 @@ try{
     /* personalizar una gama de la app: sale una copia y la original no cambia */
     {const T0=ev('JSON.stringify(TEMAS)'), gs=()=>localStorage.getItem('padel.gamas'), pon=(i,v)=>{const e=d.getElementById(i);e.value=v;e.dispatchEvent(new w.Event('input',{bubbles:true}))};
     ev('gamas=[];guardaGamas();cfg={tema:"laser"};tema();tab="ajustes";pintar()');es('lápiz en todas',d.querySelectorAll('[data-a=gabase]').length,ev('Object.keys(TEMAS).length'));
-    for(const k of ev('Object.keys(TEMAS)')){ev(`formGama(null,"${k}")`);es('precargada '+k,ev(`JSON.stringify(Object.keys(CAMG).map(c=>$("ga-"+c).value))===JSON.stringify((b=>Object.keys(CAMG).map(c=>b[c].toLowerCase()))(baseG(TEMAS["${k}"][1],TEMAS["${k}"][2])))`),true);ev('dlgIni=estadoDlg();cierra()')}
+    for(const k of ev('Object.keys(TEMAS)')){ev(`formGama(null,"${k}")`);es('precargada '+k,ev(`JSON.stringify(Object.keys(CAMG).map(c=>$("ga-"+c).value))===JSON.stringify((b=>Object.keys(CAMG).map(c=>b[c].toLowerCase()))(deT(TEMAS["${k}"])))`),true);ev('dlgIni=estadoDlg();cierra()')}
     toca('[data-a=gabase][data-k=hierba]');es('nombre propuesto',d.getElementById('ga-n').value,'Césped (personalizada)');pon('ga-acc','#123456');toca('dialog [data-a=cancelar]');es('cancelar avisa',D().open,true);toca('dialog [data-a=cancelar]');
     es('cancelar no deja nada',[D().open,gs(),ev('cfg.tema+" "+cfg.gama+" "+colores().acc')],[false,'[]','laser undefined #ff5a1f']);
     toca('[data-a=gabase][data-k=hierba]');pon('ga-n','  ');toca('[data-a=gaguarda]');es('sin nombre no',[D().open,gs()],[true,'[]']);pon('ga-n','CESPED');toca('[data-a=gaguarda]');es('nombre de la app no',[gs(),d.getElementById('err').innerText.includes('Prueba «CESPED 2»')],['[]',true]);
@@ -186,10 +194,12 @@ try{
     es('el ejemplo no guarda nada',localStorage.getItem('padel.partidos'),null);es('sin fallos en pantallas',fallos,[]);localStorage.clear();m.remove();
   }
   /* color: ninguna gama, por rara que sea, deja texto sin contraste AA */
-  {const l=/const lum=[^\n]*\n|const contraste=[^\n]*\n/g, C=new Function([...html.matchAll(l)].map(m=>m[0]).join('')+/\/\* @color-inicio[\s\S]*?@color-fin \*\//.exec(html)[0]+';return{contraste,baseG,arreglaG,tokens,leeG}')();
+  {const l=/const lum=[^\n]*\n|const contraste=[^\n]*\n/g, C=new Function([...html.matchAll(l)].map(m=>m[0]).join('')+/\/\* @color-inicio[\s\S]*?@color-fin \*\//.exec(html)[0]+';return{contraste,baseG,deT,arreglaG,tokens,leeG}')();
   let z=7;const az=()=>'#'+[0,0,0].map(()=>{z=(z*16807)%2147483647;return (z%256).toString(16).padStart(2,'0')}).join('');
-  const T=eval('('+/const TEMAS=(\{.*?\});/.exec(html)[1]+')'), prueba=(t,g)=>{const k=C.tokens(g);for(const [a,b] of [['ink','bg'],['ink','card'],['ink','tinte'],['mut','bg'],['mut','card'],['sobre','acc'],['sobresec','sec'],['navt','tinte'],['ok','card'],['ko','card'],['ok','bg'],['ko','bg']]){n++;if(C.contraste(k[a],k[b])<4.5)mal.push(`contraste ${t} ${a}/${b} ${C.contraste(k[a],k[b]).toFixed(2)}`)}};
-  for(const [k,t] of Object.entries(T))prueba(k,C.baseG(t[1],t[2]));for(let i=0;i<1500;i++)prueba('azar '+i,C.arreglaG({acc:az(),sec:az(),bg:az(),card:az(),ink:az()}))}
+  const T=eval('('+/const TEMAS=(\{.*?\});/.exec(html)[1]+')'), prueba=(t,g)=>{const k=C.tokens(g);for(const [a,b] of [['ink','bg'],['ink','card'],['ink','tinte'],['mut','bg'],['mut','card'],['sobre','acc'],['sobresec','sec'],['navt','tinte'],['ok','card'],['ko','card'],['ok','bg'],['ko','bg'],['avi','bg'],['mut','tinte'],['sobre','acch'],['sobre','acca']]){n++;if(C.contraste(k[a],k[b])<4.5)mal.push(`contraste ${t} ${a}/${b} ${C.contraste(k[a],k[b]).toFixed(2)}`)}};
+  for(const [k,t] of Object.entries(T))prueba(k,C.deT(t));
+  {const k=C.tokens(C.deT(T.club));for(const [a,b,m] of [['acc','bg',4.5],['acc','card',4.5],['acc','tinte',4.5],['campo','card',3],['campo','bg',3],['ok','tinte',4.5],['ko','tinte',4.5]])es(`verde club ${a}/${b}`,C.contraste(k[a],k[b])>=m,true);
+   const man=JSON.parse(await (await fetch('../manifest-padel.json')).text()), svg=await (await fetch('../marca.svg')).text();es('manifest y barra con el fondo de serie',[man.theme_color,man.background_color,/theme-color" content="(#\w+)/.exec(html)[1],/--bg:(#\w+)/.exec(html)[1]],Array(4).fill(k.bg));es('icono con el verde de serie',svg.match(/fill="#\w+/g).every(x=>[k.acc,k.bg].includes(x.slice(6))),true);es('verde de serie sin esperar al código',/--acc:(#\w+)/.exec(html)[1],k.acc)}for(let i=0;i<1500;i++)prueba('azar '+i,C.arreglaG({acc:az(),sec:az(),bg:az(),card:az(),ink:az()}))}
   /* diario: periodos y batería de preguntas */
   const d=/\/\* @diario-inicio[\s\S]*?@diario-fin \*\//.exec(html)[0], {PREG,preguntasDe:Q,rangoD:P,mueveD:V}=new Function(d+';return{PREG,preguntasDe,rangoD,mueveD}')();
   es('semana con cambio de año',P('sem','2026-12-31'),{i:'2026-12-28',f:'2027-01-03'});es('semana en domingo',P('sem','2027-01-03'),{i:'2026-12-28',f:'2027-01-03'});es('semana en lunes',P('sem','2026-12-28').i,'2026-12-28');
