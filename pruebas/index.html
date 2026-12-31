@@ -38,6 +38,30 @@ try{
   es('sesión cambiada un día',H.sesTurno({...R0,camb:{'2027-01-05':'c'}},'2027-01-05'),'c');es('día dejado sin sesión',H.sesTurno({...R0,camb:{'2027-01-05':''}},'2027-01-05'),'');es('sin sesiones',H.sesTurno({...R0,ses:[]},'2027-01-05'),'');
   const ic=H.icsRut([{...R0,dias:[2,4],hasta:'2027-06-30',fuera:['2027-01-12']}],'20261231T100000Z');
   for(const l of ['DTSTART:20261231T180000','RRULE:FREQ=WEEKLY;BYDAY=TU,TH;UNTIL=20270630T235959','EXDATE:20270112T180000','DURATION:PT60M','SUMMARY:Clase: Grupo\\, A'])es('calendario '+l,ic.split('\r\n').includes(l),true);
+  /* plan de un grupo */
+  const CP=new Function(hh+';return cuentaPlan')(), cl=[{temas:['globo','volea']},{temas:['globo']},{}];
+  es('plan: hechas y pendientes',CP({g:{globo:2,volea:3}},cl,2),{f:[{k:'globo',n:2,h:2,falta:0},{k:'volea',n:3,h:1,falta:2}],quedan:2,falta:2,cabe:true});es('plan: no cabe',CP({g:{volea:5}},cl,3).cabe,false);
+  /* pantallas: abre la app entera en un marco. Solo desde el archivo del ordenador: en la web compartiría datos con la app de verdad */
+  if(location.protocol==='file:'){
+    localStorage.clear();const m=document.createElement('iframe');m.style.cssText='width:375px;height:812px';document.body.append(m);
+    await new Promise(r=>{m.onload=r;m.srcdoc=html.replace('<head>',`<head><base href="${new URL('../',location.href)}">`)});
+    const w=m.contentWindow, d=m.contentDocument, ev=t=>w.eval(t), toca=s=>{const b=d.querySelector(s);if(!b)throw Error('no está '+s);b.click()}, D=()=>d.querySelector('#dlg'), fallos=[];w.addEventListener('error',e=>fallos.push(e.message));
+    es('arranca vacía',/¿Jugamos\?/i.test(d.body.innerText),true);
+    /* apuntar un partido: los golpes tienen que verse sin desplegar nada */
+    toca('nav .mas');toca('[data-a=directo]');es('golpes a la vista al apuntar',d.getElementById('fb-gol').open&&!!d.getElementById('fb-gol').offsetParent,true);
+    for(const [i,v] of Object.entries({'f-comp1':'Ana','f-r1':'Bea','f-r2':'Cris',s00:6,s01:3,s10:6,s11:4}))d.getElementById(i).value=v;toca('[data-a=guardar]');toca('dialog [data-a=cancelar]');
+    es('partido guardado',ev('xs.length+" "+resultado(xs[0])'),'1 g');es('sale para completar',!!d.querySelector('[data-a=completa]'),true);
+    toca('[data-a=completa]');toca('dialog [data-a=golpe][data-k=globo][data-n="4"]');toca('[data-a=mguarda]');es('completado',ev('xs[0].golpes.globo+" "+sinCompletar().length'),'4 0');
+    /* preparar no pregunta lo que solo se sabe después */
+    toca('nav .mas');toca('[data-a=prepara]');es('preparar sin golpes ni resultado',[...['f-gol','f-res']].map(i=>!!d.getElementById(i).offsetParent),[false,false]);ev('dlgIni=estadoDlg();cierra()');
+    /* pasar a un rival: se ve desde su lado y dos giros dejan el marcador igual */
+    const cod=ev('codPartido(xs[0])'), gira=q=>ev(`(()=>{const r=decPartido(${JSON.stringify(cod)}),x=vistoPor(r.x,r.x.companero,r.para,${q});return [x.companero,x.rival1,x.rival2,x.sets]})()`);
+    es('pareja',gira(0),['Yo','Bea','Cris',[[6,3],[6,4]]]);es('rival 1',gira(1),['Cris','Yo','Ana',[[3,6],[4,6]]]);es('rival 2',gira(2),['Bea','Yo','Ana',[[3,6],[4,6]]]);
+    /* todas las pantallas con los datos de ejemplo, en los dos modos */
+    ev('localStorage.clear();xs=[];cfg={tema:"laser"};tab="inicio";pintar()');toca('[data-a=demo]');
+    for(const [rol,l] of [['jug',['inicio','partidos','diario','stats','progreso','fisico','entrenador','palas','gastos','grupos','ajustes']],['entr',['inicio','entrenador','clases','ajustes']]]){ev(`ponRol('${rol}')`);for(const t of l){ev(`tab='${t}';pintar()`);es(`${rol} ${t} tiene título`,!!d.querySelector('#vista h1')?.innerText.trim(),true);es(`${rol} ${t} cabe a lo ancho`,d.documentElement.scrollWidth<=375,true);es(`${rol} ${t} sin huecos`,/undefined|NaN|\[object/.test(d.getElementById('vista').innerText),false)}}
+    es('el ejemplo no guarda nada',localStorage.getItem('padel.partidos'),null);es('sin fallos en pantallas',fallos,[]);localStorage.clear();m.remove();
+  }
   /* diario: periodos y batería de preguntas */
   const d=/\/\* @diario-inicio[\s\S]*?@diario-fin \*\//.exec(html)[0], {PREG,preguntasDe:Q,rangoD:P,mueveD:V}=new Function(d+';return{PREG,preguntasDe,rangoD,mueveD}')();
   es('semana con cambio de año',P('sem','2026-12-31'),{i:'2026-12-28',f:'2027-01-03'});es('semana en domingo',P('sem','2027-01-03'),{i:'2026-12-28',f:'2027-01-03'});es('semana en lunes',P('sem','2026-12-28').i,'2026-12-28');

@@ -17,6 +17,12 @@
    "src": "icono-padel-512.png",
    "sizes": "512x512",
    "type": "image/png"
+  },
+  {
+   "src": "icono-padel-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
  ]
 }
