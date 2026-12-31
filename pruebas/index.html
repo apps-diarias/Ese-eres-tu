@@ -94,9 +94,49 @@ try{
     /* pasar a un rival: se ve desde su lado y dos giros dejan el marcador igual */
     const cod=ev('codPartido(xs[0])'), gira=q=>ev(`(()=>{const r=decPartido(${JSON.stringify(cod)}),x=vistoPor(r.x,r.x.companero,r.para,${q});return [x.companero,x.rival1,x.rival2,x.sets]})()`);
     es('pareja',gira(0),['Yo','Bea','Cris',[[6,3],[6,4]]]);es('rival 1',gira(1),['Cris','Yo','Ana',[[3,6],[4,6]]]);es('rival 2',gira(2),['Bea','Yo','Ana',[[3,6],[4,6]]]);
+    /* marcador en marcha: se va con su partido, vuelve al deshacer y no revive al recargar */
+    const mc=()=>localStorage.getItem('padel.marc'), pm=(id,x='')=>`MC={p:"aab",c:{bola:"oro",fin:"stb",saca:1},n:["Ana","Bea","Cris"],x:"${x}",t0:Date.now(),t1:Date.now()};guardaMC();{const p={id:"${id}",fecha:hoy(),companero:"Ana",rival1:"Bea",rival2:"Cris",sets:[]};alDia(p);xs.push(p);guardar();tab="inicio";pintar()}`, enM=()=>/en marcha/i.test(d.querySelector('#vista').innerText);
+    ev(pm('mc1','mc1'));es('se ve en marcha',enM(),true);ev('formulario(xs.find(x=>x.id==="mc1"))');toca('dialog [data-a=borrar]');if(D().open)toca('dialog [data-a=borrar]');
+    es('borrar el partido quita el marcador',[ev('MC'),mc(),enM(),ev('xs.some(x=>x.id==="mc1")')],[null,'null',false,false]);toca('[data-a=deshacer]');es('deshacer lo devuelve',[ev('MC?.x'),ev('MC?.p'),enM()],['mc1','aab',true]);
+    ev('quitaSinJugar(xs.filter(x=>x.id==="mc1"))');es('quitar sin jugar también',[ev('MC'),mc()],[null,'null']);ev('finDes()');
+    ev(pm('mc2')+';quitaSinJugar(xs.filter(x=>x.id==="mc2"))');es('sin enlazar, mismo día y gente',ev('MC'),null);ev('finDes()');
+    ev(pm('mc3')+';xs.at(-1).rival1="Otra";quitaSinJugar(xs.filter(x=>x.id==="mc3"))');es('el de otra gente sigue',ev('MC?.p'),'aab');ev('finDes();MC=null;guardaMC()');
+    ev(pm('mc4','mc4')+';xs.at(-1).sets=[[6,3],[6,4]];guardar()');es('con resultado ya no está en marcha',ev('MC'),null);ev('xs=xs.filter(x=>x.id!=="mc4");guardar()');
+    {localStorage.setItem('padel.marc',JSON.stringify({p:'aab',c:{bola:'oro',fin:'stb',saca:1},n:['Ana','',''],x:'noexiste',t0:Date.now(),t1:Date.now()}));const m2=document.createElement('iframe');document.body.append(m2);await new Promise(r=>{m2.onload=r;m2.srcdoc=html.replace('<head>',`<head><base href="${new URL('../',location.href)}">`)});
+     es('al abrir, fuera el que apunta a un partido borrado',[m2.contentWindow.eval('MC'),mc(),/en marcha/i.test(m2.contentDocument.body.innerText)],[null,'null',false]);m2.remove()}
+    /* dictado: cada fallo se explica junto al botón, que queda listo */
+    ev('window.SpeechRecognition=function(){globalThis.rec=this;this.start=()=>{if(globalThis.revienta){const e=Error();e.name="NotAllowedError";throw e}this.onstart?.()};this.stop=()=>{globalThis.parado=1;this.onend?.()};this.abort=()=>{globalThis.cortado=(globalThis.cortado||0)+1}}');
+    ev('formEntreno()');const bt=()=>d.querySelector('dialog [data-a=dictar][data-k=e-notas]'), av=()=>d.getElementById('e-notas-v').textContent;
+    for(const c of ['not-allowed','permission-denied','service-not-allowed','audio-capture','no-speech','network','aborted','language-not-supported','raro']){bt().click();es('dictando',[bt().getAttribute('aria-pressed'),av()],['true','Escuchando…']);ev(`rec.onerror({error:"${c}"})`);es('dictado '+c,[bt().getAttribute('aria-pressed'),av().length>20,ev('oyendo'),d.getElementById('e-notas').disabled],['false',true,null,false])}
+    bt().click();ev('rec.onerror({error:"not-allowed"})');es('explica el permiso',/permiso.*ajustes/.test(av()),true);ev('revienta=true');bt().click();es('sin permiso al arrancar',[/permiso/.test(av()),ev('oyendo')],[true,null]);ev('revienta=false');
+    bt().click();ev('{const r=[{transcript:"hola"}];r.isFinal=true;rec.onresult({resultIndex:0,results:[r]})}');es('escribe lo dicho',d.getElementById('e-notas').value,'hola');bt().click();es('parar',[ev('parado'),ev('oyendo'),av()],[1,null,'']);
+    bt().click();ev('dlgIni=estadoDlg();cierra()');es('cerrar corta el micrófono',[ev('cortado'),ev('oyendo')],[1,null]);ev('formEntreno()');bt().click();ev('formEntreno()');es('cambiar de ventana también',[ev('cortado'),ev('oyendo')],[2,null]);
+    ev('cierra();window.SpeechRecognition=window.webkitSpeechRecognition=undefined;formEntreno()');es('sin dictado no hay botón y se avisa',[!!bt(),/no tiene dictado/.test(D().innerText)],[false,true]);ev('cierra()');
+    /* Competitivo y media de los rivales */
+    ev('formulario(null,true,"ya")');es('tipos',[...d.querySelectorAll('#f-comp option')].map(o=>o.textContent),['Amistoso','Competitivo','Liga','Torneo','FMP']);
+    const pone=(i,v)=>{const e=d.getElementById(i);e.value=v;e.dispatchEvent(new w.Event('input',{bubbles:true}))}, mr=()=>d.getElementById('f-nriv').value;
+    pone('f-nr1','3.5');es('un rival',mr(),'3.5');pone('f-nr2','4.25');es('dos rivales',mr(),'3.88');pone('f-nr1','');es('solo el segundo',mr(),'4.25');pone('f-nr2','');es('ninguno',mr(),'');pone('f-nr1','9');es('tope de la escala',mr(),'7');
+    pone('f-nr1','3.1');pone('f-nr2','3.2');es('redondeo',mr(),'3.15');pone('f-nriv','4');es('escribir la media vacía los dos',[d.getElementById('f-nr1').value,d.getElementById('f-nr2').value],['','']);pone('f-nr1','3');pone('f-nr2','4');
+    d.getElementById('f-comp').value='Competitivo';for(const [i,v] of Object.entries({'f-comp1':'Ana','f-r1':'Bea','f-r2':'Cris',s00:6,s01:3,s10:6,s11:4}))d.getElementById(i).value=v;ev('ed.id="co1";guardaForm();dlgIni=estadoDlg();cierra()');
+    es('se guarda',(x=>[x.comp,x.nRiv,x.nR1,x.nR2])(JSON.parse(localStorage.getItem('padel.partidos')).find(x=>x.id==='co1')),['Competitivo',3.5,3,4]);
+    ev('formulario(xs.find(x=>x.id==="co1"))');es('se edita',['f-comp','f-nr1','f-nr2','f-nriv'].map(i=>d.getElementById(i).value),['Competitivo','3','4','3.5']);ev('dlgIni=estadoDlg();cierra()');
+    es('partido de antes, sin los dos niveles',ev('nivR({nRiv:3.5}).join()+"|"+nivR({nRiv:4,nR1:3,nR2:4}).join()'),',|,');es('copia',ev('(x=>[x.comp,x.nR1,x.nR2])(limpiaPartido(xs.find(x=>x.id==="co1")))'),['Competitivo',3,4]);es('por QR',ev('decPartido(codPartido(xs.find(x=>x.id==="co1"))).x.comp'),'Competitivo');
+    ev('tab="stats";pintar()');es('sale en estadísticas',/Competitivo/.test(d.querySelector('#vista').textContent),true);ev('xs=xs.filter(x=>x.id!=="co1");guardar()');
+    /* gimnasio: filtros, rutina completa y copia */
+    await ev('cargaGy()');ev('gyV="lista";tab="gimnasio";pintar()');es('catálogo entero',ev('gyLista().length===GYM.length&&GYM.length'),160);
+    pone('gyt','isquios barra');es('buscar',ev('gyLista().length>2&&gyLista().every(e=>/isquios/i.test(textoGy(e)))'),true);pone('gyt','rotacion');es('sin tildes',ev('gyLista().length>3'),true);toca('[data-a=gytodo]');
+    toca('[data-a=gyq][data-k=goma]');es('por equipo',ev('gyLista().every(e=>e.q==="goma")&&gyLista().length===GYM.filter(e=>e.q==="goma").length'),true);toca('[data-a=gyfiltros]');toca('dialog [data-a=gyfil][data-k=g][data-v=trap]');es('cruce de filtros',ev('gyLista().every(e=>e.q==="goma"&&e.g==="trap")&&gyLista().length>0'),true);es('el botón lo dice',d.getElementById('gfv').textContent.startsWith('Ver '),true);ev('cierra()');toca('[data-a=gytodo]');
+    toca('#gylist [data-a=gymas]');es('añadir',ev('gyB.ej.length'),1);es('queda marcado',d.querySelector('#gylist [data-a=gymas]').getAttribute('aria-pressed'),'true');toca('#gybar button');pone('gyn','Lunes');{const k=d.querySelector('[data-gy=k]');k.value='42.5';k.dispatchEvent(new w.Event('input',{bubbles:true}))}
+    toca('[data-a=gyguardah]');es('rutina guardada',(r=>[r.length,r[0].nombre,r[0].ej[0].k])(JSON.parse(localStorage.getItem('padel.gym'))),[1,'Lunes',42.5]);toca('[data-a=gyserie]');es('serie y pausa',[ev('hechasGy()'),!!d.getElementById('gyd')],[1,true]);es('a medias guardado',JSON.parse(localStorage.getItem('padel.gymh')).ej[0].h,[0]);
+    ev('leeGym();pintar()');es('sigue al recargar',ev('hechasGy()'),1);toca('[data-a=gyacaba]');es('se apunta como gimnasio',[ev('ee.tipo'),ev('ee.contenido')],['gym','Lunes']);toca('[data-a=ponentreno]');es('entreno guardado y nada a medias',[ev('entrenos.at(-1).tipo'),ev('gyH'),ev('gyT'),ev('tab')],['gym',null,null,'fisico']);
+    ev('empiezaGy(gymR[0].id);vaGy("rutinas")');toca('[data-a=gyborra]');toca('[data-a=gyborra]');es('borrar la rutina se lleva lo que estaba a medias',[ev('gymR.length'),ev('gyH'),localStorage.getItem('padel.gymh')],[0,null,'null']);toca('[data-a=deshacer]');es('y se deshace',ev('[gymR.length,gyH?.nombre]'),[1,'Lunes']);
+    es('copia de rutinas',ev('JSON.stringify(limpiaGyms(JSON.parse(JSON.stringify(extraCopia().gym))))===JSON.stringify(gymR)'),true);es('muestras con ejercicios que existen',ev('GYT.flatMap(t=>t[2].map(x=>x[0])).filter(i=>!GYS[i])'),[]);
+    /* todos los dibujos se pintan en todos sus pasos y no se salen */
+    es('dibujos',ev(`(()=>{const c=document.createElement('div');c.style.cssText='position:absolute;width:200px';document.body.append(c);const mal=[];for(const e of GYM){const m=MUN['g-'+e.id];m.f.forEach((_,q)=>{c.innerHTML=munMini(e.id).replace(/data-q="\\d+"/,'data-q="'+q+'"');const s=c.firstChild;try{animaM();const t=s.innerHTML;if(/NaN|undefined/.test(t))mal.push(e.id+' '+q+' NaN');const h=s.querySelector('.m3'),x=+h.getAttribute('cx'),y=+h.getAttribute('cy');if(!(x>8&&x<192&&y>5&&y<156))mal.push(e.id+' '+q+' cabeza '+x+','+y)}catch(z){mal.push(e.id+' '+q+' '+z.message)}})}c.remove();return mal})()`),[]);
+    ev('gymR=[];guardaGym();gyH=null;guardaGyH();entrenos=[];guardaEntrenos()');
     /* todas las pantallas con los datos de ejemplo, en los dos modos */
     ev('localStorage.clear();xs=[];cfg={tema:"laser"};tab="inicio";pintar()');toca('[data-a=demo]');
-    for(const [rol,l] of [['jug',['inicio','partidos','diario','stats','progreso','fisico','entrenador','palas','gastos','grupos','ajustes']],['entr',['inicio','entrenador','clases','grupo','ajustes']]]){if(rol==='entr')ev('grV="demoh1"');ev(`ponRol('${rol}')`);for(const t of l){ev(`tab='${t}';pintar()`);es(`${rol} ${t} tiene título`,!!d.querySelector('#vista h1')?.innerText.trim(),true);es(`${rol} ${t} cabe a lo ancho`,d.documentElement.scrollWidth<=375,true);es(`${rol} ${t} sin huecos`,/undefined|NaN|\[object/.test(d.getElementById('vista').innerText),false)}}
+    for(const [rol,l] of [['jug',['inicio','partidos','diario','stats','progreso','fisico','gimnasio','entrenador','palas','gastos','grupos','ajustes']],['entr',['inicio','entrenador','clases','grupo','ajustes']]]){if(rol==='entr')ev('grV="demoh1"');ev(`ponRol('${rol}')`);for(const t of l){ev(`tab='${t}';pintar()`);es(`${rol} ${t} tiene título`,!!d.querySelector('#vista h1')?.innerText.trim(),true);es(`${rol} ${t} cabe a lo ancho`,d.documentElement.scrollWidth<=375,true);es(`${rol} ${t} sin huecos`,/undefined|NaN|\[object/.test(d.getElementById('vista').innerText),false)}}
     es('el ejemplo no guarda nada',localStorage.getItem('padel.partidos'),null);es('sin fallos en pantallas',fallos,[]);localStorage.clear();m.remove();
   }
   /* color: ninguna gama, por rara que sea, deja texto sin contraste AA */
@@ -134,10 +174,17 @@ try{
       if(m[3])c('bola fuera',dentro(m[4],m[5]));for(const g of m[7].matchAll(/([A-E]) ([\d.]+),([\d.]+)/g))c('movimiento de '+g[1],quien.includes(g[1])&&dentro(g[2],g[3]))}
     c('dibujo con rótulos',/"[^"]+"/.test(e.z||''));
   }
+  /* gimnasio: campos, vocabulario y largo de los textos */
+  const GJ=await (await fetch('../gimnasio.json')).json(), GG='pecho hombro tri espalda bi trap cuad isq glu adu gem core pot mov met'.split(' '), idg=new Set(), nog=new Set();
+  for(const e of GJ.ej){const c=(t,ok)=>{n++;if(!ok)mal.push(`gimnasio ${e.id}: ${t}`)};
+    c('id',/^[a-z0-9-]{3,40}$/.test(e.id)&&!idg.has(e.id));idg.add(e.id);c('nombre',txt(e.n)&&e.n.length<=45&&!nog.has(e.n.toLowerCase()));nog.add(e.n.toLowerCase());
+    c('grupo',GG.includes(e.g));c('equipo','corporal mancuernas barra polea maquina goma kettlebell balon agilidad'.split(' ').includes(e.q));c('patrón','eh ev th tv ro bi un ai es ar rt fl sa la mo ac ag'.split(' ').includes(e.p));c('nivel',[1,2,3].includes(e.v));
+    c('textos',[e.m,e.h,e.x].every(txt)&&e.h.length>=30&&e.h.length<=150&&e.x.length<=100);c('dibujo',e.f in GJ.fig||new RegExp(`^  ${e.f}:\\{`,'m').test(html))}
+  for(let i=0;i<GJ.ej.length;i++)for(let k=0;k<i;k++){n++;if(GJ.ej[i].h===GJ.ej[k].h)mal.push('misma explicación: '+GJ.ej[i].id)}
   /* ni títulos ni explicaciones casi calcados entre dos ejercicios */
   const pal=t=>new Set(t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>3)), W=L.map(e=>pal([e.o,...e.h].join(' ')));
   for(let i=0;i<L.length;i++)for(let k=i+1;k<L.length;k++){let j=0;for(const w of W[i])if(W[k].has(w))j++;n++;if(j/(W[i].size+W[k].size-j)>.4)mal.push(`ejercicios casi iguales: ${L[i].id} y ${L[k].id}`)}
   const cu=f=>L.filter(f).length, nin=e=>e.e.includes(4)||e.e.includes(8), ad=e=>e.e.includes(18);
-  document.getElementById('sal').textContent=`${mal.length?'FALLAN '+mal.length:'TODO BIEN'}\n${n} comprobaciones\n${L.length} ejercicios: ${cu(e=>nin(e)&&!ad(e))} solo niños, ${cu(e=>nin(e)&&ad(e))} para todos, ${cu(e=>!nin(e))} solo adultos y jóvenes\nPor nivel: ${[1,2,3,4].map(v=>v+'='+cu(e=>e.v.includes(v))).join(' ')}\n${mal.slice(0,60).join('\n')}`;
+  document.getElementById('sal').textContent=`${mal.length?'FALLAN '+mal.length:'TODO BIEN'}\n${n} comprobaciones\n${L.length} ejercicios: ${cu(e=>nin(e)&&!ad(e))} solo niños, ${cu(e=>nin(e)&&ad(e))} para todos, ${cu(e=>!nin(e))} solo adultos y jóvenes\nGimnasio: ${GJ.ej.length} (${GG.map(g=>g+' '+GJ.ej.filter(e=>e.g===g).length).join(', ')})\nPor nivel: ${[1,2,3,4].map(v=>v+'='+cu(e=>e.v.includes(v))).join(' ')}\n${mal.slice(0,60).join('\n')}`;
 }catch(e){document.getElementById('sal').textContent='FALLAN: '+e.stack}
 </script></html>
