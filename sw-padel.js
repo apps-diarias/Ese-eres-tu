@@ -1,4 +1,4 @@
-const C='padel-v40', ESPERA=3000;
+const C='padel-v41', ESPERA=3000;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll([new Request('./',{cache:'reload'}),'manifest-padel.json','icono-padel-192.png','icono-padel-512.png','icono-padel-mask.png','catalogo-palas.json','ejercicios-padel.json','gimnasio.json','fuente-titulos.woff2','fuente-500.woff2','fuente-600.woff2','fuente-800.woff2','privacidad.html'])));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('padel-')&&n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 /* Red primero, pero si tarda más de 3 s (mala cobertura en el club) se usa la copia guardada.

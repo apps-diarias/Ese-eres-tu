@@ -134,18 +134,18 @@ details:not(.des):not(.quien)>summary{list-style:none;display:flex;align-items:c
 .lis small,.des small,.caja>p.mut,.fila>p.mut{font-size:14px}
 /* en ordenador: dos columnas y ventanas centradas */
 @media(min-width:900px){
-main h3{break-after:avoid}main>.tl,#pmes>h3,main>h3{margin:4px 0 12px!important}main>.cbusca{column-span:all;margin-bottom:14px!important}main{max-width:1000px;display:block;columns:2;column-gap:20px}main>*{break-inside:avoid;margin-bottom:14px}main>button,main>.wbtn{display:block;width:100%}main>.fila,main>.sub,main>.rol,main>.seg,main>.lis,main>.enivs,main>.chips,main>.cmarcas{margin-bottom:14px}
+main h3{break-after:avoid}main>.tl,#pmes>h3,main>h3{margin:4px 0 12px!important}main>.cbusca{column-span:all;margin-bottom:14px!important}main{max-width:1000px;display:block;columns:2;column-gap:20px}main>*,main>.caja.des{break-inside:avoid;margin-bottom:14px}main>button,main>.wbtn{display:block;width:100%}main>.fila,main>.sub,main>.rol,main>.seg,main>.lis,main>.enivs,main>.chips,main>.cmarcas{margin-bottom:14px}
 main>header,main>.sub,main>.rol,main>.seg,main>.hero,main>.aviso,main>.cgrid,main>.gfi,main>#pmes,main>#pres,main>#elista,main>#gylist,main>.gytira,main>.gycue,main>.busq,main>.enivs,main>#clista,main>.gtira{column-span:all}.gytira{flex-wrap:wrap}#gylist .elist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}#gylist .caja .erow:nth-child(2){border-top-width:1px}
 .gfi,#pmes:not([hidden]){display:block;columns:2;column-gap:20px}.gfi>*,#pmes>*{break-inside:avoid;margin-bottom:14px}.gfi>button,#pmes>button{width:100%}.gfi>.ghero,.gfi>.pri{column-span:all}.cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.gtira{margin-inline:0;padding-inline:0}
 dialog{margin:auto;border-radius:26px;width:min(94vw,560px)}nav{border-radius:22px 22px 0 0;max-width:620px;margin:auto;border-inline:1px solid var(--linea);padding-inline:10px}}
 .vacio{text-align:center;padding:26px 18px}.vacio>.ic{width:46px;height:46px;stroke-width:1.8;color:var(--ink)}.vacio h2{margin:8px 0 6px}.vacio button{margin-top:12px;width:100%}.vacio .fila button{width:auto;flex:1;margin-top:8px}
 #toast>.ic{width:18px;height:18px;vertical-align:-4px;margin-right:7px;stroke-width:3}
-.temas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.temas button{padding:6px;font-size:12px}
+.temas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px}.temas>div{display:flex;gap:4px}.temas button:first-child{flex:1;min-width:0;padding:6px;font-size:13px}.temas .gear{flex:none;width:44px;height:auto;padding:0;border-color:transparent;background:none}
 .temas i{display:block;height:34px;border-radius:9px;margin-bottom:4px;border:1px solid rgba(128,128,128,.4)}
 input[type=color]{width:64px;height:44px;border:0;background:none;padding:0;flex:none;cursor:pointer}
 /* tus gamas: muestra, nombre y editar */
 .gamas{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px}.gamas li{display:flex;gap:8px}.gamas li>button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:7px 12px 7px 7px;text-align:left}.gamas span{min-width:0;overflow-wrap:anywhere;flex:1}
-.mues{flex:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;width:46px;height:46px;border-radius:11px;overflow:hidden;border:1px solid rgba(128,128,128,.45)}.mues i:first-child{grid-row:1/3}
+.gamas .mues{flex:none}.mues{flex:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;width:46px;height:46px;border-radius:11px;overflow:hidden;border:1px solid rgba(128,128,128,.45)}.mues i:first-child{grid-row:1/3}
 /* vista previa: la app en pequeño con los colores que se están probando */
 .gv{position:sticky;top:-18px;z-index:2;margin:0 -16px;padding:14px 16px;background:var(--bg);color:var(--ink);border-block:1px solid var(--linea)}.gv .hero{padding:12px 14px;border-radius:18px}.gv .hero .d{font-size:34px}.gv .bt{display:inline-block;padding:7px 13px;border-radius:12px;border:1.5px solid var(--linea);background:var(--card);font-weight:600;font-size:14px}.gv .hero .bt{background:var(--sobre);border-color:var(--sobre);color:var(--acc)}.gv .bt.on{background:var(--sec);border-color:var(--sec);color:var(--sobresec)}.gv .caja{margin-top:8px;padding:10px 12px;border-radius:16px}.gv p{margin:0}
 .gcol{display:flex;align-items:center;gap:10px;border-top:1px solid var(--linea);padding:8px 0;margin:0;color:var(--ink);font-size:16px}.gcol:first-of-type{border-top:0}.gcol span{flex:1;min-width:0}.gcol small{display:block;color:var(--mut);font-size:13px}label.gcol input[type=color]{display:block;width:56px;height:44px;margin:0;padding:3px;border:1.5px solid var(--campo);border-radius:12px;background:var(--card)}
@@ -238,6 +238,8 @@ header h1{min-width:0}
 .cab span,.marc span{min-width:0;overflow-wrap:anywhere}.cab .res{flex:none}.rk{list-style:none;margin:0;padding:0}.rk li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--linea);font-variant-numeric:tabular-nums}.rk span{overflow-wrap:anywhere}.rk small{display:block;color:var(--mut)}.rk li>b:last-child{font:800 25px Marca,system-ui}.rk .yo{background:color-mix(in srgb,var(--acc) 22%,var(--card));border-radius:12px;border-color:transparent}
 
 .wbtn{background:var(--tinte);border-color:color-mix(in srgb,var(--acc) 55%,var(--card));text-align:left;padding:16px;border-radius:20px}.wbtn b{display:block;font:800 25px/1.2 Marca,system-ui}
+.ogr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;border-top:1px solid var(--linea);margin-top:12px;padding-top:12px}.ogr i{display:block;height:8px;border-radius:8px;background:var(--linea);overflow:hidden;margin-top:6px}.ogr u{display:block;height:100%;background:var(--acc);border-radius:8px}.ogr p{margin:0}
+.opala{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--linea)}.opala:first-of-type{border:0}.opala>.erv{align-items:center;min-height:56px}.opala svg,.opala img{width:36px;height:54px;flex:none;object-fit:cover;border-radius:8px}
 .logros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;text-align:center}.logros div{display:flex;flex-direction:column;align-items:center;gap:2px}.logros b{font-size:12px;line-height:1.25}.logros .mut{font-size:12px;line-height:1.3}.logros .no b{color:var(--mut)}
 #wrap{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) 20px calc(16px + env(safe-area-inset-bottom,0px));background:var(--acc);color:var(--sobre);overflow:hidden}
 #wrap[hidden]{display:none}
@@ -350,12 +352,27 @@ function statsPala(p){
   /* manda la nota puesta en Palas; si no hay, la media de lo que se apuntaba en cada partido hasta la v28 */
   const lim=cfg.gripH||10;
   const deAntes=k=>{const v=a.filter(x=>x.sp?.[k]).map(x=>x.sp[k]);return v.length?media(v):null}, nota=k=>p.sp?.[k]||deAntes(k);
-  const desde=p.grip||p.desde||'', gripMin=a.filter(x=>x.fecha>=desde).reduce((t,x)=>t+(+x.min||MINDEF),0);
+  const desde=p.grip||p.desde||'', gripMin=a.filter(x=>x.fecha>=desde&&!p.gripX?.includes(x.id)).reduce((t,x)=>t+(+x.min||MINDEF),0);
   const golpe=k=>{const v=a.filter(x=>x.golpes?.[k]).map(x=>x.golpes[k]);return v.length?media(v):null};
   /* al doble del límite ya no se insiste: lo normal es que lo haya cambiado sin apuntarlo */
-  return{a,r,h:min/60,nota,deAntes,golpe,gripAv:gripMin/60>=2*lim?'viejo':gripMin/60>=lim?'toca':'',gripH:gripMin/60,mol:a.length?pct(a.filter(x=>x.dolor?.some(z=>ZONAS.includes(z))).length,a.length):null,jpc:r.jg+r.jp?pct(r.jg,r.jg+r.jp):null,
+  return{a,r,h:min/60,nota,deAntes,golpe,gripAv:cfg.gripOff?'':gripMin/60>=2*lim?'viejo':gripMin/60>=lim?'toca':'',gripH:gripMin/60,mol:a.length?pct(a.filter(x=>x.dolor?.some(z=>ZONAS.includes(z))).length,a.length):null,jpc:r.jg+r.jp?pct(r.jg,r.jg+r.jp):null,
     coste:p.precio&&min?p.precio/(min/60):null,dias:p.desde?Math.max(0,Math.round((fecha(hoy())-fecha(p.desde))/864e5)):null};
 }
+/* cómo la llevas montada, golpes y cómo cambian tus notas: todo opcional, una pala de antes no tiene nada de esto */
+const MONTA={prot:'Protector',plomo:'Plomo',base:'Grip de base cambiado'};
+const setupP=p=>[+p.real&&`${+p.real} g en mano`,+p.og&&`${+p.og} ${+p.og===1?'overgrip':'overgrips'}`,...Object.keys(MONTA).filter(k=>p.monta?.includes(k)).map(k=>MONTA[k].toLowerCase())].filter(Boolean);
+/* de la copia de seguridad: lo opcional que no tenga sentido se quita, el resto de la pala no se toca */
+function limpiaPala(p){
+  const q={...p}, si=(k,v)=>{if(v===undefined)delete q[k];else q[k]=v};
+  si('real',+p.real>=300&&+p.real<=450?+p.real:undefined);si('og',[1,2,3].includes(+p.og)?+p.og:undefined);si('monta',strs(p.monta,3).filter(k=>Object.hasOwn(MONTA,k)));if(!q.monta.length)delete q.monta;
+  si('rota',esFecha(p.rota)?p.rota:undefined);si('grip',esFecha(p.grip)?p.grip:'');si('gripX',Array.isArray(p.gripX)?p.gripX.filter(idOk).slice(0,20):undefined);
+  si('spF',esFecha(p.spF)?p.spF:undefined);const h=(Array.isArray(p.spH)?p.spH:[]).filter(x=>x&&(x.f===''||esFecha(x.f))).map(x=>({f:x.f,sp:notas15(x.sp,SENSA)})).slice(-12);si('spH',h.length?h:undefined);return q;
+}
+/* de la primera vez que la puntuaste a ahora */
+const cambioP=p=>{const h=p.spH||[];return Object.keys(SENSA).map(k=>{const v=h.find(x=>x.sp?.[k]);return v&&p.sp?.[k]&&p.sp[k]!==v.sp[k]?{k,de:v.sp[k],a:p.sp[k],f:v.f}:null}).filter(Boolean)};
+const haceD=f=>{const d=Math.round((fecha(hoy())-fecha(f))/864e5);return d<=0?'hoy':d===1?'ayer':d<14?`hace ${d} días`:d<60?`hace ${Math.round(d/7)} semanas`:d<365?`hace ${Math.round(d/30.4)} meses`:`hace más de un año`};
+/* con menos de 5 partidos decididos un porcentaje engaña: se dan ganados y perdidos */
+const MINP=5, balanceP=r=>!r.d?['–','sin resultados']:r.d<MINP?[`${r.g}-${r.d-r.g}`,'ganados-perdidos']:[r.pc+' %',`${r.g} de ${r.d} ganados`];
 /* fotos en IndexedDB (no caben en localStorage) */
 let dbp;const mem=new Map();
 function db(){return dbp||(dbp=new Promise((ok,ko)=>{const r=indexedDB.open('padel',1);r.onupgradeneeded=()=>r.result.createObjectStore('fotos');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)}))}
@@ -523,7 +540,7 @@ function ponRol(k){cfg.rol=k;if(k==='entr')cfg.entr=true;pon('padel.cfg',cfg);ef
 const SITIO={stats:'stats',progreso:'stats',entrenador:'entrenador',fisico:'entrenador',gimnasio:'entrenador',partidos:'partidos',diario:'partidos',torneo:'partidos'};
 const sitio=(t,l,extra='')=>`<header><h1>${t}</h1>${extra}</header><div class="sub" role="group" aria-label="${t}">${l.map(([k,n])=>`<button data-a="tab" data-k="${k}" ${tab===k?'aria-current="true"':''}>${n}</button>`).join('')}</div>`;
 /* la misma que en sw-padel.js: lo comprueban las pruebas */
-const VER=40;
+const VER=41;
 const cabPartidos=()=>sitio('Partidos',[['partidos','Calendario'],['diario','Diario']],'<button data-a="marcador">Marcador</button>');
 const cabJuego=()=>sitio('Tu juego',[['stats','Estadísticas'],['progreso','Progreso']]), cabEntrena=x=>sitio('Entrenar',[['entrenador','Ejercicios'],['fisico','Físico']],x);
 /* bienvenida: el nombre y, debajo, cómo va el mes en una frase */
@@ -628,34 +645,57 @@ function cajaFoco(){const g=golpeFlojo(), j=jugados(), pun=j.filter(x=>Object.ke
   /* a quien empieza: qué gana apuntando y cuánto le falta */
   if(!g&&j.length&&pun<3)return `<section class="caja"><h2 style="margin-bottom:4px">¿Qué golpe te conviene entrenar?</h2><p>Puntúa tus golpes en 3 partidos y aquí verás tu nota más baja, con ejercicios para mejorarla.</p>${barra('Puntuados',pun,pun+' de 3',3)}${Object.keys(u.golpes||{}).length>1?'':`<button data-a="puntuar" data-id="${u.id}" style="width:100%;margin-top:6px">Puntuar mi último partido</button>`}<button class="enl" data-a="felige" style="margin-top:6px">Prefiero elegir yo un golpe</button></section>`;
   return g?`<section class="caja"><h2 style="margin-bottom:4px">Tu nota más baja: ${g.n.toLowerCase()}</h2><p>Te pones un ${nota1(g.m)} de 5 en tus últimos ${g.c} partidos puntuados.</p><div class="dos" style="margin-top:8px"><button data-a="felige">Elegir otro</button><button data-a="fpon" data-k="${g.k}" class="pri">Que sea mi foco</button></div></section>`:''}
+/* Palas: arriba, la que usas y lo que se toca a menudo. El resto, en filas y desplegables */
+let cmpP=[];
+const usadasP=()=>palas.map(p=>({p,s:statsPala(p)})).filter(o=>o.s.r.n).sort((x,y)=>(y.p.id===cfg.pala)-(x.p.id===cfg.pala)||y.s.a.at(-1).fecha.localeCompare(x.s.a.at(-1).fecha));
+const paresP=()=>{const l=usadasP().map(o=>o.p.id), v=cmpP.filter(i=>l.includes(i));return v.length===2?v:l.slice(0,2)};
+const fichaP=p=>[p.forma,p.peso&&p.peso+' g',p.balance&&'balance '+p.balance.toLowerCase(),p.goma&&'goma '+p.goma.toLowerCase()].filter(Boolean).map(esc).join(' · ');
+const avisosP=p=>{const c=cambioP(p).filter(x=>x.de-x.a>=1);return (p.rota?`<p class="mut"><b>Con grieta o golpe</b> desde el ${larga(p.rota)}</p>`:'')+(c.length?`<p class="mut">${c.slice(0,2).map(x=>`<b>${SENSA[x.k]}</b>: le ponías un ${x.de} y ahora un ${x.a}`).join('. ')}.</p>`:'')};
+function filaGrip(p,s){
+  if(cfg.gripOff)return '';const lim=cfg.gripH||10, h=num(s.gripH)+' h';
+  return `<div class="ogr"><div><p>${s.gripAv==='viejo'?`<b>Overgrip: más de ${2*lim} h</b>`:s.gripAv?`<b>Toca overgrip nuevo</b> <span style="white-space:nowrap">(${h})</span>`:`Overgrip · ${h} de ${lim}`}</p>${s.gripAv==='viejo'?'<button class="enl" data-a="gripoff">No quiero llevar esta cuenta</button>':`<i aria-hidden="true"><u style="width:${Math.min(100,s.gripH/lim*100)}%"></u></i>`}</div><button data-a="grip" data-id="${p.id}">Cambiado hoy</button></div>`;
+}
+function tarjetaP(p){
+  const s=statsPala(p), [v,vs]=balanceP(s.r), u=s.a.at(-1), n=Object.keys(SENSA).map(s.nota).filter(Boolean), st=setupP(p);
+  return `<section class="caja"><div class="pala">${imgPala(p)}<div><span class="tag">En uso</span><h2>${esc(nombrePala(p))}</h2><p class="mut">${fichaP(p)}</p>${st.length?`<p class="mut">Montada: ${st.join(', ')}</p>`:''}</div><button class="gear" data-a="palaed" data-id="${p.id}" aria-label="Editar ${esc(nombrePala(p))}">${ico('lapiz')}</button></div>
+  ${s.a.length?`<div class="kpis" style="margin-top:10px"><div><b>${v}</b><span class="mut">${vs}</span></div><div><b>${num(s.h)}</b><span class="mut">horas en ${s.a.length} ${s.a.length===1?'partido':'partidos'}</span></div><div><b>${n.length?nota1(media(n)):'–'}</b><span class="mut">${n.length?'tu nota, de 5':'sin puntuar'}</span></div></div><p class="mut" style="margin-top:8px">Último partido con ella: ${haceD(u.fecha)}.</p>`:'<p style="margin-top:10px">Tus próximos partidos irán con ella. Aquí verás victorias, horas y cómo la notas.</p>'}
+  ${avisosP(p)}${filaGrip(p,s)}<div class="acciones"><button data-a="verpala" data-id="${p.id}">Ver a fondo</button><button data-a="palasens" data-id="${p.id}">${n.length?'Cambiar notas':'Puntuarla'}</button></div></section>`;
+}
+function filaP(p){
+  const s=statsPala(p), u=s.a.at(-1), [v]=balanceP(s.r);
+  return `<div class="opala"><button class="erv" data-a="verpala" data-id="${p.id}">${imgPala(p)}<span><b>${esc(nombrePala(p))}</b><span class="mut">${u?`${s.r.d?(s.r.d<MINP?`${v} en partidos`:`${v} de victorias`)+' · ':''}${haceD(u.fecha)}`:'Sin partidos'}</span>${p.rota?'<span class="mut">Con grieta o golpe</span>':''}</span></button><button data-a="usar" data-id="${p.id}" aria-label="Usar ${esc(nombrePala(p))}">Usar</button></div>`;
+}
+function comparaP(){
+  const l=usadasP();if(l.length<2)return '';const ids=paresP(), c=ids.map(i=>l.find(o=>o.p.id===i));
+  const fila=(t,f,fmt,mejor=1)=>{const v=c.map(o=>f(o.s));if(v.every(x=>x===null))return '';const ok=v.filter(x=>x!==null),top=mejor>0?Math.max(...ok):Math.min(...ok);return `<tr><td>${t}</td>${v.map(x=>`<td class="${mejor&&x!==null&&ok.length>1&&x===top&&new Set(ok).size>1?'top':''}">${x===null?'–':fmt(x)}</td>`).join('')}</tr>`};
+  const n1=x=>num(x), pc=x=>x+' %';
+  return plega('pcomp','Comparar dos palas',c.map(o=>esc(o.p.modelo||o.p.marca)).join(' y '),`${l.length>2?`<div class="chips" role="group" aria-label="Palas que comparas" style="margin-bottom:10px">${l.map(o=>`<button data-a="pcmp" data-k="${o.p.id}" aria-pressed="${ids.includes(o.p.id)}">${esc(o.p.modelo||o.p.marca)}</button>`).join('')}</div>`:''}
+  <div class="tabla"><table><tr><th></th>${c.map(o=>`<th>${esc(o.p.modelo||o.p.marca)}</th>`).join('')}</tr>
+  ${fila('Partidos',s=>s.r.n,n1,0)}${c.every(o=>o.s.r.d>=MINP)?`${fila('Victorias',s=>s.r.pc,pc)}<tr><td>Margen de error</td>${c.map(o=>`<td>${ic95(o.s.r.g,o.s.r.d)}</td>`).join('')}</tr>${fila('Juegos ganados',s=>s.jpc,pc)}`:`<tr><td>Ganados y perdidos</td>${c.map(o=>`<td>${o.s.r.d?`${o.s.r.g}-${o.s.r.d-o.s.r.g}`:'–'}</td>`).join('')}</tr>`}
+  ${Object.entries(SENSA).map(([k,t])=>fila(t,s=>s.nota(k),nota1)).join('')}${['remate','bandeja','vibora','volea','globo','pared'].map(k=>fila(GOLPES[k],s=>s.golpe(k),nota1)).join('')}${fila('Con molestias de brazo',s=>s.mol,pc,-1)}${fila('Coste por hora',s=>s.coste,eur,-1)}</table></div>
+  <div class="iw"><p class="mut" style="flex:1">${c.every(o=>o.s.r.d>=MINP)?'Compañero, rivales y tu forma también cambian. Si los márgenes de error se pisan, no puedes decir que sea por la pala.':`Con menos de ${MINP} partidos en alguna de las dos, el porcentaje de victorias engaña y no sale.`}</p>${inf('ic')}</div>`);
+}
 function vPalas(){
-  const orden2=[...palas].sort((a,b)=>(b.id===cfg.pala)-(a.id===cfg.pala)||a.retirada-b.retirada);
-  let h=`<header><div class="fila"><button class="gear" data-a="tab" data-k="inicio" aria-label="Volver">${ico('atras')}</button><h1>Palas</h1></div><button class="pri" data-a="palanueva">Añadir</button></header>`;
+  let h=`<header><div class="fila"><button class="gear" data-a="tab" data-k="inicio" aria-label="Volver">${ico('atras')}</button><h1>Palas</h1></div><button ${palas.length?'':'class="pri"'} data-a="palanueva">Añadir</button></header>`;
   if(!palas.length)return h+`<section class="caja vacio">${ico('palas')}<h2>Empieza añadiendo tu pala</h2><p>Los partidos nuevos irán con ella y verás con cuál juegas mejor, cuánto te cuesta por hora y cuándo cambiar el overgrip.</p><button class="pri" data-a="palanueva">Añadir mi pala</button></section>`;
-  h+=orden2.map(p=>{const s=statsPala(p);
-    return `<section class="caja"><div class="pala">${imgPala(p)}<div>${p.id===cfg.pala?'<span class="tag">En uso</span>':p.retirada?'<span class="mut">Retirada</span>':''}<h2>${esc(nombrePala(p))}</h2><p class="mut">${[p.forma,p.peso&&p.peso+' g',p.balance&&'balance '+p.balance.toLowerCase(),p.goma&&'goma '+p.goma.toLowerCase()].filter(Boolean).map(esc).join(' · ')}</p><p class="mut">${s.gripAv==='viejo'?'¿Ya cambiaste el overgrip? Toca «Overgrip nuevo» y vuelvo a contar.':`Overgrip: ${num(s.gripH)} h${s.gripAv?' · toca cambiarlo':''}`}</p></div><button class="gear" data-a="palaed" data-id="${p.id}" aria-label="Editar ${esc(nombrePala(p))}">${ico('lapiz')}</button></div>
-    <div class="kpis" style="margin-top:10px"><div><b>${s.r.d?s.r.pc+' %':'–'}</b><span class="mut">${s.r.g} de ${s.r.d}</span></div><div><b>${num(s.h)}</b><span class="mut">horas</span></div><div><b>${s.coste!==null?eur(s.coste):'–'}</b><span class="mut">por hora</span></div></div>
-    <div class="acciones">${p.id!==cfg.pala?`<button class="pri" data-a="usar" data-id="${p.id}">Usar esta</button>`:''}<button data-a="verpala" data-id="${p.id}">Análisis</button><button data-a="palasens" data-id="${p.id}">Sensaciones</button><button data-a="grip" data-id="${p.id}">Overgrip nuevo</button><button data-a="parecidas" data-id="${p.id}">Parecidas</button></div></section>`}).join('');
-  const c=palas.map(p=>({p,s:statsPala(p)})).filter(o=>o.s.r.n);
-  if(c.length>1){
-    const fila=(t,f,fmt,mejor=1)=>{const v=c.map(o=>f(o.s));if(v.every(x=>x===null))return '';const ok=v.filter(x=>x!==null),top=mejor>0?Math.max(...ok):Math.min(...ok);return `<tr><td>${t}</td>${v.map(x=>`<td class="${x!==null&&ok.length>1&&x===top&&new Set(ok).size>1?'top':''}">${x===null?'–':fmt(x)}</td>`).join('')}</tr>`};
-    const n1=x=>num(x), pc=x=>x+' %';
-    h+=`<section class="caja"><div class="iw"><h2>Comparador</h2>${inf('ic')}</div><div class="tabla"><table><tr><th></th>${c.map(o=>`<th>${esc(o.p.modelo||o.p.marca)}</th>`).join('')}</tr>
-    ${fila('Partidos',s=>s.r.n,n1,1)}${fila('Victorias',s=>s.r.pc,pc)}<tr><td>Margen de error</td>${c.map(o=>`<td>${ic95(o.s.r.g,o.s.r.d)}</td>`).join('')}</tr>${fila('Juegos ganados',s=>s.jpc,pc)}
-    ${Object.entries(SENSA).map(([k,t])=>fila(t,s=>s.nota(k),nota1)).join('')}${['remate','bandeja','vibora','volea','globo','pared'].map(k=>fila(GOLPES[k],s=>s.golpe(k),nota1)).join('')}${fila('Con molestias de brazo',s=>s.mol,pc,-1)}${fila('Coste por hora',s=>s.coste,eur,-1)}</table></div>
-    <p class="mut">Comparación observacional: compañero, rivales, sede y tu estado de forma también cambian. Si los márgenes de error se pisan, no puedes decir que la diferencia sea por la pala.</p></section>`;
-  }
-  return h+`<section class="caja"><label style="margin:0">Avisar del overgrip cada (horas de juego)<input id="griph" type="number" inputmode="numeric" min="2" max="60" value="${cfg.gripH||10}"></label><p class="mut">Umbral tuyo, ajústalo según sudoración y tacto. Los partidos sin duración cuentan 75 min.</p></section>`;
+  const act=palaDe(cfg.pala), ot=palas.filter(p=>p!==act&&!p.retirada), re=palas.filter(p=>p!==act&&p.retirada);
+  h+=act?tarjetaP(act):`<section class="caja"><h2>¿Con cuál juegas ahora?</h2><p>${ot.length?'Toca «Usar» en la tuya y los partidos nuevos irán con ella.':'Las tienes todas retiradas. Añade la nueva o vuelve a usar una.'}</p></section>`;
+  if(ot.length)h+=`<section class="caja"><h2>${act?'Tus otras palas':'Tus palas'}</h2>${ot.map(filaP).join('')}</section>`;
+  h+=comparaP();
+  if(re.length)h+=plega('pret','Retiradas',nPalas(re.length),re.map(filaP).join(''));
+  return h+plega('pgrip','Aviso de overgrip',cfg.gripOff?'Apagado':`Cada ${num(cfg.gripH||10)} horas de juego`,`${cfg.gripOff?'':`<label style="margin:0">Avisar cada (horas de juego)<input id="griph" type="number" inputmode="numeric" min="2" max="60" value="${cfg.gripH||10}"></label><p class="mut">Ajústalo a lo que sudas y al tacto que te gusta. Los partidos sin duración cuentan ${MINDEF} min.</p>`}<button data-a="gripoff" style="width:100%;margin-top:8px">${cfg.gripOff?'Volver a contar':'No llevar la cuenta'}</button>`);
 }
 function verPala(id){
-  const p=palaDe(id), s=statsPala(p);
+  const p=palaDe(id);if(!p)return;const s=statsPala(p), st=setupP(p), cm=cambioP(p);
   const sens=Object.entries(SENSA).map(([k,t])=>{const v=s.nota(k);return v?barra(t,v,nota1(v)+'/5',5):''}).join('');
   const ini=s.a.slice(0,5), resto=s.a.slice(5), med=(l,k)=>{const v=l.filter(x=>x.sp?.[k]).map(x=>x.sp[k]);return v.length?nota1(media(v)):'–'};
-  abre(`<h2>${esc(nombrePala(p))}</h2><p class="mut">${[p.desde&&'Estrenada el '+larga(p.desde),s.dias!==null&&s.dias+(s.dias===1?' día':' días'),p.precio&&eur(+p.precio)].filter(Boolean).join(' · ')}</p>${p.notas?`<p style="white-space:pre-wrap">${esc(p.notas)}</p>`:''}
-  ${s.r.n?`<div class="kpis"><div><b>${s.r.sg}-${s.r.sp}</b><span class="mut">sets</span></div><div><b>${s.jpc===null?'–':s.jpc+' %'}</b><span class="mut">juegos</span></div><div><b>${s.mol} %</b><span class="mut">con molestias de brazo</span></div></div>`:'<p>Todavía no hay partidos con resultado con esta pala.</p>'}
+  abre(`<h2>${esc(nombrePala(p))}</h2><p class="mut">${[p.desde&&'Estrenada el '+larga(p.desde),s.dias!==null&&s.dias+(s.dias===1?' día':' días'),p.precio&&eur(+p.precio)].filter(Boolean).join(' · ')}</p>${st.length?`<p><b>Montada:</b> ${st.join(', ')}</p>`:''}${p.rota?`<p><b>Con grieta o golpe</b> desde el ${larga(p.rota)}.</p>`:''}${p.notas?`<p style="white-space:pre-wrap">${esc(p.notas)}</p>`:''}
+  ${s.r.n?`<div class="kpis"><div><b>${s.r.sg}-${s.r.sp}</b><span class="mut">sets</span></div><div><b>${s.jpc===null?'–':s.jpc+' %'}</b><span class="mut">juegos</span></div><div><b>${s.mol} %</b><span class="mut">con molestias de brazo</span></div></div><p>${num(s.h)} horas en pista${s.coste!==null?`. Te sale a ${eur(s.coste)} la hora`:''}.</p>`:'<p>Todavía no hay partidos con resultado con esta pala.</p>'}
   ${sens?'<h3>Cómo la notas</h3>'+sens:''}
-  ${resto.length?`<h3>Adaptación</h3><div class="tabla"><table><tr><th></th><th>5 primeros</th><th>Después</th></tr><tr><td>Victorias</td><td>${resumen(ini).pc} %</td><td>${resumen(resto).pc} %</td></tr>${Object.entries(SENSA).filter(([k])=>s.deAntes(k)).map(([k,t])=>`<tr><td>${t}</td><td>${med(ini,k)}</td><td>${med(resto,k)}</td></tr>`).join('')}</table></div>`:''}
+  ${cm.length?`<h3>Cómo ha cambiado</h3>${cm.map(x=>`<p>${SENSA[x.k]}: de ${x.de} a <b>${x.a}</b>${x.f?` <span class="mut">desde el ${larga(x.f)}</span>`:''}</p>`).join('')}<p class="mut">Son tus notas. También cambian con el frío, las bolas y tu forma.</p>`:''}
+  ${resto.length>=MINP?`<h3>Adaptación</h3><div class="tabla"><table><tr><th></th><th>5 primeros</th><th>Después</th></tr><tr><td>Victorias</td><td>${resumen(ini).pc} %</td><td>${resumen(resto).pc} %</td></tr>${Object.entries(SENSA).filter(([k])=>s.deAntes(k)).map(([k,t])=>`<tr><td>${t}</td><td>${med(ini,k)}</td><td>${med(resto,k)}</td></tr>`).join('')}</table></div>`:''}
   ${s.mol?`<p>Molestias: ${ZONAS.map(z=>[z,s.a.filter(x=>x.dolor?.includes(z)).length]).filter(z=>z[1]).map(z=>z[0]+' '+z[1]).join(' · ')}. Si persisten, consulta a un fisio o médico; el registro no identifica la causa.</p>`:''}
+  <div class="acciones">${p.id!==cfg.pala?`<button data-a="usar" data-id="${p.id}">Usar esta</button>`:''}<button data-a="palasens" data-id="${p.id}">${sens?'Cambiar notas':'Puntuarla'}</button><button data-a="palaed" data-id="${p.id}">Editar</button>${cfg.gripOff||p.id===cfg.pala?'':`<button data-a="grip" data-id="${p.id}">Overgrip nuevo</button>`}<button data-a="parecidas" data-id="${p.id}">Buscar parecidas</button></div>
   <div class="pie"><button class="pri" data-a="cancelar">Cerrar</button></div>`);
 }
 let pe=null;
@@ -675,7 +715,12 @@ function formPala(p,pre){
   <div class="dos">${campo('p-desde','Estreno',pe.desde,'type="date"')}${campo('p-precio','Precio (€)',pe.precio,'type="number" inputmode="decimal" min="0"')}</div>
   <label>Color<input type="color" id="p-color" value="${colorOk(pe.color)}"></label>
   <div class="fila" style="margin-top:10px"><button data-a="foto">Foto de la pala</button><div class="pala" id="p-vista" style="grid-template-columns:64px">${pe.foto?imgPala(pe):''}</div></div>
-  <label>Notas<textarea id="p-notas" rows="2" maxlength="300" placeholder="Protector, lastre, cordón…">${esc(pe.notas)}</textarea></label>
+  <details ${setupP(pe).length||pe.rota?'open':''}><summary>Cómo la llevas</summary><p class="mut">Todo opcional. Para volver a montarla igual o comparar con la siguiente.</p>
+  ${campo('p-real','Peso real, ya montada (g)',pe.real??'','type="number" inputmode="numeric" min="300" max="450"')}
+  <h3>Overgrips puestos</h3><div class="chips" role="group" aria-label="Overgrips puestos">${[1,2,3].map(v=>`<button type="button" data-a="pog" data-k="${v}" aria-pressed="${+pe.og===v}">${v}</button>`).join('')}</div>
+  <h3>Lleva</h3><div class="chips" role="group" aria-label="Lleva">${Object.entries(MONTA).map(([k,t])=>`<button type="button" data-a="pmonta" data-k="${k}" aria-pressed="${!!pe.monta?.includes(k)}">${t}</button>`).join('')}</div>
+  <label class="check" style="color:var(--ink)"><input type="checkbox" id="p-rota" style="width:22px" ${pe.rota?'checked':''}><span>Tiene una grieta o un golpe serio${pe.rota?` <small class="mut">desde el ${larga(pe.rota)}</small>`:''}</span></label></details>
+  <label>Notas<textarea id="p-notas" rows="2" maxlength="300" placeholder="Tensa con frío, dónde pusiste el plomo…">${esc(pe.notas)}</textarea></label>
   ${sin?`<label class="check" style="color:var(--ink)"><input type="checkbox" id="p-asignar" style="width:22px"><span>Asignarle los partidos sin pala desde el estreno</span></label>`:''}
   ${p?`<label class="check" style="color:var(--ink)"><input type="checkbox" id="p-ret" style="width:22px" ${pe.retirada?'checked':''}><span>Retirada</span></label>`:''}
   <div class="pie">${p?'<button class="izq" data-a="borrapala">Borrar</button>':''}<button data-a="cancelar">Cancelar</button><button class="pri" data-a="ponpala">Guardar</button></div>`);
@@ -684,6 +729,8 @@ function guardaPala(){
   const v=id=>$(id).value.trim();
   if(!v('p-marca')&&!v('p-modelo'))return falla(['p-marca','p-modelo'],'Pon la marca o el modelo.');
   Object.assign(pe,{marca:v('p-marca'),modelo:v('p-modelo'),forma:v('p-forma'),peso:v('p-peso')===''?'':+v('p-peso'),balance:v('p-balance'),goma:v('p-goma'),desde:v('p-desde'),precio:v('p-precio')===''?'':Math.max(0,+v('p-precio')),color:v('p-color'),notas:v('p-notas'),retirada:!!$('p-ret')?.checked});
+  const pr=+v('p-real');if(pr&&!(pr>=300&&pr<=450))return falla('p-real','El peso va de 300 a 450 gramos.');if(pr)pe.real=pr;else delete pe.real;
+  if($('p-rota').checked)pe.rota=pe.rota||hoy();else delete pe.rota;
   const i=palas.findIndex(p=>p.id===pe.id), nueva=i<0;if(nueva)palas.push(pe);else palas[i]=pe;
   if($('p-asignar')?.checked){xs.forEach(x=>{if(!x.pala&&x.fecha>=pe.desde)x.pala=pe.id});guardar()}
   if(pe.retirada&&cfg.pala===pe.id)cfg.pala='';else if(nueva&&!pe.retirada)cfg.pala=pe.id;
@@ -1072,14 +1119,14 @@ function limpiaCfg(c){const o={};if(!c||typeof c!=='object')return o;
   if(Object.hasOwn(TEMAS,c.tema))o.tema=c.tema;if(idOk(c.gama))o.gama=c.gama;for(const k of ['acc','bg'])if(/^#[0-9a-f]{6}$/i.test(c[k]))o[k]=c[k];
   if(Array.isArray(c.metas))o.metas=c.metas.filter(m=>Object.hasOwn(METAS,m));for(const k of ['mas','entr','hola'])if(typeof c[k]==='boolean')o[k]=c[k];if(c.rol==='entr'||c.rol==='jug')o.rol=c.rol;
   if(typeof c.nombre==='string')o.nombre=c.nombre.slice(0,20);if(typeof c.well==='boolean')o.well=c.well;if(idOk(c.pala))o.pala=c.pala;if(['Drive','Revés'].includes(c.lado))o.lado=c.lado;
-  if(['principiante','intermedio','avanzado','pro'].includes(c.nivCal))o.nivCal=c.nivCal;if(Object.hasOwn(ANOS,c.anos))o.anos=c.anos;if(+c.gripH>=2&&+c.gripH<=60)o.gripH=+c.gripH;if(hay(c.nivelIni)&&+c.nivelIni>=0&&+c.nivelIni<=7)o.nivelIni=+c.nivelIni;return o}
+  if(['principiante','intermedio','avanzado','pro'].includes(c.nivCal))o.nivCal=c.nivCal;if(Object.hasOwn(ANOS,c.anos))o.anos=c.anos;if(c.gripOff===true)o.gripOff=true;if(+c.gripH>=2&&+c.gripH<=60)o.gripH=+c.gripH;if(hay(c.nivelIni)&&+c.nivelIni>=0&&+c.nivelIni<=7)o.nivelIni=+c.nivelIni;return o}
 function limpiaRetos(r){return{metas:Object.fromEntries(Object.keys(RETOS).filter(k=>Number.isFinite(r.metas?.[k])).map(k=>[k,Math.max(0,Math.round(r.metas[k]))])),
   propios:(r.propios||[]).map(t=>({id:t.id,mes:/^\d{4}-\d\d$/.test(t.mes)?t.mes:hoy().slice(0,7),t:txt(t.t,40)||'Reto',meta:t.meta,val:t.val}))}}
 /* al restaurar manda lo que ya hay en el móvil: de la copia solo entra lo que falta */
 const suma=(mios,suyos,k='id')=>{const m=new Map(mios.map(x=>[x[k],x]));suyos.forEach(x=>{if(!m.has(x[k]))m.set(x[k],x)});return [...m.values()]};
 $('copia').onchange=async ev=>{
   try{const d=JSON.parse(await ev.target.files[0].text());if(d.app!=='padel'||!Array.isArray(d.partidos)||!d.partidos.every(x=>idOk(x.id)&&/^\d{4}-\d\d-\d\d$/.test(x.fecha)&&Array.isArray(x.fotos)&&x.fotos.every(idOk)&&(!x.pala||idOk(x.pala)))||!(d.palas||[]).every(p=>idOk(p.id)&&(!p.foto||idOk(p.foto))&&(!p.desde||/^\d{4}-\d\d-\d\d$/.test(p.desde)))||!(d.gastos||[]).every(g=>idOk(g.id)&&/^\d{4}-\d\d-\d\d$/.test(g.fecha)&&Number.isFinite(g.importe))||!(d.retos?.propios||[]).every(t=>idOk(t.id)&&Number.isFinite(t.meta)&&Number.isFinite(t.val)))throw 0;
-    const virgen=!xs.length&&!palas.length&&!entrenos.length, antes=xs.length, nx=suma(xs,d.partidos.map(limpiaPartido)), np=suma(palas,(d.palas||[]).map(p=>({...p,sp:notas15(p.sp,SENSA)}))), usadas=new Set([...nx.flatMap(x=>x.fotos),...np.map(p=>p.foto)]);
+    const virgen=!xs.length&&!palas.length&&!entrenos.length, antes=xs.length, nx=suma(xs,d.partidos.map(limpiaPartido)), np=suma(palas,(d.palas||[]).map(p=>limpiaPala({...p,sp:notas15(p.sp,SENSA)}))), usadas=new Set([...nx.flatMap(x=>x.fotos),...np.map(p=>p.foto)]);
     for(const [k,u] of Object.entries(d.fotos||{}))if(idOk(k)&&usadas.has(k)&&String(u).startsWith('data:image/'))await ponFoto(k,u);
     xs=nx;palas=np;guardaPalas();gastos=suma(gastos,d.gastos||[]);guardaGastos();importaFase3(d);importaEntr(d);importaExtra(d);if(Array.isArray(d.deseos)){deseos=[...new Set([...deseos,...d.deseos.filter(x=>typeof x==='string'&&/^[a-z0-9-]{3,80}$/.test(x))])];guardaDeseos()}if(d.retos&&typeof d.retos==='object'){const r=limpiaRetos(d.retos);retos={metas:{...r.metas,...retos.metas},propios:suma(retos.propios||[],r.propios)};guardaRetos()}if(Array.isArray(d.niveles))niveles=suma(niveles,d.niveles.filter(n=>n&&esFecha(n.f)&&Number.isFinite(n.v)&&n.v>=0&&n.v<=7),'f').sort((a,b)=>a.f.localeCompare(b.f));
     /* ajustes y mochila de la copia: solo en un móvil sin estrenar */
@@ -3852,8 +3899,8 @@ document.addEventListener('input',ev=>{const t=ev.target, x=t.dataset;
 });
 document.addEventListener('change',ev=>{const x=ev.target.dataset;if(x.gy&&gyB.ej[x.n])ev.target.value=gyB.ej[x.n][x.gy]});
 /* ---------- gamas de color propias: cinco colores con nombre. La activa va en cfg.gama; si falta, manda cfg.tema ---------- */
-const MAXG=24, CAMG={acc:['Principal','Botones y lo importante'],sec:['Secundario','Opciones elegidas'],bg:['Fondo','Toda la pantalla'],card:['Tarjetas','Lo que va encima del fondo'],ink:['Texto','Títulos y letra']};
-const limpiaGama=g=>g&&typeof g==='object'&&idOk(g.id)&&txt(g.nombre,24).trim()&&Object.keys(CAMG).every(k=>/^#[0-9a-f]{6}$/i.test(g[k]))?{id:g.id,nombre:txt(g.nombre,24).trim(),...Object.fromEntries(Object.keys(CAMG).map(k=>[k,g[k].toLowerCase()]))}:null;
+const MAXG=24, MAXNG=40, CAMG={acc:['Principal','Botones y lo importante'],sec:['Secundario','Opciones elegidas'],bg:['Fondo','Toda la pantalla'],card:['Tarjetas','Lo que va encima del fondo'],ink:['Texto','Títulos y letra']};
+const limpiaGama=g=>g&&typeof g==='object'&&idOk(g.id)&&txt(g.nombre,MAXNG).trim()&&Object.keys(CAMG).every(k=>/^#[0-9a-f]{6}$/i.test(g[k]))?{id:g.id,nombre:txt(g.nombre,MAXNG).trim(),...Object.fromEntries(Object.keys(CAMG).map(k=>[k,g[k].toLowerCase()]))}:null;
 const limpiaGamas=l=>(Array.isArray(l)?l:[]).map(limpiaGama).filter(Boolean).slice(0,MAXG);
 let gamas=limpiaGamas(lee('padel.gamas',[])), gm=null;
 const guardaGamas=()=>pon('padel.gamas',gamas), nombreTema=()=>gamas.find(g=>g.id===cfg.gama)?.nombre||(TEMAS[cfg.tema]||TEMAS.laser)[0];
@@ -3869,16 +3916,21 @@ function cajaColores(){
   return `<section class="caja"><h2>Colores</h2><p style="margin-bottom:12px">Ahora: <b>${esc(nombreTema())}</b></p>
   ${gamas.length?`<h3>Tus gamas</h3><ul class="gamas">${gamas.map(g=>`<li><button data-a="gapon" data-id="${g.id}" aria-pressed="${g.id===cfg.gama}">${mues(g)}<span>${esc(g.nombre)}</span></button><button class="gear" data-a="gaed" data-id="${g.id}" aria-label="Editar ${esc(g.nombre)}">${ico('lapiz')}</button></li>`).join('')}</ul>`:''}
   <button data-a="ganueva" class="${gamas.length?'':'pri'}" style="width:100%">Crear una gama</button>
-  <h3>Gamas de la app</h3><div class="temas">${Object.entries(TEMAS).map(([k,t])=>`<button data-a="tema" data-k="${k}" aria-pressed="${!mia&&cfg.tema===k}"><i style="background:linear-gradient(115deg,${t[1]} 55%,${t[2]} 55%)"></i>${t[0]}</button>`).join('')}</div></section>`;
+  <h3>Gamas de la app</h3><p class="mut" style="margin-bottom:8px">Con el lápiz cambias una a tu gusto. Se guarda aparte y la original no se toca.</p><div class="temas">${Object.entries(TEMAS).map(([k,t])=>`<div><button data-a="tema" data-k="${k}" aria-pressed="${!mia&&cfg.tema===k}"><i style="background:linear-gradient(115deg,${t[1]} 55%,${t[2]} 55%)"></i>${t[0]}</button><button class="gear" data-a="gabase" data-k="${k}" aria-label="Personalizar ${t[0]}">${ico('lapiz')}</button></div>`).join('')}</div></section>`;
 }
-/* al crear, tarjetas, texto y secundario siguen a los otros dos hasta que los tocas */
-function formGama(g){
+/* nombre libre: ni de la app ni tuyo. Si está cogido, « 2», « 3»… */
+const cogida=(n,id)=>gamas.some(g=>g.id!==id&&claveN(g.nombre)===claveN(n))||Object.values(TEMAS).some(t=>claveN(t[0])===claveN(n));
+const libreG=n=>{let r=n;for(let i=2;cogida(r);i++)r=n.slice(0,MAXNG-3)+' '+i;return r};
+/* al crear, tarjetas, texto y secundario siguen a los otros dos hasta que los tocas.
+   Con base (una de TEMAS) se parte de sus cinco colores: TEMAS nunca se escribe, siempre sale una gama nueva */
+function formGama(g,base){
+  const t=TEMAS[base];
   if(!g&&gamas.length>=MAXG)return aviso(`Hay sitio para ${MAXG} gamas: borra alguna`);
-  gm=g?{...g,suyo:Object.keys(CAMG)}:{id:'',nombre:'',...(({acc,sec,bg,card,ink})=>({acc,sec,bg,card,ink}))(colores()),suyo:[]};
-  abre(`<h2>${g?'Editar gama':'Nueva gama'}</h2>
+  gm=g?{...g,suyo:Object.keys(CAMG)}:{id:'',nombre:t?libreG(t[0]+' (personalizada)'):'',...(({acc,sec,bg,card,ink})=>({acc,sec,bg,card,ink}))(t?baseG(t[1],t[2]):colores()),suyo:[]};
+  abre(`<h2>${g?'Editar gama':t?'Personalizar '+t[0]:'Nueva gama'}</h2>${t?'<p class="mut" style="margin-bottom:10px">Se guarda como una gama tuya. La original se queda igual.</p>':''}
   <div class="gv" id="ga-v" aria-hidden="true"><div class="hero">${PISTA}<p style="font-size:13px">Así se verá</p><div class="d">Hoy, 19:30</div><span class="bt">Ver previa</span></div><div class="caja"><b>Último partido</b><p class="mut">Texto pequeño y fechas</p><p style="margin-top:8px"><span class="bt on">Elegido</span> <span class="bt">Sin elegir</span></p></div></div>
   <div id="ga-e"></div>
-  ${campo('ga-n','Nombre',gm.nombre,'maxlength="24" placeholder="Ej.: Noche de liga" autocomplete="off"')}
+  ${campo('ga-n','Nombre',gm.nombre,`maxlength="${MAXNG}" placeholder="Ej.: Noche de liga" autocomplete="off"`)}
   <h3>Colores</h3>${Object.entries(CAMG).map(([k,[t,s]])=>`<label class="gcol"><span>${t}<small>${s}</small></span><input type="color" id="ga-${k}" data-ga="${k}" value="${gm[k]}"></label>`).join('')}
   ${g?`<button data-a="gacopia" style="width:100%;margin-top:10px">Duplicar para hacer otra</button>`:'<p class="mut">Cambia el principal y el fondo: los otros tres se ajustan solos hasta que los toques.</p>'}
   <div class="pie">${g?'<button class="izq" data-a="gaborra">Borrar</button>':''}<button data-a="cancelar">Cancelar</button><button class="pri" data-a="gaguarda">${g?'Guardar':'Guardar y usar'}</button></div>`);pintaGama();
@@ -3892,20 +3944,21 @@ function pintaGama(){
 document.addEventListener('input',e=>{const k=e.target.dataset?.ga;if(!k||!gm)return;gm[k]=e.target.value.toLowerCase();if(!gm.suyo.includes(k))gm.suyo.push(k);
   if(k==='acc'||k==='bg'){const b=baseG(gm.acc,gm.bg);for(const c of ['card','ink','sec'])if(!gm.suyo.includes(c)){gm[c]=b[c];$('ga-'+c).value=b[c]}}pintaGama()});
 function guardaGama(){
-  const nombre=$('ga-n').value.trim(), otra=gamas.some(g=>g.id!==gm.id&&claveN(g.nombre)===claveN(nombre))||Object.values(TEMAS).some(t=>claveN(t[0])===claveN(nombre));
-  if(!nombre)return falla('ga-n','Ponle un nombre para encontrarla luego.');if(otra)return falla('ga-n','Ya hay una gama con ese nombre.');
-  const mal=leeG(gm)<4.5, {suyo,...r}=arreglaG(gm), g=limpiaGama({...r,nombre,id:gm.id||'g'+Date.now().toString(36)}), i=gamas.findIndex(x=>x.id===g.id), usa=i<0||cfg.gama===g.id;
+  const nombre=$('ga-n').value.trim(), otra=cogida(nombre,gm.id);if(!gm.id&&gamas.length>=MAXG)return aviso(`Hay sitio para ${MAXG} gamas: borra alguna`);
+  if(!nombre)return falla('ga-n','Ponle un nombre para encontrarla luego.');if(otra)return falla('ga-n',`Ya hay una gama con ese nombre. Prueba «${libreG(nombre)}».`);
+  const mal=leeG(gm)<4.5, {suyo,...r}=arreglaG(gm), g=limpiaGama({...r,nombre,id:gm.id||'g'+Date.now().toString(36)+gamas.length}), i=gamas.findIndex(x=>x.id===g.id), usa=i<0||cfg.gama===g.id;
   if(i<0){gamas.push(g);cfg.gama=g.id;pon('padel.cfg',cfg)}else gamas[i]=g;
   guardaGamas();cierra();tema();pintar();hecho(`Gama «${g.nombre}» guardada${usa?' y en uso':''}.${mal?' He ajustado el texto para que se lea.':''}`);
 }
 function clicGama(a,k,n,id,b){
   const g=id&&gamas.find(x=>x.id===id);
   if(a==='ganueva')formGama();
+  else if(a==='gabase'){if(Object.hasOwn(TEMAS,k))formGama(null,k)}
   else if(a==='gaed'){if(g)formGama(g)}
   else if(a==='gapon'){if(!g)return true;cfg.gama=g.id;pon('padel.cfg',cfg);tema();pintar();hecho(`«${g.nombre}» en uso`)}
   else if(a==='gaarregla'){Object.assign(gm,arreglaG(gm));for(const c in CAMG)$('ga-'+c).value=gm[c];pintaGama()}
   else if(a==='gaguarda')guardaGama();
-  else if(a==='gacopia'){const v=gm;formGama();for(const c in CAMG){gm[c]=v[c];$('ga-'+c).value=v[c]}gm.suyo=Object.keys(CAMG);pintaGama();$('ga-n').focus()}
+  else if(a==='gacopia'){if(gamas.length>=MAXG)return aviso(`Hay sitio para ${MAXG} gamas: borra alguna`),true;const v=gm;formGama();for(const c in CAMG){gm[c]=v[c];$('ga-'+c).value=v[c]}gm.suyo=Object.keys(CAMG);pintaGama();$('ga-n').value=libreG(v.nombre);$('ga-n').focus()}
   else if(a==='gaborra'){if(!confirma(b))return true;const v=gamas, x=gamas.find(y=>y.id===gm.id), act=cfg.gama===gm.id;gamas=gamas.filter(y=>y!==x);if(act){delete cfg.gama;pon('padel.cfg',cfg)}guardaGamas();cierra();tema();pintar();
     avisoDes(`«${x.nombre}» borrada${act?`: vuelves a ${(TEMAS[cfg.tema]||TEMAS.laser)[0]}`:''}`,()=>{gamas=v;guardaGamas();if(act){cfg.gama=x.id;pon('padel.cfg',cfg)}tema()})}
   else if(a==='salirdemo'){gamas=limpiaGamas(lee('padel.gamas',[]));return false}
@@ -4007,14 +4060,24 @@ document.addEventListener('click',ev=>{
   else if(a==='foto')$('archivo').click();
   else if(a==='palasens')formSens(id);
   else if(a==='sens'){if(sn.sp[k]===n)delete sn.sp[k];else sn.sp[k]=n;b.parentElement.querySelectorAll('button').forEach(y=>y.classList.toggle('on',sn.sp[k]>=+y.dataset.n))}
-  else if(a==='sensok'){const p=palaDe(sn.id);if(p){p.sp=sn.sp;guardaPalas()}cierra();pintar();hecho('Sensaciones guardadas')}
+  else if(a==='sensok'){const p=palaDe(sn.id);if(p){
+    /* lo que ponías antes se queda con su fecha: así se ve si la pala va perdiendo */
+    if(p.sp&&Object.keys(p.sp).length&&p.spF!==hoy()&&JSON.stringify(notas15(p.sp,SENSA))!==JSON.stringify(notas15(sn.sp,SENSA))){const h=[...(p.spH||[]),{f:p.spF||'',sp:p.sp}];p.spH=h.length>12?[h[0],...h.slice(-11)]:h}
+    p.sp=sn.sp;p.spF=hoy();guardaPalas()}cierra();pintar();hecho('Sensaciones guardadas')}
   else if(a==='dolor'){ed.dolor=ed.dolor.includes(k)?ed.dolor.filter(z=>z!==k):[...ed.dolor,k];b.setAttribute('aria-pressed',ed.dolor.includes(k))}
   else if(a==='palanueva')formPala();
   else if(a==='palaed')formPala(palaDe(id));
   else if(a==='ponpala')guardaPala();
   else if(a==='verpala')verPala(id);
-  else if(a==='usar'){cfg.pala=id;palaDe(id).retirada=false;pon('padel.cfg',cfg);guardaPalas();pintar();aviso('Los partidos nuevos irán con esta pala')}
-  else if(a==='grip'){palaDe(id).grip=hoy();guardaPalas();pintar();aviso('Contador de overgrip a cero')}
+  else if(a==='usar'){cfg.pala=id;palaDe(id).retirada=false;pon('padel.cfg',cfg);guardaPalas();cierra();pintar();hecho(`Partidos nuevos con ${nombrePala(palaDe(id))}`)}
+  else if(a==='pog'){pe.og=+pe.og===+k?undefined:+k;marcaUno(b,pe.og)}
+  else if(a==='pmonta'){const l=pe.monta||[];pe.monta=l.includes(k)?l.filter(x=>x!==k):[...l,k];b.setAttribute('aria-pressed',pe.monta.includes(k))}
+  else if(a==='pcmp'){const l=paresP();cmpP=l.includes(k)?l:[l[1],k];pintar()}
+  else if(a==='gripoff'){if(cfg.gripOff)delete cfg.gripOff;else cfg.gripOff=true;pon('padel.cfg',cfg);pintar();const o=cfg.gripOff;avisoDes(o?'Ya no se cuenta el overgrip':'Vuelvo a contar el overgrip',()=>{if(o)delete cfg.gripOff;else cfg.gripOff=true;pon('padel.cfg',cfg)})}
+  else if(a==='grip'){
+    /* lo jugado hoy antes de cambiarlo fue con el viejo */
+    const p=palaDe(id), v=[p.grip,p.gripX];p.grip=hoy();p.gripX=xs.filter(x=>x.pala===id&&x.fecha===hoy()&&jugado(x)).map(x=>x.id);if(!p.gripX.length)delete p.gripX;guardaPalas();cierra();pintar();
+    avisoDes('Overgrip a cero',()=>{p.grip=v[0];if(v[1])p.gripX=v[1];else delete p.gripX;guardaPalas()})}
   else if(a==='borrapala'){if(b.textContent!=='¿Seguro? Borrar'){b.textContent='¿Seguro? Borrar';return}const p=palas.find(q=>q.id===pe.id), i=palas.indexOf(p), dm=demo, suyos=xs.filter(x=>x.pala===p.id), act=cfg.pala===p.id;palas=palas.filter(q=>q!==p);suyos.forEach(x=>x.pala='');if(act)cfg.pala='';const g=()=>{pon('padel.cfg',cfg);guardar();guardaPalas()};g();cierra();pintar();avisoDes('Pala borrada',()=>{palas.splice(i,0,p);suyos.forEach(x=>x.pala=p.id);if(act)cfg.pala=p.id;g()},()=>{if(p.foto&&!dm)quitaFoto(p.foto)})}
   else if(a==='quitafoto'){ed.fotos=ed.fotos.filter(f=>f!==k);borradas.push(k);fotosForm()}
   else if(a==='ics')alCalendario([xs.find(x=>x.id===id)]);
