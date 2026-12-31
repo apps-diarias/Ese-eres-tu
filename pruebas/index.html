@@ -25,6 +25,7 @@ try{
   es('formato por los sets',[[[6,4],[6,3]],[[6,4],[3,6],[10,8]],[[6,4]],[[9,7]]].map(s=>fmtDeSets(s)),['','stb','uno','largo']);
   es('mensaje en 10-7',/súper tie-break/.test(R([[6,4],[3,6],[10,7]]).t),true);
 
+  es('misma versión en la página y en la copia sin conexión',/const VER=(\d+)/.exec(html)[1],/padel-v(\d+)/.exec(await (await fetch('../sw-padel.js')).text())[1]);
   /* diario: periodos y batería de preguntas */
   const d=/\/\* @diario-inicio[\s\S]*?@diario-fin \*\//.exec(html)[0], {PREG,preguntasDe:Q,rangoD:P,mueveD:V}=new Function(d+';return{PREG,preguntasDe,rangoD,mueveD}')();
   es('semana con cambio de año',P('sem','2026-12-31'),{i:'2026-12-28',f:'2027-01-03'});es('semana en domingo',P('sem','2027-01-03'),{i:'2026-12-28',f:'2027-01-03'});es('semana en lunes',P('sem','2026-12-28').i,'2026-12-28');
