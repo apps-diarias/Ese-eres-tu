@@ -55,6 +55,15 @@ try{
     await new Promise(r=>{m.onload=r;m.srcdoc=html.replace('<head>',`<head><base href="${new URL('../',location.href)}">`)});
     const w=m.contentWindow, d=m.contentDocument, ev=t=>w.eval(t), toca=s=>{const b=d.querySelector(s);if(!b)throw Error('no está '+s);b.click()}, D=()=>d.querySelector('#dlg'), fallos=[];w.addEventListener('error',e=>fallos.push(e.message));
     es('arranca vacía',/¿Jugamos\?/i.test(d.body.innerText),true);
+    /* guía: aviso de un toque, recorrido, teclado, índice y que no vuelva a salir */
+    const T=()=>d.querySelector('#tut'), paso=()=>d.getElementById('tut-n').textContent, tecla=k=>T().dispatchEvent(new w.KeyboardEvent('keydown',{key:k,bubbles:true}));
+    es('ofrece la guía sin abrirla',[!!d.querySelector('[data-a=tutver]'),T().open],[true,false]);toca('[data-a=tutver]');es('abre en el paso 1',[T().open,paso().startsWith('Paso 1 de '),d.activeElement.id],[true,true,'tut-t']);
+    toca('#tut-s');es('siguiente',paso().startsWith('Paso 2 '),true);toca('#tut-a');es('anterior',paso().startsWith('Paso 1 '),true);tecla('ArrowRight');tecla('ArrowRight');tecla('ArrowLeft');es('flechas',paso().startsWith('Paso 2 '),true);
+    const desliza=(a,b)=>{for(const [t,x] of [['touchstart',a],['touchend',b]]){const e=new w.Event(t,{bubbles:true});Object.defineProperty(e,t==='touchstart'?'touches':'changedTouches',{value:[{clientX:x,clientY:300}]});T().dispatchEvent(e)}};desliza(300,100);es('deslizar avanza',paso().startsWith('Paso 3 '),true);
+    const mal2=[];for(let i=0;i<ev('TUT.length');i++){ev(`abreTut(${i})`);const c=d.getElementById('tut-c'),p=c.querySelector('.tpaso');if(!c.querySelector('svg.tdib *')||p.scrollWidth>p.clientWidth+1||/undefined|NaN/.test(c.innerHTML))mal2.push(i)}es('todos los pasos pintan y caben',mal2,[]);
+    es('el último dice Empezar',d.getElementById('tut-s').textContent,'Empezar');toca('#tut-s');es('al acabar se cierra y se recuerda',[T().open,w.localStorage.getItem('padel.tut'),!!d.querySelector('[data-a=tutver]')],[false,'1',false]);
+    ev('tab="ajustes";pintar()');toca('[data-a=tut]');es('ayuda desde Ajustes: índice con todo',T().querySelectorAll('.tind button').length,ev('TUT.length'));toca('#tut .tind [data-t="4"]');es('salta a una sección',paso().startsWith('Paso 5 '),true);
+    T().dispatchEvent(new w.Event('cancel',{cancelable:true}));es('Esc cierra',T().open,false);w.localStorage.removeItem('padel.tut');ev('tab="inicio";pintar()');toca('[data-a=tutno]');es('«No» también se recuerda',[!!d.querySelector('[data-a=tutver]'),w.localStorage.getItem('padel.tut')],[false,'1']);
     /* apuntar un partido: los golpes tienen que verse sin desplegar nada */
     toca('nav .mas');toca('[data-a=directo]');es('golpes a la vista al apuntar',d.getElementById('fb-gol').open&&!!d.getElementById('fb-gol').offsetParent,true);
     for(const [i,v] of Object.entries({'f-comp1':'Ana','f-r1':'Bea','f-r2':'Cris',s00:6,s01:3,s10:6,s11:4}))d.getElementById(i).value=v;toca('[data-a=guardar]');toca('dialog [data-a=cancelar]');

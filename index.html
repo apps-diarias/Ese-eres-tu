@@ -269,11 +269,22 @@ header h1{min-width:0}
 .eobj,.ejue{background:color-mix(in srgb,var(--acc) 16%,var(--card));border-radius:14px;padding:10px 12px;margin:0 0 10px}.eobj p,.ejue p{margin:2px 0 0}.ejue{background:none;border:2px solid var(--acc);margin-top:12px}
 .edl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}.edl dt{color:var(--mut)}.edl dd{margin:0}#guia details{background:none;border-color:currentColor}.ptc{justify-content:flex-start}.ptc .reloj,.ptc>h2,.ptc>.como{text-align:center;margin-block:0}
 #guia .pis{height:min(42vh,340px)}@media(max-height:700px){#guia .pis{height:34vh}.ptc .reloj{font-size:78px}}
+/* guía de la app */
+#tut{height:min(92dvh,700px);padding:0;overflow:hidden}#tut[open]{display:flex;flex-direction:column}
+.tcab{display:flex;align-items:center;gap:8px;padding:12px 16px;font-weight:800}.tcab h2{margin:0}.tbar{height:5px;margin:0 16px;border-radius:5px;background:var(--linea);overflow:hidden;flex:none}.tbar i{display:block;height:100%;background:var(--acc);transform-origin:left;transition:transform .25s}
+.tcue{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding:12px 16px}.tpie{display:flex;justify-content:space-between;gap:8px;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--linea)}.tpie button{flex:1;min-height:50px}
+.tpaso{animation:tentra .28s ease-out}@keyframes tentra{from{opacity:0;transform:translateX(18px)}}.tpaso h2{margin:2px 0 6px}.tpaso p{margin:0 0 8px}.tcap{font-size:13px;font-weight:800;color:var(--mut)}.tej{background:color-mix(in srgb,var(--acc) 14%,var(--card));border-radius:12px;padding:9px 12px;font-weight:700}
+.tdib{display:block;width:100%;max-height:36dvh;margin:0 auto 10px;font-family:Barlow,system-ui;font-weight:800}.tg{animation:tsube .4s ease-out both;animation-delay:calc(var(--i)*70ms)}@keyframes tsube{from{opacity:0;transform:translateY(10px)}}
+.tdib .ta{fill:var(--acc)}.tdib .tc{fill:var(--card);stroke:var(--linea);stroke-width:1.5}.tdib .tf{fill:color-mix(in srgb,var(--acc) 18%,var(--card))}.tdib .tf2{fill:color-mix(in srgb,var(--acc) 18%,var(--card));stroke:var(--ink);stroke-width:2}.tdib .ti{fill:var(--ink)}.tdib .tm{fill:var(--mut)}.tdib .ts{fill:var(--sobre)}.tdib .tb{stroke:var(--ink);stroke-width:1.5}
+.tdib .tl,.tdib .tl2,.tdib .tn,.tdib .tn2{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.tdib .tl2{stroke-width:1;opacity:.45}.tdib .tn2{stroke-dasharray:4 4;stroke-width:1.8}.tdib .ta0,.tdib .ta1{fill:none;stroke-width:10}.tdib .ta0{stroke:var(--linea)}.tdib .ta1{stroke:var(--acc)}
+.tdib .tin,.tdib .tis{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.tdib .tis{stroke:var(--sobre)}
+.tind{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tind button{display:flex;align-items:center;gap:8px;text-align:left;min-height:56px;padding:8px 10px;font-size:14px;line-height:1.2}.tind svg{width:22px;height:22px;flex:none}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 </style>
 <main id="vista"></main>
 <nav id="nav"></nav>
 <dialog id="dlg"></dialog>
+<dialog id="tut" aria-labelledby="tut-t"></dialog>
 <div id="wrap" hidden></div>
 <div id="guia" hidden></div>
 <div id="toast" role="status" hidden></div>
@@ -293,7 +304,7 @@ const GOLPES={saque:'Saque',resto:'Resto',volea:'Volea',bandeja:'Bandeja',vibora
 const COMPS=['Amistoso','Competitivo','Liga','Torneo','FMP'];
 /* nombre, color principal, fondo y, si la gama los fija, los otros tres. La primera es la de serie */
 const TEMAS={club:['Verde club','#12704b','#f3f7f2',{sec:'#0e3b2a',card:'#fdfefc',ink:'#12211a'}],laser:['Naranja láser','#ff5a1f','#fff3e3'],brasa:['Naranja noche','#ff6a2b','#1c120d'],magenta:['Magenta','#e0127b','#fff0f7'],violeta:['Ultravioleta','#6a2cff','#f3eeff'],berenjena:['Verde ácido','#b9f227','#241130'],coral:['Coral','#ff6f61','#2a0f14'],cancha:['Azul pista','#1463ff','#eef4ff'],hierba:['Césped','#0f8649','#eef8ef'],tinta:['Blanco y negro','#111111','#f7f5f2']};
-const PATHS={sesion:'<path d="M8 5H5v16h14V5h-3"/><path d="M9 3h6v4H9zM9 12h6M9 16h4"/>',listo:'<path d="M4 12.500l5.500 5.500L20 6.500"/>',fisico:'<path d="M3 12h4l2.500-6 4 12 2.500-6H21"/>',palas:'<ellipse cx="12" cy="9" rx="7" ry="7"/><path d="M12 16v6M10 22h4"/><path d="M9.5 7h.01M14.5 7h.01M12 10h.01"/>',inicio:'<path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>',lista:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',mas:'<path d="M12 5v14M5 12h14"/>',stats:'<path d="M5 20v-8M12 20V4M19 20v-11"/>',entrenador:'<path d="M7 7v10M17 7v10M3.500 9.500v5M20.500 9.500v5M7 12h10"/>',reloj:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>',pin:'<path d="M12 21.500c4.500-5 7-8.500 7-11.800a7 7 0 0 0-14 0c0 3.300 2.500 6.800 7 11.800z"/><circle cx="12" cy="9.700" r="2.300"/>',diana:'<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/>',copa:'<path d="M7.500 4h9v6a4.500 4.500 0 0 1-9 0zM12 14.500V20M8 20h8M7.500 6H4c0 3 1.200 4.500 3.700 5M16.500 6H20c0 3-1.200 4.500-3.700 5"/>',pegar:'<rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 4.500H6.500a2 2 0 0 0-2 2V16"/>',foto:'<rect x="3" y="5" width="18" height="14.500" rx="3"/><path d="M4 17l5-5 4 4 2.500-2.500 4.500 4"/><path d="M15.500 9.500h.01"/>',euro:'<path d="M18.500 6.500a7.500 7.500 0 1 0 0 11M3.500 10.300h9.500M3.500 13.700h9.500"/>',diario:'<path d="M5.500 4h11a2 2 0 0 1 2 2v14h-11a2 2 0 0 1-2-2zM5.500 17.500h13M9 8.500h6"/>',nota:'<path d="M5 20v-6M12 20V9M19 20V4"/>',lapiz:'<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/><path d="M13.500 7l3.500 3.500"/>',ojo:'<path d="M12 4 2.500 20h19z"/><path d="M12 10v4.500M12 17.200v.1"/>',nino:'<circle cx="12" cy="7.500" r="4"/><path d="M8.500 5.500c2 1 5 1 7 0M6.500 20c0-4 2-6.500 5.500-6.500s5.500 2.500 5.500 6.500"/>',adulto:'<circle cx="12" cy="6.500" r="3.500"/><path d="M4.500 20.500c0-5 3-8 7.500-8s7.500 3 7.500 8"/>',gente:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"/><path d="M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.700c2.100.8 3.500 2.700 3.500 5.300"/>',atras:'<path d="M15 5l-7 7 7 7"/>',sigue:'<path d="M9 5l7 7-7 7"/>',ajustes:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/>'};
+const PATHS={ayuda:'<circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 1 1 3.9 2.600c-.8.4-1.2 1-1.2 1.900M12 17h.01"/>',sesion:'<path d="M8 5H5v16h14V5h-3"/><path d="M9 3h6v4H9zM9 12h6M9 16h4"/>',listo:'<path d="M4 12.500l5.500 5.500L20 6.500"/>',fisico:'<path d="M3 12h4l2.500-6 4 12 2.500-6H21"/>',palas:'<ellipse cx="12" cy="9" rx="7" ry="7"/><path d="M12 16v6M10 22h4"/><path d="M9.5 7h.01M14.5 7h.01M12 10h.01"/>',inicio:'<path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>',lista:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',mas:'<path d="M12 5v14M5 12h14"/>',stats:'<path d="M5 20v-8M12 20V4M19 20v-11"/>',entrenador:'<path d="M7 7v10M17 7v10M3.500 9.500v5M20.500 9.500v5M7 12h10"/>',reloj:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>',pin:'<path d="M12 21.500c4.500-5 7-8.500 7-11.800a7 7 0 0 0-14 0c0 3.300 2.500 6.800 7 11.800z"/><circle cx="12" cy="9.700" r="2.300"/>',diana:'<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/>',copa:'<path d="M7.500 4h9v6a4.500 4.500 0 0 1-9 0zM12 14.500V20M8 20h8M7.500 6H4c0 3 1.200 4.500 3.700 5M16.500 6H20c0 3-1.200 4.500-3.700 5"/>',pegar:'<rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 4.500H6.500a2 2 0 0 0-2 2V16"/>',foto:'<rect x="3" y="5" width="18" height="14.500" rx="3"/><path d="M4 17l5-5 4 4 2.500-2.500 4.500 4"/><path d="M15.500 9.500h.01"/>',euro:'<path d="M18.500 6.500a7.500 7.500 0 1 0 0 11M3.500 10.300h9.500M3.500 13.700h9.500"/>',diario:'<path d="M5.500 4h11a2 2 0 0 1 2 2v14h-11a2 2 0 0 1-2-2zM5.500 17.500h13M9 8.500h6"/>',nota:'<path d="M5 20v-6M12 20V9M19 20V4"/>',lapiz:'<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/><path d="M13.500 7l3.500 3.500"/>',ojo:'<path d="M12 4 2.500 20h19z"/><path d="M12 10v4.500M12 17.200v.1"/>',nino:'<circle cx="12" cy="7.500" r="4"/><path d="M8.500 5.500c2 1 5 1 7 0M6.500 20c0-4 2-6.500 5.500-6.500s5.500 2.500 5.500 6.500"/>',adulto:'<circle cx="12" cy="6.500" r="3.500"/><path d="M4.500 20.500c0-5 3-8 7.500-8s7.500 3 7.500 8"/>',gente:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"/><path d="M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.700c2.100.8 3.500 2.700 3.500 5.300"/>',atras:'<path d="M15 5l-7 7 7 7"/>',sigue:'<path d="M9 5l7 7-7 7"/>',ajustes:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/>'};
 const ico=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${PATHS[n]}</svg>`;
 const PISTA='<svg class="pista" viewBox="0 0 100 160" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="5" y="5" width="90" height="150"/><path d="M5 35h90M5 125h90M50 35v90M0 80h100"/></svg>';
 
@@ -555,7 +566,7 @@ function ponRol(k){cfg.rol=k;if(k==='entr')cfg.entr=true;pon('padel.cfg',cfg);ef
 const SITIO={stats:'stats',progreso:'stats',entrenador:'entrenador',fisico:'entrenador',gimnasio:'entrenador',partidos:'partidos',diario:'partidos',torneo:'partidos'};
 const sitio=(t,l,extra='')=>`<header><h1>${t}</h1>${extra}</header><div class="sub" role="group" aria-label="${t}">${l.map(([k,n])=>`<button data-a="tab" data-k="${k}" ${tab===k?'aria-current="true"':''}>${n}</button>`).join('')}</div>`;
 /* la misma que en sw-padel.js: lo comprueban las pruebas */
-const VER=46;
+const VER=47;
 const cabPartidos=()=>sitio('Partidos',[['partidos','Calendario'],['diario','Diario']],'<button data-a="marcador">Marcador</button>');
 const cabJuego=()=>sitio('Tu juego',[['stats','Estadísticas'],['progreso','Progreso']]), cabEntrena=x=>sitio('Entrenar',[['entrenador','Ejercicios'],['fisico','Físico']],x);
 /* bienvenida: el nombre y, debajo, cómo va el mes en una frase */
@@ -566,14 +577,14 @@ function saludo(j,rm,ra){
 function vInicio(){
   if(modoE())return vInicioE();
   const j=jugados(), f=futuros()[0], falta=sinResultado(), m=hoy().slice(0,7), rm=resumen(j.filter(x=>x.fecha.startsWith(m))), ra=racha(j);
-  return `<header class="una">${MARCA}${saludo(j,rm,ra)}<div class="fila">${!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone?'<button data-a="instalar">Instalar</button>':''}<button class="gear" data-a="tab" data-k="ajustes" aria-label="Ajustes">${ico('ajustes')}</button></div></header>
+  return `<header class="una">${MARCA}${saludo(j,rm,ra)}<div class="fila">${!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone?'<button data-a="instalar">Instalar</button>':'<button class="gear" data-a="tut" aria-label="Cómo funciona la app">'+ico('ayuda')+'</button>'}<button class="gear" data-a="tab" data-k="ajustes" aria-label="Ajustes">${ico('ajustes')}</button></div></header>
   ${rolSeg()}
   <section class="hero">${PISTA}${f?`<p>Próximo partido · ${larga(f.fecha)}${f.hora?' · '+f.hora:''}</p><div class="d">${cuentaAtras(f)}</div><p>${f.companero?'Con '+esc(f.companero):'Sin compañero'}${rivales(f).length?' contra '+esc(juntaY(rivales(f))):''}${f.club?' · '+esc(f.club):''}</p>${sinConf(f).length||faltan(f)?`<p><b>${esc(estadoGente(f))}</b></p>`:''}${f.objetivo?`<p><b>Objetivo:</b> ${esc(f.objetivo)}</p>`:''}<div class="fila">${f.fecha===hoy()?`<button data-a="cerrar" data-id="${f.id}">Cerrar partido</button><button class="sec" data-a="marcador" data-id="${f.id}">Abrir marcador</button><button class="sec" data-a="ver" data-id="${f.id}">Ver previa</button>`:`<button data-a="ver" data-id="${f.id}">Ver previa</button><button class="sec" data-a="ics" data-id="${f.id}">Al calendario</button>`}</div>`
     :esNuevo()?`<p>Tu diario de pádel</p><div class="d jug">¿Jugamos?</div><p>Cuatro preguntas rápidas y la app se adapta a ti.</p><div class="fila" style="margin-top:10px"><button data-a="hola">Empezar</button><button class="sec" data-a="demo">Ver un ejemplo</button></div>`
     :`<p>Sin partidos a la vista</p><div class="d jug">¿Jugamos?</div><div class="fila" style="margin-top:10px"><button data-a="prepara">Preparar partido</button><button class="sec" data-a="directo">Ya he jugado</button></div>`}</section>
 
   ${MC&&MC.p?`<button class="wbtn" data-a="marcador"><b>Partido en marcha</b><span>${setsMC(simula(MC.p,MC.c)).map(s=>s.join('-')).join(' ')||'Primer juego'} · toca para seguir o apuntarlo</span></button>`:''}
-  ${esNuevo()?cajaHola():''}${avisosInicio(falta)}
+  ${cajaTut()}${esNuevo()?cajaHola():''}${avisosInicio(falta)}
   ${!j.length?'':`<section class="caja ult"><h2>Último partido</h2>${tarjeta(j.at(-1))}${j.length>1?`<div class="fila" style="margin-top:10px"><span class="mut crece">Tus últimos ${Math.min(5,j.length)}</span><div class="forma">${j.slice(-5).map(x=>{const r=resultado(x);return `<i class="${r}">${r==='g'?'V':r==='p'?'D':'–'}</i>`}).join('')}</div></div>`:''}</section>`}
   ${cajaNivel()}
   ${foco?focoHTML():cajaFoco()}
@@ -760,7 +771,7 @@ function vAjustes(){
   <section class="caja"><h2>Mochila</h2><p class="mut">Lo que repasas antes de cada partido. Toca algo para quitarlo.</p><div class="chips" style="margin-top:8px">${mochila.map((m,i)=>`<button data-a="quitam" data-i="${i}" aria-label="Quitar ${esc(m)}">${esc(m)} <span aria-hidden="true">×</span></button>`).join('')}</div><div class="fila" style="margin-top:12px"><input id="nuevam" class="crece" maxlength="30" placeholder="Añadir objeto" aria-label="Añadir objeto a la mochila" style="min-height:44px;border-radius:12px;border:1.5px solid var(--campo);padding:8px;background:var(--card);font-size:16px"><button data-a="pontm">Añadir</button></div></section>
   <section class="caja"><h2>Copia de seguridad</h2><p class="mut">Los datos y las fotos están solo en este móvil (a los grupos solo va lo que cuentas en ellos). Si lo pierdes o borras la app, sin una copia no se pueden recuperar. Guárdala fuera del móvil (${DONDE()}). Al restaurarla se añade lo que falte; lo que ya tienes no cambia.</p><p class="mut">El archivo no lleva contraseña. El código de recuperación de los grupos no va dentro: guárdalo aparte.</p><p>${(c=>c.f?'Última copia: '+larga(c.f)+'.':'Todavía no has guardado ninguna.')(leeCopia())}</p><div class="fila"><button class="pri" data-a="exportar">Guardar copia</button><button data-a="importar">Restaurar</button></div><p class="mut" id="prot"></p></section>
   <section class="caja"><h2>¿Algo va mal?</h2><p class="mut">Cuéntalo y la app prepara un mensaje con lo que hace falta para arreglarlo.</p><button data-a="fallo" style="width:100%">Contar un problema</button></section>
-  <button data-a="instalar">Crear acceso directo</button><p class="firma">${MARCA}<b>${NOMBRE}</b></p><p style="text-align:center"><a href="privacidad.html" style="color:inherit;display:inline-block;padding:12px">Privacidad: qué se guarda y dónde</a><br><small class="mut">Versión ${VER}</small></p>`;
+  <button data-a="tut">Cómo funciona la app</button><button data-a="instalar">Crear acceso directo</button><p class="firma">${MARCA}<b>${NOMBRE}</b></p><p style="text-align:center"><a href="privacidad.html" style="color:inherit;display:inline-block;padding:12px">Privacidad: qué se guarda y dónde</a><br><small class="mut">Versión ${VER}</small></p>`;
 }
 /* menú: solo se rehace si cambia, y la marca viaja desde la pestaña anterior si el modo es el mismo */
 let navH='', navM=null;
@@ -1358,7 +1369,7 @@ function vInicioE(){
   /* la sesión que toca: la usada hace menos, y si ninguna se ha usado, la última que has montado */
   const ses=[...sesiones].reverse().sort((a,b)=>(b.notas.at(-1)?.f||'').localeCompare(a.notas.at(-1)?.f||'')), k=(t,l)=>`<div><b>${l.length}</b><span class="mut">${t}<br>${num(hDe(l))} h</span></div>`;
   const gs=gruposE().filter(enCurso);
-  return `<header class="una">${MARCA}<div class="hola"><h1>${n?'Hola, '+esc(n):'¡Hola!'}</h1><p class="mut">Modo entrenador</p></div><button class="gear" data-a="tab" data-k="ajustes" aria-label="Ajustes">${ico('ajustes')}</button></header>
+  return `<header class="una">${MARCA}<div class="hola"><h1>${n?'Hola, '+esc(n):'¡Hola!'}</h1><p class="mut">Modo entrenador</p></div><button class="gear" data-a="tut" aria-label="Cómo funciona la app">${ico('ayuda')}</button><button class="gear" data-a="tab" data-k="ajustes" aria-label="Ajustes">${ico('ajustes')}</button></header>
   ${rolSeg()}
   ${px?`<section class="hero">${PISTA}<p>Próxima clase${conH(px.h)}</p><div class="d">${cuandoT(px.f)}</div><p><b>${esc(px.r.nombre)}</b>${px.ses?' · '+esc(sesDe(px.ses).nombre):' · sin sesión todavía'}</p><div class="fila">${px.f===hoy()&&px.ses?`<button data-a="sempieza" data-id="${px.ses}">Empezar</button>`:px.ses?`<button data-a="turno" ${datT(px)}>Ver clase</button>`:`<button data-a="gses" ${datT(px)}>Nueva sesión</button>`}${px.f===hoy()?`<button class="sec" data-a="turnosi" ${datT(px)}>Ya la he dado</button>`:sesPlan(px)?'':px.ses?`<button class="sec" data-a="gses" ${datT(px)}>Hacer otra sesión</button>`:sesiones.length?`<button class="sec" data-a="turno" ${datT(px)}>Usar una guardada</button>`:''}</div></section>`:`<section class="hero">${PISTA}<p>${s?`Tienes una a medias, con ${nEj(s)}`:'Tu próxima clase'}</p><div class="d jug">¿Qué toca?</div><div class="fila" style="margin-top:10px"><button data-a="snueva">${s?'Seguir con la sesión':'Preparar sesión'}</button><button class="sec" data-a="entreno" data-k="dada">Ya la he dado</button></div></section>`}
   ${cajaConfirma()}${cajaCopia()}
@@ -4368,6 +4379,9 @@ document.addEventListener('click',ev=>{
   else if(a==='quitanivel'){if(!confirma(b))return;niveles.pop();pon('padel.niveles',niveles);cierra();pintar()}
   else if(a==='exportar'){if(demo)return aviso('Sal de los datos de ejemplo primero');exportar()}
   else if(a==='copialuego'){pon('padel.copia',{...leeCopia(),z:menos(hoy(),-7)});pintar()}
+  else if(a==='tut')abreTut('indice');
+  else if(a==='tutver')abreTut(0);
+  else if(a==='tutno'){tutVisto();pintar()}
   else if(a==='hola')formHola();
   else if(a==='hniv'){hv.niv=k;b.parentElement.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===b))}
   else if(a==='hlado'){hv.lado=hv.lado===k?'':k;b.parentElement.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y.dataset.k===hv.lado))}
@@ -4389,6 +4403,93 @@ document.addEventListener('change',ev=>{
 /* por si el navegador cierra la ventana por su cuenta */
 dlg.addEventListener('close',()=>{if(!dlg.open)alCerrar()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)guardaBorrador();else if(!dlg.open&&!W&&!R&&!$('vista').contains(document.activeElement?.matches?.('input,select,textarea')?document.activeElement:null)){pintar();if(tab==='grupos')traeGr()}});
+/* ---------- guía de la app: recorrido con dibujos e índice de ayuda ---------- */
+/* dibujos: sin colores fijos, todo sale de la gama activa. r=caja, t=texto, c=círculo, g=grupo que entra escalonado */
+const tR=(x,y,w,h,k='tc',rx=10)=>`<rect class="${k}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
+const tT=(x,y,s,k='ti',n=12,an='middle')=>`<text class="${k}" x="${x}" y="${y}" font-size="${n}" text-anchor="${an}">${s}</text>`;
+const tC=(x,y,r,k='ta')=>`<circle class="${k}" cx="${x}" cy="${y}" r="${r}"/>`;
+const tP=(d,k='tl')=>`<path class="${k}" d="${d}"/>`;
+const tG=(i,h)=>`<g class="tg" style="--i:${i}">${h}</g>`;
+const tBtn=(x,y,w,s,pri)=>tR(x,y,w,28,pri?'ta':'tc')+tT(x+w/2,y+18,s,pri?'ts':'ti',11);
+const tIco=(x,y,n,k='tin',tam=20)=>`<svg x="${x}" y="${y}" width="${tam}" height="${tam}" viewBox="0 0 24 24" class="${k}">${PATHS[n]}</svg>`;
+const tFila=(y,s,d,i)=>tG(i,tR(20,y,280,30)+tT(34,y+19,s,'ti',12,'start')+tT(286,y+19,d,'tm',11,'end'));
+const tPista=(x,y,w,h)=>tR(x,y,w,h,'tf',6)+tP(`M${x} ${y+h/2}H${x+w}`,'tn')+tP(`M${x} ${y+h*.2}H${x+w}M${x} ${y+h*.8}H${x+w}M${x+w/2} ${y+h*.2}V${y+h*.8}`,'tl2');
+const tBarras=(x,y,v)=>v.map((h,i)=>tG(i,tR(x+i*26,y-h,18,h,i===v.length-1?'ta':'tf',4))).join('');
+/* [clave, capítulo, icono, título, texto, ejemplo, dibujo] */
+const TUT=[
+ ['bienvenida','Para empezar','inicio','Tu pádel, apuntado','Partidos, progreso y entrenos en tu móvil. Abajo tienes los cinco botones para moverte.','Ej.: juegas el jueves, lo apuntas y ves cómo vas.',
+  ()=>tG(0,tR(70,8,180,40,'ta',14)+tT(160,33,'ESE ERES TÚ','ts',17))+tG(1,tR(10,100,300,62,'tc',18))+[['inicio','Inicio'],['lista','Partidos'],['mas','Apuntar'],['stats','Tu juego'],['entrenador','Entrenar']].map(([n,s],i)=>tG(i+2,(i===2?tR(137,88,46,44,'ta',14):'')+tIco(30+i*59.5,i===2?100:110,n,i===2?'tis':'tin')+tT(40+i*59.5,150,s,i===2?'ti':'tm',10))).join('')],
+ ['inicio','Para empezar','inicio','Inicio: lo que toca hoy','Tu próximo partido, el último, tu nivel y en qué quieres mejorar. Debajo: palas, gastos, grupos y tu resumen del año.','Ej.: «3 días» para jugar con Marta.',
+  ()=>tG(0,tR(20,8,280,70,'ta',16)+tT(36,28,'Próximo partido','ts',11,'start')+tT(36,62,'3 DÍAS','ts',30,'start'))+tG(1,tR(20,86,136,42)+tT(32,103,'Tu nivel','tm',10,'start')+tT(32,121,'3,46','ti',17,'start'))+tG(2,tR(164,86,136,42)+tT(176,103,'Tu foco','tm',10,'start')+tT(176,121,'Remate','ti',15,'start'))+['Palas','Gastos','Grupos'].map((s,i)=>tG(i+3,tBtn(20+i*96,138,88,s))).join('')],
+ ['apuntar','Partidos','mas','El botón +: antes y después','Prepara el partido antes (día, gente y un objetivo) y ciérralo al terminar (resultado y si salió).','Ej.: objetivo «primera bola al centro».',
+  ()=>[['Preparar','lista'],['Jugar','marcador'],['Cerrar','listo']].map(([s,n],i)=>tG(i*2,tC(56+i*104,66,34,i===2?'ta':'tc')+tIco(44+i*104,54,n==='marcador'?'palas':n,i===2?'tis':'tin',24)+tT(56+i*104,122,s,'ti',14))+(i<2?tG(i*2+1,tP(`M${96+i*104} 66h22m-7-6 7 6-7 6`)):'')).join('')+tG(5,tT(56,142,'día y objetivo','tm',10)+tT(160,142,'marcador en vivo','tm',10)+tT(264,142,'resultado','tm',10))],
+ ['cerrar','Partidos','listo','Cierra con detalle, o sin él','Pon los sets y, si quieres, nota tus golpes del 1 al 5, sensaciones, dolor, fotos y notas. Puedes dictarlas.','Ej.: globo 4, remate 2.',
+  ()=>tG(0,tR(20,8,200,58)+tT(34,31,'Yo / Marta','ti',12,'start')+tT(34,55,'Lucía / Dani','tm',12,'start')+[6,3,6].map((n,i)=>tR(130+i*28,14,24,22,'ta',5)+tT(142+i*28,30,n,'ts',13)).join('')+[4,6,4].map((n,i)=>tT(142+i*28,55,n,'ti',13)).join(''))+['Globo','Volea','Remate'].map((s,i)=>tG(i+1,tT(20,92+i*26,s,'ti',12,'start')+[0,1,2,3,4].map(j=>tC(96+j*22,88+i*26,8,j<4-i?'ta':'tc')).join(''))).join('')+tG(4,tR(232,8,68,58,'tc',14)+tR(259,18,14,24,'ta',7)+tP('M253 34a13 13 0 0 0 26 0M266 47v6')+tT(266,82,'Dictar','tm',11))],
+ ['marcador','Partidos','palas','Marcador en directo','Toca quién gana cada punto y la app lleva juegos, tie-break y saque. Elige punto de oro, Star Point o ventajas.','Se guarda aunque cierres la app.',
+  ()=>tG(0,tR(20,8,280,30,'tc')+tT(34,28,'Sets 1-0 · Juegos 4-3','ti',12,'start')+tT(286,28,'Saca: tú','tm',11,'end'))+tG(1,tR(20,46,136,86,'ta',16)+tT(88,70,'Nosotros','ts',12)+tT(88,115,'30','ts',42))+tG(2,tR(164,46,136,86,'tc',16)+tT(232,70,'Ellos','ti',12)+tT(232,115,'15','ti',42))+['Punto de oro','Star Point','Ventajas'].map((s,i)=>tG(i+3,tBtn(20+i*95,142,90,s,!i))).join('')],
+ ['partidos','Partidos','lista','Partidos: tu historial','Calendario, buscador, galería y torneos (americano o liguilla). Comparte un partido con un enlace o pega el que te pasen.','Ej.: busca «Marta».',
+  ()=>tG(0,tR(20,6,280,100)+['L','M','X','J','V','S','D'].map((s,i)=>tT(46+i*38,24,s,'tm',10)).join('')+[0,1,2].map(f=>[0,1,2,3,4,5,6].map(i=>{const on=[3,9,12,18].includes(f*7+i);return tR(33+i*38,32+f*24,26,19,on?'ta':'tf',5)}).join('')).join(''))+['Torneos','Pegar partido','Galería'].map((s,i)=>tG(i+1,tBtn(20+i*95,116,90,s))).join('')+tG(4,tBtn(20,148,280,'Compartir este partido',1))],
+ ['diario','Partidos','nota','Diario: lo que te llevas','Resumen por semana, mes o temporada, y tus reflexiones tras cada partido o entreno. Son privadas.','Ej.: «una bola más antes de rematar».',
+  ()=>['Semana','Mes','Temporada'].map((s,i)=>tG(i,tBtn(20+i*95,6,90,s,i===1))).join('')+tG(3,tR(20,44,280,56)+[['5','partidos'],['5','victorias'],['15 h','en total']].map(([n,s],i)=>tT(66+i*94,70,n,'ti',20)+tT(66+i*94,90,s,'tm',10)).join(''))+tG(4,tR(20,108,280,60,'tf',14)+tT(34,128,'¿Qué te llevas de este partido?','tm',11,'start')+tT(34,152,'«El globo alto nos dio aire»','ti',14,'start'))],
+ ['stats','Tu juego','stats','Estadísticas: dónde ganas','Victorias, sets y juegos, y qué cambia según pareja, rival, pala, club u hora. También tus golpes y tu carga.','Ej.: a tres sets ganas 9 de 12.',
+  ()=>tG(0,`<circle class="ta0" cx="72" cy="62" r="42"/><circle class="ta1" cx="72" cy="62" r="42" stroke-dasharray="177 264" transform="rotate(-90 72 62)"/>`+tT(72,68,'67 %','ti',19))+tBarras(148,104,[30,52,68,56,42,88])+tFila(116,'Parejas y rivales','›',6)+tFila(148,'Según pala, club u hora','›',7)],
+ ['progreso','Tu juego','copa','Progreso: cuánto subes','Tu nivel propio partido a partido, el de Playtomic si lo apuntas, retos del mes y logros.','Ej.: +0,34 en 20 partidos.',
+  ()=>tG(0,tR(20,6,280,82)+tT(34,26,'Tu nivel','tm',11,'start')+tT(286,32,'3,46','ti',22,'end')+tP('M36 76 70 62 102 68 136 50 170 56 204 42 240 48 282 34'))+tG(1,tT(20,108,'Jugar partidos','ti',11,'start')+tR(120,99,150,10,'tf',5)+tR(120,99,150,10,'ta',5)+tT(300,108,'✓','ti',12,'end'))+tG(2,tT(20,128,'Horas en pista','ti',11,'start')+tR(120,119,150,10,'tf',5)+tR(120,119,130,10,'ta',5))+[0,1,2,3,4].map(i=>tG(i+3,tC(48+i*56,154,15,i<3?'ta':'tf')+tT(48+i*56,159,'★',i<3?'ts':'tm',14))).join('')],
+ ['ejercicios','Entrenar','entrenador','Ejercicios de pádel','Dibujados en la pista y animados. Combina búsqueda, nivel y filtros, guarda favoritos o dibuja los tuyos en «Míos».','Ej.: «globo» + Intermedio.',
+  ()=>tG(0,tR(20,6,190,28)+tT(34,25,'globo…','tm',12,'start')+tBtn(218,6,82,'Filtros'))+['Iniciación','Intermedio','Avanzado'].map((s,i)=>tG(i+1,tBtn(20+i*95,42,90,s,i===1))).join('')+tG(4,tPista(20,80,66,92)+tC(40,156,6)+tC(66,156,6)+tC(40,96,6,'tc')+tC(66,96,6,'tc')+tP('M40 150C28 110 60 90 66 84','tn2'))+tG(5,tR(96,80,204,92)+tT(110,102,'Globo y a la red','ti',14,'start')+tT(110,122,'12 min · 4 jugadores','tm',11,'start')+tBtn(110,134,86,'♥ Favorito')+tBtn(202,134,88,'Ver',1))],
+ ['fisico','Entrenar','fisico','Físico: calienta y cuídate','Calentamiento guiado según tu nivel, cómo estás hoy (si lo activas), horario de la semana y carga.','Ej.: 14 minutos antes de jugar.',
+  ()=>tG(0,tC(68,66,46,'tc')+`<circle class="ta1" cx="68" cy="66" r="46" stroke-dasharray="200 289" transform="rotate(-90 68 66)"/>`+tT(68,73,'0:45','ti',20))+tG(1,tT(132,36,'Calentamiento','ti',15,'start')+tT(132,56,'19 ejercicios · 14 min','tm',11,'start')+tBtn(132,68,100,'Empezar',1))+['Sueño','Fatiga','Dolor'].map((s,i)=>tG(i+2,tBtn(20+i*95,126,90,s))).join('')+tG(5,tT(160,172,'¿Cómo estás hoy?','tm',11))],
+ ['gimnasio','Entrenar','fisico','Gimnasio','160 ejercicios con dibujo. Combina músculo y material, monta tu rutina y marca las series.','Ej.: isquios + barra.',
+  ()=>['Clave en pádel','Peso corporal','Mancuerna'].map((s,i)=>tG(i,tBtn(20+i*95,6,90,s,!i))).join('')+tFila(44,'Cuádriceps','14',3)+tFila(78,'Core y rotación','17',4)+tG(5,tR(20,118,280,54,'tf',14)+tT(34,140,'Sentadilla','ti',13,'start')+tT(34,158,'3 × 10','tm',11,'start')+[0,1,2].map(i=>tC(214+i*32,145,13,i<2?'ta':'tc')+tT(214+i*32,150,i<2?'✓':'3',i<2?'ts':'ti',12)).join(''))],
+ ['palas','Material y gente','palas','Tu pala y el catálogo','Lo que ganas con cada pala, aviso de overgrip, comparador y catálogo con «¿Cuál me va?».','Se entra desde Inicio.',
+  ()=>tG(0,`<ellipse class="ta" cx="66" cy="62" rx="40" ry="46"/>`+[48,66,84].map(x=>[42,60,78].map(y=>tC(x,y,3.5,'ts')).join('')).join('')+tR(60,106,12,44,'ti',5))+tG(1,tT(128,34,'Tu pala','ti',15,'start')+tT(128,54,'77 % de victorias','tm',11,'start'))+tG(2,tT(128,82,'Overgrip','ti',11,'start')+tR(128,88,160,10,'tf',5)+tR(128,88,128,10,'ta',5))+tG(3,tBtn(128,110,80,'Comparar'))+tG(4,tBtn(214,110,86,'Catálogo',1))+tG(5,tT(214,162,'¿Cuál me va?','tm',12))],
+ ['grupos','Material y gente','gente','Grupos: vuestro ranking','Crea uno o entra con un código. Los partidos que cuentes mueven el ranking. Al servidor solo van tu nombre, grupos, invitados y esos partidos.','Ej.: «Los del jueves».',
+  ()=>[['Marta','1064'],['Tú','1041'],['Javi','1012']].map(([n,p],i)=>tG(i,tR(20,8+i*36,280,30,i===1?'tf':'tc')+tT(36,28+i*36,i+1,'tm',12,'start')+tT(62,28+i*36,n,'ti',13,'start')+tT(286,28+i*36,p,'ti',14,'end'))).join('')+tG(3,tR(20,122,170,46,'tc',14)+tT(105,151,'K7F-2QM','ti',17))+tG(4,tBtn(200,131,100,'Invitar',1))],
+ ['entrenador','Modo entrenador','sesion','Modo entrenador','Actívalo en Ajustes si das clases: tus grupos, horario, clases dadas y horas, aparte de tus partidos.','Arriba en Inicio cambias de modo.',
+  ()=>tG(0,tR(60,4,200,34,'tc',17)+tR(162,7,95,28,'ta',14)+tT(110,26,'Jugador','tm',12)+tT(210,26,'Entrenador','ts',12))+[['Iniciación martes','18:00'],['Escuela del sábado','10:30'],['Competición','20:00']].map(([n,h],i)=>tFila(48+i*36,n,h,i+1)).join('')+tG(4,tT(96,172,'8 clases este mes','tm',12)+tBtn(196,154,104,'Horas'))],
+ ['pista','Modo entrenador','lista','Sesiones y modo pista','Elige ejercicios y minutos, asígnalos a un grupo y dalos con cronómetro. Al acabar se apunta sola.','Puedes repetirla cada semana.',
+  ()=>tFila(6,'1 · Volea en la red','10 min',0)+tFila(40,'2 · Globo y a la red','15 min',1)+tFila(74,'3 · Conquista la red','15 min',2)+tG(3,tR(20,112,280,60,'ta',16)+tT(40,151,'14:32','ts',30,'start')+tT(280,148,'Siguiente ›','ts',13,'end'))],
+ ['colores','Ajustes y datos','ajustes','A tu gusto','Elige una gama de colores o crea la tuya en «Tus gamas». También tu nombre y tu mochila.','Ej.: estos dibujos cambian contigo.',
+  ()=>Object.values(TEMAS).slice(0,8).map((t,i)=>tG(i,`<circle cx="${52+(i%4)*72}" cy="${34+Math.floor(i/4)*52}" r="20" fill="${t[1]}" class="tb"/>`)).join('')+tG(8,tBtn(20,122,280,'Crear una gama',1))+['Pala','Agua','Toalla','Bolas'].map((s,i)=>tG(i+9,tBtn(20+i*72,156-4,64,s))).join('')],
+ ['copia','Ajustes y datos','listo','Guarda tu copia','Tus datos viven solo en este móvil. Guarda la copia fuera de él desde Ajustes: sin ella no se recuperan.','El archivo no lleva contraseña.',
+  ()=>tG(0,tR(36,20,76,130,'tc',16)+tR(50,38,48,8,'tf',4)+tR(50,54,48,8,'tf',4)+tR(50,70,30,8,'tf',4))+tG(1,tP('M126 85h56m-12-12 12 12-12 12'))+tG(2,tP('M214 116a26 26 0 0 1-2-52 34 34 0 0 1 64-4 29 29 0 0 1 2 56Z','tf2')+tIco(234,76,'listo','tin',28))+tG(3,tT(74,170,'Tu móvil','tm',11)+tT(244,150,'Fuera del móvil','tm',11))],
+];
+const tut=$('tut');let tI=0;
+const tutVisto=()=>{try{localStorage.setItem('padel.tut','1')}catch(e){}};
+const tutNuevo=()=>{try{return !localStorage.getItem('padel.tut')}catch(e){return false}};
+const cajaTut=()=>demo||!tutNuevo()?'':`<section class="caja"><div class="fila"><p class="crece" style="margin:0"><b>¿Te enseño la app?</b><br><span class="mut">Con dibujos, en dos minutos.</span></p><button data-a="tutno">No</button><button class="pri" data-a="tutver">Ver guía</button></div></section>`;
+const dibujoTut=p=>`<svg class="tdib" viewBox="0 0 320 184" aria-hidden="true">${p[6]()}</svg>`;
+function pintaTut(){
+  const p=TUT[tI], fin=tI===TUT.length-1;
+  $('tut-n').textContent=`Paso ${tI+1} de ${TUT.length}`;$('tut-b').style.transform=`scaleX(${(tI+1)/TUT.length})`;
+  $('tut-c').innerHTML=`<div class="tpaso">${dibujoTut(p)}<p class="tcap">${p[1]}</p><h2 id="tut-t" tabindex="-1">${p[3]}</h2><p>${p[4]}</p><p class="tej">${p[5]}</p></div>`;
+  $('tut-c').scrollTop=0;
+  $('tut-a').style.visibility=tI?'':'hidden';$('tut-s').textContent=fin?'Empezar':'Siguiente';
+}
+/* un solo marco para las dos caras: el índice de ayuda y el recorrido */
+function abreTut(clave){
+  const idx=clave==='indice';
+  tut.innerHTML=idx?`<div class="tcab"><h2 id="tut-t" class="crece" tabindex="-1">Cómo funciona</h2><button data-t="cerrar">Cerrar</button></div>
+  <div class="tcue"><button class="pri" data-t="0" style="width:100%">Ver el recorrido entero</button>${[...new Set(TUT.map(p=>p[1]))].map(c=>`<h3>${c}</h3><div class="tind">${TUT.map((p,i)=>p[1]===c?`<button data-t="${i}">${ico(p[2])}<span>${p[3]}</span></button>`:'').join('')}</div>`).join('')}</div>`
+  :`<div class="tcab"><span id="tut-n" class="crece" aria-live="polite"></span><button class="enl" data-t="indice">Índice</button><button data-t="cerrar">Saltar tutorial</button></div><div class="tbar" aria-hidden="true"><i id="tut-b"></i></div>
+  <div class="tcue" id="tut-c" aria-live="polite"></div><div class="tpie"><button id="tut-a" data-t="antes">Anterior</button><button id="tut-s" class="pri" data-t="sig">Siguiente</button></div>`;
+  if(!idx){tI=+clave||0;pintaTut()}
+  if(!tut.open)tut.showModal();
+  $('tut-t').focus({preventScroll:true});
+}
+function cierraTut(){tutVisto();tut.close();pintar()}
+function pasoTut(d){
+  const n=tI+d;if(n<0)return;if(n>=TUT.length)return cierraTut();
+  tI=n;pintaTut();if(document.activeElement===$('tut-a')&&!tI)$('tut-s').focus();
+}
+tut.addEventListener('click',ev=>{const t=ev.target.closest('[data-t]')?.dataset.t;if(t===undefined)return;
+  if(t==='cerrar')cierraTut();else if(t==='antes')pasoTut(-1);else if(t==='sig')pasoTut(1);else abreTut(t)});
+tut.addEventListener('cancel',ev=>{ev.preventDefault();cierraTut()});
+tut.addEventListener('keydown',ev=>{if(!$('tut-c'))return;if(ev.key==='ArrowRight'){ev.preventDefault();pasoTut(1)}else if(ev.key==='ArrowLeft'){ev.preventDefault();pasoTut(-1)}});
+{let x0=null,y0=0;
+tut.addEventListener('touchstart',ev=>{x0=ev.touches.length===1?ev.touches[0].clientX:null;y0=ev.touches[0].clientY},{passive:true});
+tut.addEventListener('touchend',ev=>{if(x0===null||!$('tut-c'))return;const dx=ev.changedTouches[0].clientX-x0,dy=ev.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)pasoTut(dx<0?1:-1)},{passive:true});}
+
 try{navigator.storage?.persist?.()}catch(e){}
 tema();pintar();
 </script>
