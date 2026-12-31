@@ -92,6 +92,9 @@ try{
       if(m[3])c('bola fuera',dentro(m[4],m[5]));for(const g of m[7].matchAll(/([A-E]) ([\d.]+),([\d.]+)/g))c('movimiento de '+g[1],quien.includes(g[1])&&dentro(g[2],g[3]))}
     c('dibujo con rótulos',/"[^"]+"/.test(e.z||''));
   }
+  /* ni títulos ni explicaciones casi calcados entre dos ejercicios */
+  const pal=t=>new Set(t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>3)), W=L.map(e=>pal([e.o,...e.h].join(' ')));
+  for(let i=0;i<L.length;i++)for(let k=i+1;k<L.length;k++){let j=0;for(const w of W[i])if(W[k].has(w))j++;n++;if(j/(W[i].size+W[k].size-j)>.4)mal.push(`ejercicios casi iguales: ${L[i].id} y ${L[k].id}`)}
   const cu=f=>L.filter(f).length, nin=e=>e.e.includes(4)||e.e.includes(8), ad=e=>e.e.includes(18);
   document.getElementById('sal').textContent=`${mal.length?'FALLAN '+mal.length:'TODO BIEN'}\n${n} comprobaciones\n${L.length} ejercicios: ${cu(e=>nin(e)&&!ad(e))} solo niños, ${cu(e=>nin(e)&&ad(e))} para todos, ${cu(e=>!nin(e))} solo adultos y jóvenes\nPor nivel: ${[1,2,3,4].map(v=>v+'='+cu(e=>e.v.includes(v))).join(' ')}\n${mal.slice(0,60).join('\n')}`;
 }catch(e){document.getElementById('sal').textContent='FALLAN: '+e.stack}
