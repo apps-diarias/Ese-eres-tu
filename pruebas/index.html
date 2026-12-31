@@ -22,6 +22,8 @@ try{
   si('un set',[[7,6]],'uno');no('6-5 un set',[[6,5]],'uno',0);si('largo 9-7',[[9,7]],'largo');no('largo 8-7',[[8,7]],'largo',0);si('americano',[[13,11]],'ame');si('americano empate',[[12,12]],'ame');
   si('a medias 4-2',[[4,2]],'inc');si('a medias 1-1 y 3-5',[[6,4],[3,6],[3,5]],'inc');si('a medias en súper',[[6,4],[3,6],[8,7]],'inc');si('a medias 6-6',[[6,6]],'inc');
   si('a medias 6-0 y 1-0',[[6,0],[1,0]],'inc');si('a medias 6-4 y 5-2',[[6,4],[5,2]],'inc');si('a medias 2-6 y 0-3',[[2,6],[0,3]],'inc');
+  es('súper a medias 7-6 sin marcar',R([[6,4],[3,6],[7,6]],'inc')?.set,2);for(const s of [[7,6],[6,4],[9,8],[0,0],[11,10]])es('súper a medias marcado '+s,R([[6,4],[3,6],s],'inc',true),null);
+  for(const s of [[10,7],[12,10],[14,3]])es('súper marcado pero acabado o imposible '+s,R([[6,4],[3,6],s],'inc',true)?.set,2);
   no('a medias pero acabado',[[6,4],[6,3]],'inc',1);no('a medias acabado en súper',[[6,4],[3,6],[10,7]],'inc',2);no('a medias con 9-3',[[9,3]],'inc',0);no('a medias, el que no es último debe valer',[[4,2],[6,3]],'inc',0);
   es('formato por los sets',[[[6,4],[6,3]],[[6,4],[3,6],[10,8]],[[6,4]],[[9,7]]].map(s=>fmtDeSets(s)),['','stb','uno','largo']);
   es('mensaje en 10-7',/súper tie-break/.test(R([[6,4],[3,6],[10,7]]).t),true);
@@ -61,6 +63,12 @@ try{
     /* datos rotos: no dejan la app en blanco y el original queda aparte */
     localStorage.setItem('padel.zz','{"roto":');es('dato roto',ev('JSON.stringify(lee("padel.zz",[]))'),'[]');es('original aparte',localStorage.getItem('padel.zz.roto'),'{"roto":');
     localStorage.setItem('padel.zy','[null,{"id":"a1","fecha":"2026-01-01"},{"id":"a2"}]');es('entradas rotas fuera',ev('leeL("padel.zy",x=>conId(x)&&conF(x)).length'),1);
+    /* un súper tie-break a medias se guarda y no suma como set ni al pasarlo a otro */
+    ev('formulario(null,true,"ya");[[6,4],[3,6],[7,6]].forEach((s,k)=>s.forEach((v,i)=>$("s"+k+i).value=v));$("f-fmt").value="inc";pintaFmt()');es('casilla a la vista',d.getElementById('f-stbl').hidden,false);
+    d.getElementById('f-stb').click();ev('ed.id="zz1";guardaForm();dlgIni=estadoDlg();cierra()');es('súper a medias guardado',ev('(x=>[x.fmt,x.st3,marcaT(x)[2],malMarcador(x),setsV(x).length,juegos(x)])(xs.find(y=>y.id==="zz1"))'),['inc',1,'[7-6]',null,2,[9,10]]);
+    es('y pasado por QR',ev('(x=>[x.fmt,x.st3,x.sets[2]])(decPartido(codPartido(xs.find(y=>y.id==="zz1"))).x)'),['inc',1,[7,6]]);ev('xs=xs.filter(y=>y.id!=="zz1");guardar()');
+    /* restaurar: lo del móvil no cambia y solo entra lo que falta */
+    es('suma',ev('suma([{id:"a",n:1}],[{id:"a",n:2},{id:"b",n:3}])'),[{id:'a',n:1},{id:'b',n:3}]);
     /* preparar no pregunta lo que solo se sabe después */
     toca('nav .mas');toca('[data-a=prepara]');es('preparar sin golpes ni resultado',[...['f-gol','f-res']].map(i=>!!d.getElementById(i).offsetParent),[false,false]);ev('dlgIni=estadoDlg();cierra()');
     /* pasar a un rival: se ve desde su lado y dos giros dejan el marcador igual */
