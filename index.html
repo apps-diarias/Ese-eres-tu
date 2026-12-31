@@ -46,6 +46,10 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px}
 nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--card);border-top:1px solid var(--linea);padding:6px max(8px,calc(50% - 260px)) calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
 nav button{border:0;background:none;font-size:12px;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px;color:var(--mut)}
 nav button[aria-current=page]{color:var(--ink)}nav button .ic{width:50px;height:28px;padding:3px 0;border-radius:14px}nav button[aria-current=page] .ic{background:color-mix(in srgb,var(--acc) 26%,var(--card))}
+/* cambio de modo, y aspecto del modo entrenador: cabecera y menú en negativo */
+.rol{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:18px;background:var(--card);border:1px solid var(--linea)}.rol button{border:0;background:none;border-radius:14px;min-height:44px;color:var(--mut)}.rol button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+html.me{background:var(--ink)}.me body{min-height:100vh}.me main{padding-top:0}.me main>header{background:var(--ink);color:var(--bg);padding:14px 0;box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax)}.me main>header .mut{color:color-mix(in srgb,var(--bg) 78%,var(--ink))}.me main>header button:not(.pri){color:var(--ink)}.me main>.aviso:first-child{margin-top:14px}
+.me nav{background:var(--ink);border-color:var(--ink)}.me nav button:not(.mas){color:color-mix(in srgb,var(--bg) 74%,var(--ink))}.me nav button[aria-current=page]{color:var(--bg)}.me nav button[aria-current=page] .ic{background:color-mix(in srgb,var(--bg) 24%,var(--ink))}
 nav .mas{background:var(--acc);color:var(--sobre);border-radius:18px;justify-content:center}
 svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 dialog{width:min(100vw,520px);max-width:100vw;max-height:92vh;max-height:92dvh;margin:auto auto 0;border:0;border-radius:26px 26px 0 0;background:var(--bg);color:var(--ink);padding:18px 16px 0;overflow:auto;overscroll-behavior:contain}
@@ -211,7 +215,7 @@ const $=id=>document.getElementById(id), dlg=$('dlg');
 const GOLPES={saque:'Saque',resto:'Resto',volea:'Volea',bandeja:'Bandeja',vibora:'Víbora',remate:'Remate',fondo:'Fondo',pared:'Salida de pared',globo:'Globo'};
 const COMPS=['Amistoso','Liga','Torneo','FMP'];
 const TEMAS={laser:['Naranja láser','#ff5a1f','#fff3e3'],brasa:['Naranja noche','#ff6a2b','#1c120d'],magenta:['Magenta','#e0127b','#fff0f7'],violeta:['Ultravioleta','#6a2cff','#f3eeff'],berenjena:['Verde ácido','#b9f227','#241130'],coral:['Coral','#ff6f61','#2a0f14'],cancha:['Azul pista','#1463ff','#eef4ff'],hierba:['Césped','#0f8649','#eef8ef'],tinta:['Blanco y negro','#111111','#f7f5f2']};
-const PATHS={listo:'<path d="M4 12.500l5.500 5.500L20 6.500"/>',fisico:'<path d="M3 12h4l2.500-6 4 12 2.500-6H21"/>',palas:'<ellipse cx="12" cy="9" rx="7" ry="7"/><path d="M12 16v6M10 22h4"/><path d="M9.5 7h.01M14.5 7h.01M12 10h.01"/>',inicio:'<path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>',lista:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',mas:'<path d="M12 5v14M5 12h14"/>',stats:'<path d="M5 20v-8M12 20V4M19 20v-11"/>',entrenador:'<path d="M7 7v10M17 7v10M3.500 9.500v5M20.500 9.500v5M7 12h10"/>',atras:'<path d="M15 5l-7 7 7 7"/>',sigue:'<path d="M9 5l7 7-7 7"/>',ajustes:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/>'};
+const PATHS={sesion:'<path d="M8 5H5v16h14V5h-3"/><path d="M9 3h6v4H9zM9 12h6M9 16h4"/>',listo:'<path d="M4 12.500l5.500 5.500L20 6.500"/>',fisico:'<path d="M3 12h4l2.500-6 4 12 2.500-6H21"/>',palas:'<ellipse cx="12" cy="9" rx="7" ry="7"/><path d="M12 16v6M10 22h4"/><path d="M9.5 7h.01M14.5 7h.01M12 10h.01"/>',inicio:'<path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>',lista:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',mas:'<path d="M12 5v14M5 12h14"/>',stats:'<path d="M5 20v-8M12 20V4M19 20v-11"/>',entrenador:'<path d="M7 7v10M17 7v10M3.500 9.500v5M20.500 9.500v5M7 12h10"/>',atras:'<path d="M15 5l-7 7 7 7"/>',sigue:'<path d="M9 5l7 7-7 7"/>',ajustes:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/>'};
 const ico=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${PATHS[n]}</svg>`;
 const PISTA='<svg class="pista" viewBox="0 0 100 160" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="5" y="5" width="90" height="150"/><path d="M5 35h90M5 125h90M50 35v90M0 80h100"/></svg>';
 
@@ -384,7 +388,7 @@ function tema(){
   v('--acc',acc);v('--bg',bg);v('--ink',ink);v('--sobre',contraste(acc,'#ffffff')>contraste(acc,'#1a0d07')?'#ffffff':'#1a0d07');
   v('--card',os?`color-mix(in srgb,#fff 7%,${bg})`:`color-mix(in srgb,#fff 72%,${bg})`);
   v('--ok',os?'#63d69a':'#146c43');v('--ko',os?'#ff8b80':'#b3261e');st.colorScheme=os?'dark':'light';
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=bg;
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=document.documentElement.classList.contains('me')?ink:bg;
 }
 
 /* ---------- piezas ---------- */
@@ -410,27 +414,36 @@ function previa(x){
 /* ---------- vistas ---------- */
 let tab='inicio', mes=hoy().slice(0,7), dia='', periodo='todo';
 /* cuatro sitios: Inicio, Partidos, Tu juego (estadísticas y progreso) y Entrenar (ejercicios y físico). Lo demás cuelga de Inicio */
+/* dos modos con los mismos datos en el móvil: jugador (tus partidos) y entrenador (las clases que das).
+   El cambio sale en Inicio a quien da clases; el resto lo activa desde Inicio o Ajustes */
+const esDada=e=>e.tipo==='dada', mios=()=>entrenos.filter(e=>!esDada(e));
+const esEntr=()=>cfg.entr??((cfg.metas||[]).includes('clase')||entrenos.some(esDada));
+const modoE=()=>esEntr()&&cfg.rol==='entr';
+const TABE=['inicio','entrenador','clases','ajustes'];
+const rolSeg=()=>esEntr()?`<div class="rol" role="group" aria-label="Modo de la app">${[['jug','Jugador'],['entr','Entrenador']].map(([k,t])=>`<button data-a="rol" data-k="${k}" aria-pressed="${(k==='entr')===modoE()}">${t}</button>`).join('')}</div>`:'';
+function ponRol(k){cfg.rol=k;if(k==='entr')cfg.entr=true;pon('padel.cfg',cfg);ef=EF0();entV='lista';dia='';tab='inicio';pintar();scrollTo(0,0);anima($('vista'),'aparece')}
 const SITIO={stats:'stats',progreso:'stats',entrenador:'entrenador',fisico:'entrenador',partidos:'partidos',diario:'partidos',torneo:'partidos'};
 const sitio=(t,l,extra='')=>`<header><h1>${t}</h1>${extra}</header><div class="sub" role="group" aria-label="${t}">${l.map(([k,n])=>`<button data-a="tab" data-k="${k}" ${tab===k?'aria-current="true"':''}>${n}</button>`).join('')}</div>`;
 /* la misma que en sw-padel.js: lo comprueban las pruebas */
-const VER=30;
+const VER=31;
 const cabPartidos=()=>sitio('Partidos',[['partidos','Calendario'],['diario','Diario']],'<button data-a="marcador">Marcador</button>');
-const cabJuego=()=>sitio('Tu juego',[['stats','Estadísticas'],['progreso','Progreso']]), cabEntrena=x=>sitio('Entrenar',[['entrenador','Modo entrenador'],['fisico','Físico']],x);
+const cabJuego=()=>sitio('Tu juego',[['stats','Estadísticas'],['progreso','Progreso']]), cabEntrena=x=>sitio('Entrenar',[['entrenador','Ejercicios'],['fisico','Físico']],x);
 /* bienvenida: el nombre y, debajo, cómo va el mes en una frase */
 function saludo(j,rm,ra){
   const n=(cfg.nombre||'').trim(), f=!j.length?'':rm.n?`Este mes llevas ${rm.n} ${rm.n===1?'partido':'partidos'}${rm.d?` y ${rm.g} ${rm.g===1?'victoria':'victorias'}`:''}.${ra.tipo==='g'&&ra.act>2?` ¡${ra.act} seguidas!`:''}`:`Tu último partido fue el ${larga(j.at(-1).fecha)}.`;
   return `<div class="hola"><h1>${n?'Hola, '+esc(n):esNuevo()?NOMBRE:'¡Hola!'}</h1>${f?`<p class="mut">${f}</p>`:''}${n||demo||esNuevo()?'':'<button class="enl" data-a="nombre">Pon tu nombre</button>'}</div>`;
 }
 function vInicio(){
+  if(modoE())return vInicioE();
   const j=jugados(), f=futuros()[0], falta=sinResultado(), m=hoy().slice(0,7), rm=resumen(j.filter(x=>x.fecha.startsWith(m))), ra=racha(j);
   return `<header class="una">${saludo(j,rm,ra)}<div class="fila">${!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone?'<button data-a="instalar">Instalar</button>':''}<button class="gear" data-a="tab" data-k="ajustes" aria-label="Ajustes">${ico('ajustes')}</button></div></header>
+  ${rolSeg()}
   <section class="hero">${PISTA}${f?`<p>Próximo partido · ${larga(f.fecha)}${f.hora?' · '+f.hora:''}</p><div class="d">${cuentaAtras(f)}</div><p>${f.companero?'Con '+esc(f.companero):'Sin compañero'}${rivales(f).length?' contra '+esc(juntaY(rivales(f))):''}${f.club?' · '+esc(f.club):''}</p>${sinConf(f).length||faltan(f)?`<p><b>${esc(estadoGente(f))}</b></p>`:''}${f.objetivo?`<p><b>Objetivo:</b> ${esc(f.objetivo)}</p>`:''}<div class="fila">${f.fecha===hoy()?`<button data-a="cerrar" data-id="${f.id}">Cerrar partido</button><button class="sec" data-a="marcador" data-id="${f.id}">Abrir marcador</button><button class="sec" data-a="ver" data-id="${f.id}">Ver previa</button>`:`<button data-a="ver" data-id="${f.id}">Ver previa</button><button class="sec" data-a="ics" data-id="${f.id}">Al calendario</button>`}</div>`
     :esNuevo()?`<p>Tu diario de pádel</p><div class="d jug">¿Jugamos?</div><p>Cuatro preguntas rápidas y la app se adapta a ti.</p><div class="fila" style="margin-top:10px"><button data-a="hola">Empezar</button><button class="sec" data-a="demo">Ver un ejemplo</button></div>`
     :`<p>Sin partidos a la vista</p><div class="d jug">¿Jugamos?</div><div class="fila" style="margin-top:10px"><button data-a="prepara">Preparar partido</button><button class="sec" data-a="directo">Ya he jugado</button></div>`}</section>
 
   ${MC&&MC.p?`<button class="wbtn" data-a="marcador"><b>Partido en marcha</b><span>${setsMC(simula(MC.p,MC.c)).map(s=>s.join('-')).join(' ')||'Primer juego'} · toca para seguir o apuntarlo</span></button>`:''}
   ${esNuevo()?cajaHola():''}${avisosInicio(falta)}
-  ${cajaClases()}
   ${!j.length?'':`<section class="caja ult"><h2>Último partido</h2>${tarjeta(j.at(-1))}${j.length>1?`<div class="fila" style="margin-top:10px"><span class="mut crece">Tus últimos ${Math.min(5,j.length)}</span><div class="forma">${j.slice(-5).map(x=>{const r=resultado(x);return `<i class="${r}">${r==='g'?'V':r==='p'?'D':'–'}</i>`}).join('')}</div></div>`:''}</section>`}
   ${cajaNivel()}
   ${foco?focoHTML():cajaFoco()}
@@ -441,14 +454,14 @@ function linea(v){const mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1,p=v.map((
   return `<svg class="graf" viewBox="0 0 320 68" role="img" aria-label="Evolución de ${num(v[0])} a ${num(v.at(-1))}"><polyline fill="none" stroke="var(--acc)" stroke-width="3.500" stroke-linejoin="round" points="${p.join(' ')}"/>${p.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.500" fill="var(--ink)"/>`).join('')}</svg>`}
 function vPartidos(){
   const [y,m]=mes.split('-').map(Number), hueco=(new Date(y,m-1,1).getDay()+6)%7, n=new Date(y,m,0).getDate();
-  const ent=new Set(entrenos.map(e=>e.fecha));let cel='LMXJVSD'.split('').map(d=>`<small>${d}</small>`).join('')+'<span></span>'.repeat(hueco);
+  const ent=new Set(mios().map(e=>e.fecha));let cel='LMXJVSD'.split('').map(d=>`<small>${d}</small>`).join('')+'<span></span>'.repeat(hueco);
   for(let d=1;d<=n;d++){const f=mes+'-'+pad(d), a=xs.filter(x=>x.fecha===f);
     cel+=`<button data-a="dia" data-d="${f}" class="${a.length?'hay':''} ${f===hoy()?'hoy':''}" aria-pressed="${dia===f}" aria-label="${larga(f)}${a.length?', '+a.length+(a.length===1?' partido':' partidos'):''}${ent.has(f)?', entreno':''}">${d}<span class="pts">${a.map(x=>`<i class="${resultado(x)}"></i>`).slice(0,3).join('')}${ent.has(f)?'<i class="en"></i>':''}</span></button>`}
   const l=xs.filter(x=>dia?x.fecha===dia:x.fecha.startsWith(mes)).sort(orden).reverse();
   const cab=cabPartidos()+`<div class="cmarcas" style="margin-top:0"><button data-a="torneos">Torneos</button><button data-a="pegar">Pegar partido</button><button data-a="galeria">Galería</button></div>
   ${xs.length>5?`<label class="cbusca" style="margin:0"><span class="sr">Buscar partidos</span><input id="pq" type="search" enterkeyhint="search" placeholder="Busca jugador, club o nota" value="${esc(pq)}" autocomplete="off"></label>`:''}`;
   /* los próximos se ven siempre, aunque caigan en otro mes */
-  const fu=dia?[]:futuros(), resto=l.filter(x=>!fu.includes(x)), en=dia?entrenos.filter(e=>e.fecha===dia):[];
+  const fu=dia?[]:futuros(), resto=l.filter(x=>!fu.includes(x)), en=dia?mios().filter(e=>e.fecha===dia):[];
   return cab+`<div id="pres" ${pq.trim()?'':'hidden'}>${pq.trim()?resBusca():''}</div><div id="pmes" ${pq.trim()?'hidden':''}><section class="caja"><div class="fila"><button data-a="mes" data-n="-1" aria-label="Mes anterior">${ico('atras')}</button><b class="crece d" style="text-align:center;text-transform:none">${mesTxt(mes)}</b><button data-a="mes" data-n="1" aria-label="Mes siguiente">${ico('sigue')}</button></div><div class="cal" style="margin-top:10px">${cel}</div></section>
   ${fu.length?`<div class="fila"><h3 class="crece" style="margin:0">Próximos</h3><button data-a="icstodos">Al calendario</button></div>${fu.map(tarjeta).join('')}<h3 style="margin:6px 0 0">${mesTxt(mes)}</h3>`:''}
   ${resto.map(tarjeta).join('')||(en.length?'':`<p class="mut" style="text-align:center">${dia?'Nada apuntado ese día.':fu.length?'Sin más partidos este mes.':'No hay partidos este mes.'}</p>${dia||fu.length?'':`<div class="fila" style="justify-content:center"><button data-a="nuevo">Apuntar partido</button>${xs.length||demo?'':'<button data-a="demo">Ver un ejemplo</button>'}</div>`}`)}${en.map(filaEntreno).join('')}
@@ -580,6 +593,7 @@ function vAjustes(){
   const {acc,bg}=colores();
   return volver('Ajustes')+`
   <section class="caja"><h2>Tu nombre</h2><label style="margin:0">Aparece en marcadores y tarjetas<input id="minombre" maxlength="20" value="${esc(cfg.nombre||'')}" placeholder="Yo" autocomplete="off"></label><button data-a="hola" style="width:100%;margin-top:10px">Nivel, lado y qué buscas</button><button data-a="nombres" style="width:100%;margin-top:8px">Nombres de tu gente</button></section>
+  <section class="caja"><h2>Modo entrenador</h2><p class="mut">${esEntr()?'Se cambia arriba, en Inicio. Si lo quitas, tus clases y sesiones siguen guardadas.':'Para quien da clases: prepara sesiones, dalas con cronómetro y lleva la cuenta de tus horas, aparte de tus partidos.'}</p><div class="fila">${esEntr()?`<button class="pri" data-a="rol" data-k="${modoE()?'jug':'entr'}">Pasar a ${modoE()?'jugador':'entrenador'}</button><button data-a="rolfuera">Quitarlo</button>`:'<button class="pri" data-a="rol" data-k="entr">Activar</button>'}</div></section>
   <section class="caja"><h2>Colores</h2><div class="temas">${Object.entries(TEMAS).map(([k,t])=>`<button data-a="tema" data-k="${k}" aria-pressed="${cfg.tema===k&&!cfg.acc&&!cfg.bg}"><i style="background:linear-gradient(115deg,${t[1]} 55%,${t[2]} 55%)"></i>${t[0]}</button>`).join('')}</div>
   <div class="fila" style="margin-top:12px"><span class="crece">Color principal</span><input type="color" data-c="acc" value="${acc}" aria-label="Color principal"></div><div class="fila"><span class="crece">Fondo</span><input type="color" data-c="bg" value="${bg}" aria-label="Color de fondo"></div></section>
 
@@ -588,7 +602,13 @@ function vAjustes(){
   <button data-a="instalar">Crear acceso directo</button><p style="text-align:center"><a href="privacidad.html" style="color:inherit;display:inline-block;padding:12px">Privacidad: qué se guarda y dónde</a><br><small class="mut">Versión ${VER}</small></p>`;
 }
 function pintar(){
-  $('vista').innerHTML=(demo?'<div class="aviso"><span>Estás viendo datos de ejemplo.</span><button data-a="salirdemo">Salir</button></div>':'')+({inicio:vInicio,partidos:vPartidos,diario:vDiario,stats:vStats,palas:vPalas,progreso:vProgreso,gastos:vGastos,ajustes:vAjustes,fisico:vFisico,catalogo:vCatalogo,grupos:vGrupos,entrenador:vEntrenador,torneo:vTorneo})[tab]();if(tab==='ajustes')pintaProt();if(tab==='inicio'||tab==='diario')pintaFotos($('vista'));
+  /* algo de jugador abierto desde un enlace o un aviso: se pasa a su modo */
+  if(modoE()&&!TABE.includes(tab)){cfg.rol='jug';pon('padel.cfg',cfg)}
+  const me=modoE();if(!me&&tab==='clases')tab='inicio';
+  if(document.documentElement.classList.contains('me')!==me){document.documentElement.classList.toggle('me',me);tema()}
+  $('vista').innerHTML=(demo?'<div class="aviso"><span>Estás viendo datos de ejemplo.</span><button data-a="salirdemo">Salir</button></div>':'')+({inicio:vInicio,partidos:vPartidos,diario:vDiario,stats:vStats,palas:vPalas,progreso:vProgreso,gastos:vGastos,ajustes:vAjustes,fisico:vFisico,catalogo:vCatalogo,grupos:vGrupos,entrenador:vEntrenador,clases:vClases,torneo:vTorneo})[tab]();if(tab==='ajustes')pintaProt();if(tab==='inicio'||tab==='diario')pintaFotos($('vista'));
+  if(me){const act=tab==='entrenador'?(entV==='lista'?'lista':'sesiones'):tab;
+    $('nav').innerHTML=[['inicio','Inicio','inicio'],['lista','Ejercicios','entrenador'],['mas','Apuntar','mas'],['sesiones','Sesiones','sesion'],['clases','Clases','lista']].map(([k,t,i])=>`<button ${k==='mas'?'class="mas" data-a="nuevoe"':`data-a="${k==='lista'||k==='sesiones'?'evista':'tab'}" data-k="${k}"`} ${k===act||k==='inicio'&&tab==='ajustes'?'aria-current="page"':''}>${ico(i)}${t}</button>`).join('');return}
   $('nav').innerHTML=[['inicio','Inicio'],['partidos','Partidos'],['mas','Apuntar'],['stats','Tu juego'],['entrenador','Entrenar']].map(([k,t])=>`<button ${k==='mas'?'class="mas" data-a="nuevo"':`data-a="tab" data-k="${k}"`} ${k===(SITIO[tab]||'inicio')?'aria-current="page"':''}>${ico(k==='partidos'?'lista':k)}${t}</button>`).join('');
 }
 
@@ -636,7 +656,7 @@ function formApuntar(){
   abre(`<h2>${p.length?'¿Ya has jugado?':'¿Qué toca?'}</h2>${p.map((x,i)=>`<button class="paso ${i?'':'pri'}" data-a="cerrar" data-id="${x.id}">${ico('listo')}<span><b>Cerrar partido</b><small>${esc([larga(x.fecha),conQuien(x)].filter(Boolean).join(' · '))}</small></span></button>`).join('')}
   <button class="paso ${p.length?'':'pri'}" data-a="prepara">${ico('lista')}<span><b>Preparar un partido</b><small>Fecha, gente y un objetivo</small></span></button>
   <button class="paso" data-a="directo">${ico('mas')}<span><b>Registrar post-partido directamente</b><small>Ya has jugado y no lo tenías apuntado</small></span></button>
-  ${[['clase','Entreno o clase','Clase, gimnasio u otro deporte'],['dada','Clase que doy','Para llevar la cuenta de tus clases']].filter(([k])=>k!=='dada'||(cfg.metas||[]).includes('clase')||entrenos.some(e=>e.tipo==='dada')).map(([k,t,s])=>`<button class="paso" data-a="entreno" data-k="${k}">${ico('fisico')}<span><b>${t}</b><small>${s}</small></span></button>`).join('')}
+  <button class="paso" data-a="entreno" data-k="clase">${ico('fisico')}<span><b>Entreno o clase</b><small>Clase que recibes, gimnasio u otro deporte</small></span></button>
   <div class="pie"><button data-a="cancelar">Cerrar</button></div>`);
 }
 /* ideas de objetivo: una cosa concreta que se pueda contestar con sí o no al acabar */
@@ -918,7 +938,7 @@ function limpiaPartido(x){return alDia({...x,hora:/^\d\d:\d\d$/.test(x.hora)?x.h
   objetivo:txt(x.objetivo,80),cumplido:cumpDe(logroOk(x.logro))||deLista(x.cumplido,['si','parcial','no']),logro:logroOk(x.logro)||undefined,notas:txt(x.notas),nComp:numO(x.nComp,0,7),nRiv:numO(x.nRiv,0,7),coste:numO(x.coste,0,999),lista:strs(x.lista,30),conf:enL(x.conf,HUEP),refl:limpiaRefl(x.refl),pala:x.pala||'',gr:limpiaLink(x.gr)})}
 function limpiaCfg(c){const o={};if(!c||typeof c!=='object')return o;
   if(Object.hasOwn(TEMAS,c.tema))o.tema=c.tema;for(const k of ['acc','bg'])if(/^#[0-9a-f]{6}$/i.test(c[k]))o[k]=c[k];
-  if(Array.isArray(c.metas))o.metas=c.metas.filter(m=>Object.hasOwn(METAS,m));for(const k of ['mas','entYo','hola'])if(typeof c[k]==='boolean')o[k]=c[k];
+  if(Array.isArray(c.metas))o.metas=c.metas.filter(m=>Object.hasOwn(METAS,m));for(const k of ['mas','entr','hola'])if(typeof c[k]==='boolean')o[k]=c[k];if(c.rol==='entr'||c.rol==='jug')o.rol=c.rol;
   if(typeof c.nombre==='string')o.nombre=c.nombre.slice(0,20);if(typeof c.well==='boolean')o.well=c.well;if(idOk(c.pala))o.pala=c.pala;if(['Drive','Revés'].includes(c.lado))o.lado=c.lado;
   if(['principiante','intermedio','avanzado','pro'].includes(c.nivCal))o.nivCal=c.nivCal;if(Object.hasOwn(ANOS,c.anos))o.anos=c.anos;if(+c.gripH>=2&&+c.gripH<=60)o.gripH=+c.gripH;if(hay(c.nivelIni)&&+c.nivelIni>=0&&+c.nivelIni<=7)o.nivelIni=+c.nivelIni;return o}
 function limpiaRetos(r){return{metas:Object.fromEntries(Object.keys(RETOS).filter(k=>Number.isFinite(r.metas?.[k])).map(k=>[k,Math.max(0,Math.round(r.metas[k]))])),
@@ -1108,7 +1128,7 @@ function formHola(){
 }
 function guardaHola(){
   const p=$('h-pt')?.value.trim().replace(',','.')||'', v=parseFloat(p);if(p&&!(v>=0&&v<=7))return falla('h-pt','El nivel va de 0 a 7.');
-  cfg.nombre=$('h-nom').value.trim();if(hv.niv)cfg.nivCal=hv.niv;cfg.lado=hv.lado;cfg.metas=hv.metas;cfg.hola=true;
+  cfg.nombre=$('h-nom').value.trim();if(hv.niv)cfg.nivCal=hv.niv;cfg.lado=hv.lado;if(hv.metas.includes('clase')&&!(cfg.metas||[]).includes('clase')){cfg.entr=true;if(hv.metas.length===1)cfg.rol='entr'}cfg.metas=hv.metas;cfg.hola=true;
   if(p){niveles.push({f:hoy(),v});pon('padel.niveles',niveles)}
   /* solo si aún no hay de dónde partir: con partidos o niveles apuntados no se toca */
   else if(hv.niv&&!niveles.length&&!jugados().length)cfg.nivelIni=NIVH[hv.niv][1];
@@ -1127,11 +1147,38 @@ function avisosInicio(falta){
   return (cfg.well&&!wellness.some(w=>w.fecha===hoy())?'<button class="wbtn" data-a="well"><b>¿Cómo estás hoy?</b><span>Se rellena en 20 segundos</span></button>':'')
   +l.slice(0,masAv?l.length:1).join('')+(l.length>1?`<button class="enl" data-a="masav" aria-expanded="${masAv}">${masAv?'Ver menos avisos':l.length===2?'Ver otro aviso':`Ver otros ${l.length-1} avisos`}</button>`:'');
 }
-/* para quien da clases: cuántas y cuántas horas, y los dos botones que usa */
-function cajaClases(){
-  const c=entrenos.filter(e=>e.tipo==='dada'&&e.fecha<=hoy());if(!(cfg.metas||[]).includes('clase')&&c.filter(e=>e.fecha>menos(hoy(),60)).length<3)return '';
-  const L=lunes(hoy()), m=hoy().slice(0,7), y=hoy().slice(0,4), k=(t,l)=>`<div><b>${l.length}</b><span class="mut">${t}<br>${num(l.reduce((s,e)=>s+(+e.min||0),0)/60)} h</span></div>`;
-  return `<section class="caja"><h2>Tus clases</h2><div class="kpis">${k('esta semana',c.filter(e=>e.fecha>=L))}${k('este mes',c.filter(e=>e.fecha.startsWith(m)))}${k('en '+y,c.filter(e=>e.fecha.startsWith(y)))}</div><div class="dos" style="margin-top:10px"><button data-a="tab" data-k="entrenador">Buscar ejercicios</button><button class="pri" data-a="entreno" data-k="dada">Apuntar clase</button></div></section>`;
+/* ---------- modo entrenador ---------- */
+const dadas=()=>entrenos.filter(e=>esDada(e)&&e.fecha<=hoy()), hDe=l=>l.reduce((s,e)=>s+(+e.min||0),0)/60;
+let mesC=hoy().slice(0,7), limC=10;
+function vInicioE(){
+  const c=dadas(), n=(cfg.nombre||'').trim(), L=lunes(hoy()), m=hoy().slice(0,7), s=sesA.ej.length, u=c.at(-1);
+  /* la sesión que toca: la usada hace menos, y si ninguna se ha usado, la última que has montado */
+  const ses=[...sesiones].reverse().sort((a,b)=>(b.notas.at(-1)?.f||'').localeCompare(a.notas.at(-1)?.f||'')), k=(t,l)=>`<div><b>${l.length}</b><span class="mut">${t}<br>${num(hDe(l))} h</span></div>`;
+  return `<header class="una"><div class="hola"><h1>${n?'Hola, '+esc(n):'¡Hola!'}</h1><p class="mut">Modo entrenador</p></div><button class="gear" data-a="tab" data-k="ajustes" aria-label="Ajustes">${ico('ajustes')}</button></header>
+  ${rolSeg()}
+  <section class="hero">${PISTA}<p>${s?`Tienes una a medias, con ${nEj(s)}`:'Tu próxima clase'}</p><div class="d jug">¿Qué toca?</div><div class="fila" style="margin-top:10px"><button data-a="snueva">${s?'Seguir con la sesión':'Preparar sesión'}</button><button class="sec" data-a="entreno" data-k="dada">Ya la he dado</button></div></section>
+  ${cajaCopia()}
+  ${ses.length?`<section class="caja"><div class="fila"><h2 class="crece" style="margin:0">Tus sesiones</h2>${ses.length>3?'<button data-a="evista" data-k="sesiones">Ver todas</button>':''}</div>${ses.slice(0,3).map(x=>`<div class="fila" style="margin-top:10px"><button class="entc crece" data-a="sver" data-id="${x.id}"><b>${esc(x.nombre)}</b><span class="mut">${resumenSes(x)}</span></button><button class="pri" data-a="sempieza" data-id="${x.id}">Empezar</button></div>`).join('')}</section>`
+    :'<section class="caja"><h2>Monta tu primera sesión</h2><p>Elige ejercicios, ponles minutos y la app te los va enseñando en la pista con el tiempo.</p><button data-a="evista" data-k="lista" style="width:100%">Ver ejercicios</button></section>'}
+  ${c.length?`<section class="caja"><h2>Clases dadas</h2><div class="kpis">${k('esta semana',c.filter(e=>e.fecha>=L))}${k('este mes',c.filter(e=>e.fecha.startsWith(m)))}${k('en '+m.slice(0,4),c.filter(e=>e.fecha.startsWith(m.slice(0,4))))}</div></section>
+  <h3 class="tl">De tu última clase</h3>${entradaD(u)}`:''}`;
+}
+/* el registro: mes a mes, con lo que más se ha trabajado y un texto para pasar las horas al club */
+function vClases(){
+  const c=dadas(), l=c.filter(e=>e.fecha.startsWith(mesC)).reverse(), v=new Map();
+  l.filter(e=>e.contenido).forEach(e=>{const q=claveN(e.contenido);v.set(q,{k:e.contenido,n:(v.get(q)?.n||0)+1})});const g=[...v.values()].filter(x=>x.n>1).sort((a,b)=>b.n-a.n).slice(0,3);
+  const cab=`<header><h1>Clases</h1><button class="pri" data-a="entreno" data-k="dada">Apuntar</button></header>`;
+  if(!c.length)return cab+'<section class="caja"><h2>Aquí irán tus clases</h2><p>Apunta cada clase que des, o empieza una sesión en la pista y se apunta al terminar. Verás tus horas de cada mes.</p></section>';
+  return cab+`<div class="fila"><button data-a="mesc" data-n="-1" aria-label="Mes anterior">${ico('atras')}</button><b class="crece d" style="text-align:center;text-transform:none">${mesTxt(mesC)}</b><button data-a="mesc" data-n="1" aria-label="Mes siguiente" ${mesC>=hoy().slice(0,7)?'disabled':''}>${ico('sigue')}</button></div>
+  ${l.length?`<section class="caja"><div class="kpis" style="grid-template-columns:1fr 1fr"><div><b>${l.length}</b><span class="mut">${l.length===1?'clase':'clases'}</span></div><div><b>${num(hDe(l))}</b><span class="mut">horas</span></div></div>${g.length?`<p>Lo que más has trabajado: ${juntaY(g.map(x=>`<b>${esc(x.k)}</b>`))}.</p>`:''}<button data-a="clcopia" style="width:100%;margin-top:10px">Copiar horas del mes</button></section>${l.slice(0,limC).map(entradaD).join('')}${l.length>limC?`<button data-a="clmas" style="width:100%">Ver más (${l.length-limC})</button>`:''}`:'<p class="mut" style="text-align:center">Ninguna clase apuntada ese mes.</p>'}`;
+}
+function formHorasC(){
+  const l=dadas().filter(e=>e.fecha.startsWith(mesC));
+  abre(`<h2>Horas de ${mesTxt(mesC).toLowerCase()}</h2><p class="mut">Repásalo antes de pasarlo. Puedes cambiarlo aquí.</p><label>Texto<textarea id="dc-t" rows="11">${esc([`Clases de ${mesTxt(mesC).toLowerCase()}`,`${cuantos(l.length,'clase','clases')}, ${num(hDe(l))} h`,'',...l.map(e=>`- ${larga(e.fecha)}${+e.min?`: ${e.min} min`:''}${e.contenido?` · ${e.contenido}`:''}`)].join('\n'))}</textarea></label><div class="pie"><button data-a="cancelar">Cerrar</button><button class="pri" data-a="dcopia">Copiar texto</button></div>`);
+}
+function formApuntarE(){
+  const p=(a,i,t,s,c='')=>`<button class="paso ${c}" ${a}>${ico(i)}<span><b>${t}</b><small>${s}</small></span></button>`;
+  abre(`<h2>¿Qué toca?</h2>${p('data-a="entreno" data-k="dada"','listo','Apuntar una clase','Ya la has dado: día, duración y qué trabajasteis','pri')}${p('data-a="esnueva"','sesion',sesA.ej.length?'Seguir con la sesión a medias':'Preparar una sesión','Eliges ejercicios y minutos')}${sesiones.length?p('data-a="esesiones"','sigue','Empezar una sesión en pista','Con cronómetro; al acabar se apunta sola la duración'):''}<div class="pie"><button data-a="cancelar">Cerrar</button></div>`);
 }
 /* lo que no tiene pestaña propia, más lo que hayas dicho que buscas */
 function losMenus(){
@@ -1143,12 +1190,12 @@ function losMenus(){
   return `<h3 class="tl">También tienes</h3><div class="lis cua">${[arriba&&gr,
     (jugados().length||entrenos.length)&&f('data-a="dir" data-k="mes"','Tu diario',nR?`${nR} ${nR===1?'reflexión escrita':'reflexiones escritas'}`:'Lo que te llevas de cada partido'),
     u&&n.h.length<3&&f(ir('progreso'),'Tu nivel',`Último partido: ${u.d>=0?'+':''}${dec(u.d)}`,dec(n.R)),
-    (mt.includes('mejorar')||mt.includes('clase'))&&f(ir('entrenador'),'Modo entrenador',sesiones.length?sesiones.length+(sesiones.length===1?' sesión montada':' sesiones montadas'):'Más de 120 ejercicios, con dibujo animado'),
+    mt.includes('mejorar')&&f(ir('entrenador'),'Ejercicios','Para entrenar tú, con dibujo animado'),
     mt.includes('cuerpo')&&f(ir('fisico'),'Calentamiento','Guiado, antes de jugar'),
     p?f(ir('palas'),esc(nombrePala(p)),grip?`Toca cambiar el overgrip: ${num(s.gripH)} h`:'La pala que usas ahora',s.r.d?s.r.pc+' %':''):f(ir('palas'),'Palas','Mira con cuál juegas mejor'),
     f(ir('gastos'),'Gastos',todosGastos().length?'Este mes':'Cuánto te cuesta jugar',todosGastos().length?Math.round(gm)+' €':''),
     jugados().some(x=>x.fecha.startsWith(String(anio)))&&f(`data-a="wrapped" data-n="${anio}"`,`Tu ${anio} en pista`,M===12||M===1?'El resumen del año ya está listo':'Resumen del año, hasta hoy'),
-    !arriba&&gr].filter(Boolean).join('')}</div>`;
+    !arriba&&gr,!esEntr()&&f('data-a="rol" data-k="entr"','Modo entrenador','Si das clases: sesiones y horas')].filter(Boolean).join('')}</div>`;
 }
 
 /* wrapped */
@@ -1343,24 +1390,25 @@ const TIPOS={clase:'Clase / técnico',gym:'Gimnasio / físico',entreno:'Partido 
 let ee=null;
 function formEntreno(e,tipo){
   ee=e?structuredClone(e):{id:'e'+Date.now().toString(36),fecha:dia||hoy(),tipo:tipo||'clase',min:60,rpe:'',contenido:'',golpes:[],notas:''};
-  abre(`<h2>${e?'Editar entreno':'Apuntar entreno'}</h2>
-  <div class="chips" role="group" aria-label="Tipo de sesión">${Object.entries(TIPOS).map(([k,t])=>`<button data-a="etipo" data-k="${k}" aria-pressed="${ee.tipo===k}">${t}</button>`).join('')}</div>
+  const da=esDada(ee);
+  abre(`<h2>${e?'Editar':'Apuntar'} ${da?'clase':'entreno'}</h2>
+  <div class="chips" role="group" aria-label="Tipo de sesión" ${da?'hidden':''}>${Object.entries(TIPOS).filter(([k])=>da||k!=='dada').map(([k,t])=>`<button data-a="etipo" data-k="${k}" aria-pressed="${ee.tipo===k}">${t}</button>`).join('')}</div>
   <div class="dos">${campo('e-fecha','Fecha',ee.fecha,'type="date"')}${campo('e-min','Duración (min)',ee.min,'type="number" inputmode="numeric" min="0" max="400"')}</div>
-  ${campo('e-rpe','Esfuerzo (0 a 10)',ee.rpe,'type="number" inputmode="decimal" min="0" max="10" step="0.5"')}
-  ${campo('e-cont','Qué has trabajado',ee.contenido,'maxlength="80" placeholder="Ej.: bandeja cruzada y salida de pared"')}
+  <div ${da?'hidden':''}>${campo('e-rpe','Esfuerzo (0 a 10)',ee.rpe,'type="number" inputmode="decimal" min="0" max="10" step="0.5"')}</div>
+  ${campo('e-cont',da?'Qué habéis trabajado':'Qué has trabajado',ee.contenido,`maxlength="80" placeholder="Ej.: bandeja cruzada y salida de pared"${da?' list="l-ses"':''}`)}${da?`<datalist id="l-ses">${sesiones.map(s=>`<option value="${esc(s.nombre)}">`).join('')}</datalist>`:''}
   <div id="e-golpes" ${ee.tipo==='clase'?'':'hidden'}><h3>Golpes trabajados</h3><div class="chips">${Object.entries(GOLPES).map(([k,n])=>`<button data-a="egolpe" data-k="${k}" aria-pressed="${ee.golpes.includes(k)}">${n}</button>`).join('')}</div></div>
   <p class="mut" id="e-dada" ${ee.tipo==='dada'?'':'hidden'}>No escribas nombres ni datos de alumnos.</p>
   ${cajaRefl(ee)}
   <label>Notas<textarea id="e-notas" rows="3" maxlength="600" placeholder="Qué ha salido bien, qué corregir…">${esc(ee.notas)}</textarea></label>${botonVoz('e-notas')}
-  <div class="iw mut" style="margin-top:10px"><span>¿Cómo puntúo el esfuerzo?</span>${inf('rpe')}</div>
-  <p class="mut">Duración × esfuerzo suma a tu carga semanal. No cuenta en las estadísticas de partidos.</p>
+  ${da?'<p class="mut">Se guarda en Clases, en el modo entrenador. No suma a tu carga de jugador.</p>':`<div class="iw mut" style="margin-top:10px"><span>¿Cómo puntúo el esfuerzo?</span>${inf('rpe')}</div>
+  <p class="mut">Duración × esfuerzo suma a tu carga semanal. No cuenta en las estadísticas de partidos.</p>`}
   <div class="pie">${e?'<button data-a="borraentreno">Borrar</button>':''}<button data-a="cancelar">Cancelar</button><button class="pri" data-a="ponentreno">Guardar</button></div>`);
 }
 function guardaEntreno(){
   const v=id=>$(id).value.trim();if(!esFecha(v('e-fecha')))return falla('e-fecha','Falta la fecha.');
   Object.assign(ee,{fecha:v('e-fecha'),min:numO(v('e-min'),0,400),rpe:numO(v('e-rpe'),0,10),contenido:v('e-cont').slice(0,80),notas:v('e-notas').slice(0,600)});ponRefl(ee);
   const i=entrenos.findIndex(e=>e.id===ee.id);if(i<0)entrenos.push(ee);else entrenos[i]=ee;
-  entrenos.sort((a,b)=>a.fecha.localeCompare(b.fecha));guardaEntrenos();cierra();pintar();aviso('Entreno guardado');
+  entrenos.sort((a,b)=>a.fecha.localeCompare(b.fecha));guardaEntrenos();cierra();pintar();aviso(esDada(ee)?'Clase guardada':'Entreno guardado');
 }
 const cargaE=e=>(+e.min||0)*(e.rpe===''?0:+e.rpe||0);
 const cargaEn=(desde,hasta)=>xs.filter(x=>x.fecha>=desde&&x.fecha<=hasta).reduce((t,x)=>t+carga(x),0)+entrenos.filter(e=>e.fecha>=desde&&e.fecha<=hasta).reduce((t,e)=>t+cargaE(e),0);
@@ -1698,7 +1746,7 @@ const filaEntreno=e=>`<button class="partido" data-a="verentreno" data-id="${e.i
 let limE=6;
 const fuente=(t,n)=>`<li>${t} <a href="https://pubmed.ncbi.nlm.nih.gov/${n}/" target="_blank" rel="noopener">PubMed ↗</a></li>`;
 function vFisico(){
-  const nc=nivCal(), ult=[...entrenos].reverse().slice(0,limE);
+  const nc=nivCal(), mi=mios(), ult=[...mi].reverse().slice(0,limE);
   return `${cabEntrena()}${cajaMolestias()}${cfg.well?cajaWell():''}
   <section class="caja"><div class="iw"><h2>Calentamiento</h2>${inf('ramp')}</div><p>Específico de pádel, con un muñeco que hace cada ejercicio y temporizador.</p>
   <h3 class="iw">Tu nivel${inf('nivcal')}</h3><div class="chips" role="group" aria-label="Nivel del calentamiento">${Object.entries(NIVC).map(([k,v])=>`<button data-a="nivcal" data-k="${k}" aria-pressed="${k===nc}">${v[0]}</button>`).join('')}</div>
@@ -1706,7 +1754,7 @@ function vFisico(){
   <details id="cejs" ${$('cejs')?.open?'open':''}><summary>Ver los ejercicios</summary><p class="mut">Toca la «i» para ver el movimiento y para qué vale.</p>${NIVC[nc][2].map(([f,es])=>`<h3>${f}</h3><ul class="cej">${es.map(([id,s,d])=>`<li><div class="iw"><span><b>${EJ[id][0]}</b><br><small>${mmss(s)}${d?' · '+d:''}</small></span>${inf('ej-'+id)}</div></li>`).join('')}</ul>`).join('')}<p class="mut">Sin estiramientos estáticos largos justo antes de jugar: 60 segundos o más por músculo restaron de media un 4,6 % de rendimiento; menos de 60, un 1,1 % (Behm, 2016).</p></details></section>
   ${cfg.well?'':cajaWell()}${cajaCarga()}
   <section class="caja"><div class="fila"><h2 class="crece" style="margin:0">Entrenos</h2><button class="pri" data-a="entreno">Apuntar</button></div>
-  ${ult.map(filaEntreno).join('')||'<p class="mut">Clases, gimnasio, partidos de entreno u otros deportes: todo suma a tu carga.</p>'}${entrenos.length>limE?`<button data-a="mase" style="width:100%;margin-top:8px">Ver más (${entrenos.length-limE})</button>`:''}</section>
+  ${ult.map(filaEntreno).join('')||'<p class="mut">Clases, gimnasio, partidos de entreno u otros deportes: todo suma a tu carga.</p>'}${mi.length>limE?`<button data-a="mase" style="width:100%;margin-top:8px">Ver más (${mi.length-limE})</button>`:''}</section>
   <details><summary>Fuentes</summary><ul class="frases">
   <li>Jeffreys I. <i>The Warm-Up</i>. Human Kinetics (modelo RAMP, recomendado por la UKSCA).</li>
   <li>Andersson SH, Bahr R, Clarsen B, Myklebust G. Preventing overuse shoulder injuries among throwing athletes: a cluster-randomised controlled trial in 660 elite handball players. <i>Br J Sports Med</i>. 2017;51:1073-80.</li>
@@ -1760,7 +1808,7 @@ function clicFase3(a,k,n,id,b){
   else if(a==='etipo'){ee.tipo=k;b.parentElement.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y.dataset.k===k));$('e-golpes').hidden=k!=='clase';$('e-dada').hidden=k!=='dada';if(!$('r-t').value.trim()){RF={L:preguntasDe({tipo:k},usadasR(),entrenos.length),i:0};$('r-p').textContent=RF.L[0]}}
   else if(a==='egolpe'){ee.golpes=ee.golpes.includes(k)?ee.golpes.filter(g=>g!==k):[...ee.golpes,k];b.setAttribute('aria-pressed',ee.golpes.includes(k))}
   else if(a==='ponentreno')guardaEntreno();
-  else if(a==='borraentreno'){if(b.textContent!=='¿Seguro? Borrar'){b.textContent='¿Seguro? Borrar';return true}const v=entrenos;entrenos=entrenos.filter(e=>e.id!==ee.id);guardaEntrenos();cierra();pintar();avisoDes('Entreno borrado',()=>{entrenos=v;guardaEntrenos()})}
+  else if(a==='borraentreno'){if(b.textContent!=='¿Seguro? Borrar'){b.textContent='¿Seguro? Borrar';return true}const v=entrenos;entrenos=entrenos.filter(e=>e.id!==ee.id);guardaEntrenos();cierra();pintar();avisoDes(esDada(ee)?'Clase borrada':'Entreno borrado',()=>{entrenos=v;guardaEntrenos()})}
   else if(a==='ramp')ramp();
   else if(a==='info')clicInf(k,b);
   else if(a==='nivcal'){cfg.nivCal=k;pon('padel.cfg',cfg);const y=scrollY;pintar();scrollTo(0,y);document.querySelector(`[data-a=nivcal][data-k=${k}]`)?.focus({preventScroll:true})}
@@ -2493,6 +2541,7 @@ const nEF=()=>Object.keys(FAE).reduce((n,k)=>n+ef[k].length,0);
 function ejLista(salvo){
   const q=sinT(ef.q.trim()).split(/\s+/).filter(Boolean);
   return (EJE||[]).filter(e=>{
+    if(!modoE()&&!ES(e).adulto)return false;/* los de niños son para dar clase */
     if(ef.para&&!ES(e)[ef.para]||ef.fav&&!ejfav.includes(e.id))return false;
     if(q.length){const t=e._t??=sinT([e.n,e.o,e.j||'',...e.g.map(g=>GOLT[g]),...e.t.map(t=>OBJT[t]),...e.w].join(' '));if(!q.every(p=>t.includes(p)))return false}
     return Object.entries(FAE).every(([k,[,val]])=>k===salvo||!ef[k].length||val(e).some(v=>ef[k].includes(v)));
@@ -2506,7 +2555,7 @@ const tipoT=e=>e.t.map((t,i)=>(i?i===e.t.length-1?' y ':', ':'')+(i?OBJT[t].toLo
 const juegoT=e=>(/«([^»]+)»/.exec(e.j||'')||[])[1]||'';
 function filaEj(e){
   const f=ejfav.includes(e.id), n=sesA.ej.some(x=>x.e===e.id);
-  return `<li class="erow"><button class="erv" data-a="ever" data-k="${e.id}">${pistaMini(e)}<span><b>${esc(e.n)}</b><span class="eo">${esc(e.o)}</span>${ef.para==='nino'&&e.j?`<span class="ej">En juego: «${esc(juegoT(e))}»</span>`:''}<span class="mut">${tipoT(e)} · ${e.k} min · ${jugT(e)}${ef.para==='adulto'?'':' · '+(ef.para&&!ES(e).adulto?'Solo niños':quien(e))}</span></span></button>
+  return `<li class="erow"><button class="erv" data-a="ever" data-k="${e.id}">${pistaMini(e)}<span><b>${esc(e.n)}</b><span class="eo">${esc(e.o)}</span>${ef.para==='nino'&&e.j?`<span class="ej">En juego: «${esc(juegoT(e))}»</span>`:''}<span class="mut">${tipoT(e)} · ${e.k} min · ${jugT(e)}${ef.para==='adulto'||!modoE()?'':' · '+(ef.para&&!ES(e).adulto?'Solo niños':quien(e))}</span></span></button>
   <div class="erb"><button data-a="efav" data-k="${e.id}" aria-pressed="${f}" aria-label="Favorito: ${esc(e.n)}">${f?'♥':'♡'}</button><button data-a="emas" data-k="${e.id}" aria-label="Añadir a la sesión: ${esc(e.n)}">${n?'✓':'+'}</button></div></li>`;
 }
 /* cada ejercicio va al primer tema que le toca: del golpe más concreto al más general */
@@ -2535,12 +2584,12 @@ function refrescaEj(){
 }
 function vEntrenador(){
   if(!EJE&&!ejErr)cargaEj().then(()=>{if(tab==='entrenador')pintar()});
-  const mo=entV==='montar', ms=entV==='sesiones', cab=mo||ms?`<header><div class="fila"><button class="gear" data-a="evista" data-k="lista" aria-label="Volver">${ico('atras')}</button><h1>${mo?(sesA.id?'Editar sesión':'Nueva sesión'):'Mis sesiones'}</h1></div></header>`:cabEntrena(`<button data-a="evista" data-k="sesiones">Mis sesiones${sesiones.length?` (${sesiones.length})`:''}</button>`);
+  const mo=entV==='montar', ms=entV==='sesiones', cab=ms&&modoE()?'<header><h1>Sesiones</h1></header>':mo||ms?`<header><div class="fila"><button class="gear" data-a="evista" data-k="lista" aria-label="Volver">${ico('atras')}</button><h1>${mo?(sesA.id?'Editar sesión':'Nueva sesión'):'Mis sesiones'}</h1></div></header>`:modoE()?'<header><h1>Ejercicios</h1></header>':cabEntrena(`<button data-a="evista" data-k="sesiones">Mis sesiones${sesiones.length?` (${sesiones.length})`:''}</button>`);
   if(mo)return cab+vMontar();
   if(entV==='sesiones')return cab+vSesiones();
   return `${cab}
   <div class="busq"><label class="cbusca"><span class="sr">Buscar ejercicio</span><input id="eq" type="search" enterkeyhint="search" placeholder="Globo, volea, conos…" value="${esc(ef.q)}" autocomplete="off"></label><button data-a="efiltros">${filT()}</button></div>
-  <div class="cmarcas" style="margin-top:0"><span role="group" aria-label="Para quién" style="display:contents">${[['','Todos'],['nino','Niños'],['adulto','Adultos']].map(([k,t])=>`<button data-a="epara" data-k="${k}" aria-pressed="${ef.para===k}">${t}</button>`).join('')}</span><button data-a="esolofav" aria-pressed="${ef.fav}">${favT()}</button></div>
+  <div class="cmarcas" style="margin-top:0">${modoE()?`<span role="group" aria-label="Para quién" style="display:contents">${[['','Todos'],['nino','Niños'],['adulto','Adultos']].map(([k,t])=>`<button data-a="epara" data-k="${k}" aria-pressed="${ef.para===k}">${t}</button>`).join('')}</span>`:''}<button data-a="esolofav" aria-pressed="${ef.fav}">${favT()}</button></div>
   <div class="enivs" role="group" aria-label="Nivel">${Object.entries(NIVT4).map(([k,t])=>`<button data-a="eniv" data-k="${k}" aria-pressed="${ef.v.includes(k)}">${t}</button>`).join('')}</div>
   <div><div class="iw" style="min-height:44px"><b id="ecount" role="status">${cuentaEj()}</b>${inf('entr')}<button id="eq0" class="enl" data-a="eftodo" style="margin-left:auto" ${hayEF()?'':'hidden'}>Quitar filtros</button></div></div>
   <div id="elista">${rejEj()}</div><div id="ebarw">${barraSes()}</div>`;
@@ -2558,7 +2607,7 @@ function refrescaEF(k,v){refrescaEj();const z=$('efcuerpo');if(!z)return;z.inner
 const listaT=l=>l.map(x=>`<li>${esc(x)}</li>`).join('');
 const cuerpoEj=e=>`${e.u?`<h3>Puntuación</h3><p>${esc(e.u)}</p>`:''}<h3>Claves para corregir</h3><ul class="pasos">${listaT(e.q)}</ul><h3>Errores típicos</h3><ul class="pasos">${listaT(e.x)}</ul>
   <h3>Ajustar la dificultad</h3><p><b>Más fácil.</b> ${esc(e.f)}</p><p><b>Más difícil.</b> ${esc(e.d)}</p>`;
-const versionJ=e=>e.j?`<div class="ejue"><b>Versión para niños</b><p>${esc(e.j)}</p></div>`:'';
+const versionJ=e=>e.j&&modoE()?`<div class="ejue"><b>Versión para niños</b><p>${esc(e.j)}</p></div>`:'';
 function fichaEj(id){
   const e=EJS[id];if(!e)return;const f=ejfav.includes(id), nj=ef.para==='nino';
   const filas=[['Para',`${quien(e)}, ${edadT(e)}`],['Tipo',tipoT(e)],['Nivel',nivT4(e)],['Trabaja',e.g.map(g=>GOLT[g]).join(', ')],['Jugadores',jugT(e)],['Duración',e.k+' min'],['Material',matDe(e).join(', ')||'Solo palas y bolas'],['Carro de bolas',CART[e.c]]];
@@ -2661,11 +2710,10 @@ const GAE={d:'fondo',r:'fondo',v:'volea',b:'bandeja',i:'vibora',m:'remate',l:'gl
 let notaS=null;const PRSES='¿Qué repetirías y qué cambiarías?';
 function finPT(){
   const id=PT.id, algo=PT.i>0||PT.resta<PT.L[0].m*60, min=Math.max(1,Math.round(PT.L.slice(0,PT.i).reduce((t,x)=>t+x.m,0)+Math.max(0,PT.L[PT.i].m-PT.resta/60))), gs=[...new Set(PT.L.slice(0,PT.i+1).flatMap(x=>EJS[x.e]?.g||[]).map(g=>GAE[g]).filter(Boolean))];if(algo&&foco&&foco.lun===lunes(hoy())){const v=PT.L.slice(0,PT.i+1).map(x=>x.e).filter(e=>foco.ej.some(y=>y.e===e)&&!foco.h.includes(e));if(v.length){foco.h.push(...v);guardaFoco()}}clearInterval(PT.int);try{PT.luz?.release()}catch(e){}PT=null;$('guia').hidden=true;$('guia').innerHTML='';document.body.style.overflow='';
-  pon('padel.pista',null);entV='sesiones';tab='entrenador';pintar();if(!algo)return;const mt=cfg.metas||[];notaS={id,v:'',gs,yo:cfg.entYo??!(mt.includes('clase')&&!mt.includes('mejorar'))};
-  abre(`<h2>¿Cómo ha ido?</h2><div class="chips" role="group" aria-label="Valoración">${Object.entries(VAL).map(([k,t])=>`<button data-a="nval" data-k="${k}" aria-pressed="false">${t}</button>`).join('')}</div><label>${PRSES}<textarea id="ntxt" rows="4" maxlength="600" placeholder="Con una frase vale"></textarea></label><p class="mut">No escribas nombres ni datos de alumnos.</p>
-  <h3>¿Has entrenado tú?</h3><div class="chips" role="group" aria-label="¿Has entrenado tú?">${[['1','Sí'],['','No, la he dirigido']].map(([k,t])=>`<button data-a="nyo" data-k="${k}" aria-pressed="${!!k===notaS.yo}">${t}</button>`).join('')}</div>
+  pon('padel.pista',null);entV='sesiones';tab='entrenador';pintar();if(!algo)return;notaS={id,v:'',gs,yo:!modoE()};
+  abre(`<h2>¿Cómo ha ido?</h2><div class="chips" role="group" aria-label="Valoración">${Object.entries(VAL).map(([k,t])=>`<button data-a="nval" data-k="${k}" aria-pressed="false">${t}</button>`).join('')}</div><label>${PRSES}<textarea id="ntxt" rows="4" maxlength="600" placeholder="Con una frase vale"></textarea></label>${notaS.yo?'':'<p class="mut">No escribas nombres ni datos de alumnos.</p>'}
   ${campo('n-min','Duración (min)',min,'type="number" inputmode="numeric" min="0" max="400"')}
-  <p class="mut" id="n-no" ${notaS.yo?'hidden':''}>Se apunta en tu diario como clase que has dado. No suma a tu carga.</p>
+  <p class="mut" id="n-no" ${notaS.yo?'hidden':''}>Se apunta en Clases. No suma a tu carga de jugador.</p>
   <div id="n-yo" ${notaS.yo?'':'hidden'}>${campo('n-rpe','Esfuerzo (0 a 10)','','type="number" inputmode="decimal" min="0" max="10" step="0.5"')}<div class="iw mut" style="margin-top:10px"><span>Se apunta en tus entrenos y, con el esfuerzo, suma a tu carga.</span>${inf('rpe')}</div></div>
   <div class="pie"><button data-a="cancelar">No apuntar</button><button class="pri" data-a="nguarda">Guardar</button></div>`);
 }
@@ -2724,11 +2772,11 @@ function clicEntr(a,k,n,id,b){
   else if(a==='ptgo')goPT();
   else if(a==='ptfin'){if(k==='x'&&PT.i<PT.L.length-1&&!b.dataset.ok){b.dataset.ok='1';aviso('Toca otra vez para terminar la sesión');return true}finPT()}
   else if(a==='nval'){notaS.v=notaS.v===k?'':k;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===notaS.v))}
-  else if(a==='nyo'){notaS.yo=!!k;$('n-yo').hidden=!notaS.yo;$('n-no').hidden=notaS.yo;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+
   else if(a==='nguarda'){
     const s=sesDe(notaS.id);if(s){s.notas.push({f:hoy(),v:notaS.v,t:$('ntxt').value.trim().slice(0,600)});guardaSesis()}
     entrenos.push({id:'e'+Date.now().toString(36),fecha:hoy(),tipo:notaS.yo?'clase':'dada',min:numO($('n-min').value,0,400),rpe:notaS.yo?numO($('n-rpe').value,0,10):'',contenido:txt(s?.nombre||'Sesión de entrenamiento',80),golpes:notaS.yo?notaS.gs:[],notas:'',refl:limpiaRefl({p:PRSES,t:$('ntxt').value})});entrenos.sort((x,y)=>x.fecha.localeCompare(y.fecha));guardaEntrenos();
-    cfg.entYo=notaS.yo;pon('padel.cfg',cfg);cierra();pintar();aviso(notaS.yo?'Apuntado en la sesión y en tus entrenos':'Apuntado en la sesión y en tu diario')}
+    cierra();pintar();aviso(notaS.yo?'Apuntado en la sesión y en tus entrenos':'Apuntado en la sesión y en Clases')}
   else if(a==='demo'){ejfav=['globo-y-red','bandeja-recupera','nino-torre'];sesA=sesNueva();sesiones=[{id:'demos1',nombre:'Quitar la red con el globo',ej:[['volea-red-red',8],['globo-altura',10],['globo-y-red',15],['conquista-red',15]].map(([e,m])=>({e,m})),notas:[{f:menos(hoy(),6),v:'bien',t:'El globo cruzado, mucho mejor. Repetir con más ritmo.'}]}];return false}
   else if(a==='salirdemo'){leeEntr();return false}
   else return false;
@@ -2837,7 +2885,7 @@ const CUMP={si:['cumplido','cumplidos'],parcial:['a medias','a medias'],no:['no 
 const cuentaObj=a=>Object.keys(CUMP).map(k=>[k,a.filter(x=>x.cumplido===k).length]).filter(y=>y[1]).map(([k,n])=>cuantos(n,...CUMP[k]));
 const tituloD=(p,r)=>{if(p==='mes')return mesTxt(r.i.slice(0,7));if(p==='temp')return `Temporada ${r.i.slice(0,4)}/${r.f.slice(2,4)}`;const t=(s,o)=>fecha(s).toLocaleDateString('es-ES',o);return `${t(r.i,r.i.slice(0,7)===r.f.slice(0,7)?{day:'numeric'}:{day:'numeric',month:'short'})} – ${t(r.f,{day:'numeric',month:'short',year:'numeric'})}`};
 function datosD(p,r){
-  const en=q=>x=>x.fecha>=q.i&&x.fecha<=q.f, a=jugados().filter(en(r)), E=entrenos.filter(en(r)), e=E.filter(x=>x.tipo!=='dada'), c=E.filter(x=>x.tipo==='dada'), h=l=>l.reduce((t,x)=>t+(+x.min||0),0)/60;
+  const en=q=>x=>x.fecha>=q.i&&x.fecha<=q.f, a=jugados().filter(en(r)), E=mios().filter(en(r)), e=E, h=l=>l.reduce((t,x)=>t+(+x.min||0),0)/60;
   const ant=jugados().filter(en(rangoD(p,menos(r.i,1)))), nota=(l,k)=>l.filter(x=>x.golpes?.[k]).map(x=>+x.golpes[k]);
   /* solo se habla de un golpe con 3 notas en cada periodo y un cambio que se note */
   const gol=Object.keys(GOLPES).map(k=>({k,v:nota(a,k),w:nota(ant,k)})).filter(g=>g.v.length>2&&g.w.length>2).map(g=>({k:g.k,a:media(g.w),b:media(g.v)})).filter(g=>Math.abs(g.b-g.a)>=.3).sort((x,y)=>(y.b-y.a)-(x.b-x.a));
@@ -2845,7 +2893,7 @@ function datosD(p,r){
   const gt=(t,g)=>g&&[t,`${GOLPES[g.k]}, de ${num(g.a)} a ${num(g.b)} en tus notas`], ob=cuentaObj(a), lg=a.filter(x=>x.objetivo&&x.logro).map(x=>x.logro);
   return{a,E,res,h:horasDe(a)+h(e),cosas:[...a,...E].sort(orden).reverse(),L:[
     nd&&['Sin ganador',cuantos(nd,'partido','partidos')],
-    e.length&&['Entrenos',e.length+(h(e)?` (${num(h(e))} h)`:'')],c.length&&['Clases que has dado',c.length+(h(c)?` (${num(h(c))} h)`:'')],
+    e.length&&['Entrenos',e.length+(h(e)?` (${num(h(e))} h)`:'')],
     ob.length&&['Objetivos',juntaY(ob)+(lg.length?`. Media: ${num(media(lg))} de 5`:'')],gol[0]?.b>gol[0]?.a&&gt('Golpe que sube',gol[0]),gol.at(-1)?.b<gol.at(-1)?.a&&gt('Golpe que baja',gol.at(-1)),
     a.some(x=>x.companero)&&['Con quién',juntaY(grupos(a,x=>x.companero).slice(0,3).map(g=>`${g.k} (${g.n})`))],
     sen.length&&['Sensaciones',sen.map(([s,n])=>`${s} ${n}`).join(', ')],
@@ -2853,7 +2901,7 @@ function datosD(p,r){
 }
 function textoD(con){
   const r=rangoD(dP,dF), D=datosD(dP,r), f=[...D.cosas].reverse().filter(x=>x.refl), q={sem:'Mi semana de pádel · ',mes:'Mi mes de pádel · ',temp:'Mi pádel · '}[dP];
-  return [q+tituloD(dP,r),D.res.n?`${cuantos(D.res.n,'partido','partidos')}: ${cuantos(D.res.g,'victoria','victorias')} y ${cuantos(D.res.p,'derrota','derrotas')}`:'',D.h?`${num(D.h)} h en total`:'',...D.L.map(([t,v])=>`${t==='Clases que has dado'?'Clases dadas':t==='Tu nivel'?'Mi nivel':t}: ${String(v).replace('tus notas','mis notas')}`),...(con&&f.length?['','Lo que me llevo:',...f.map(x=>`- ${larga(x.fecha)}: ${x.refl.t.replace(/\s*\n\s*/g,' ')}`)]:[])].filter((l,i,a)=>l||a[i+1]==='Lo que me llevo:').join('\n');
+  return [q+tituloD(dP,r),D.res.n?`${cuantos(D.res.n,'partido','partidos')}: ${cuantos(D.res.g,'victoria','victorias')} y ${cuantos(D.res.p,'derrota','derrotas')}`:'',D.h?`${num(D.h)} h en total`:'',...D.L.map(([t,v])=>`${t==='Tu nivel'?'Mi nivel':t}: ${String(v).replace('tus notas','mis notas')}`),...(con&&f.length?['','Lo que me llevo:',...f.map(x=>`- ${larga(x.fecha)}: ${x.refl.t.replace(/\s*\n\s*/g,' ')}`)]:[])].filter((l,i,a)=>l||a[i+1]==='Lo que me llevo:').join('\n');
 }
 function formCopiaD(){const hayR=datosD(dP,rangoD(dP,dF)).cosas.some(x=>x.refl);
   abre(`<h2>Copiar resumen</h2><p class="mut">Repásalo antes de pasarlo: lleva nombres${hayR?' y lo que has escrito':''}. Puedes cambiarlo aquí.</p>${hayR?'<label class="check"><input type="checkbox" id="dc-r" checked><span>Incluir mis reflexiones</span></label>':''}<label>Texto<textarea id="dc-t" rows="11">${esc(textoD(true))}</textarea></label><div class="pie"><button data-a="cancelar">Cerrar</button><button class="pri" data-a="dcopia">Copiar texto</button></div>`)}
@@ -2864,12 +2912,12 @@ document.addEventListener('input',e=>{if(e.target.id!=='r-t')return;const b=[...
 /* en las clases que das solo se pregunta por la última: si no, sale una y otra vez */
 const pideR=x=>x.tipo!=='dada'||x===entrenos.filter(e=>e.tipo==='dada'&&e.fecha<=hoy()).at(-1);
 function entradaD(x){
-  const p=!!x.sets, t=p?comoFue(x):TIPOS[x.tipo], sub=p?[conRiv(x),x.club].filter(Boolean).join(' · '):[x.contenido,+x.min&&x.min+' min'].filter(Boolean).join(' · ');
+  const p=!!x.sets, da=!p&&esDada(x), t=p?comoFue(x):da?x.contenido||'Clase':TIPOS[x.tipo], sub=p?[conRiv(x),x.club].filter(Boolean).join(' · '):[!da&&x.contenido,+x.min&&x.min+' min'].filter(Boolean).join(' · ');
   return `<article class="ent"><button class="entc" data-a="${p?'ver':'verentreno'}" data-id="${esc(x.id)}"><small>${larga(x.fecha)}</small><b>${esc(t)}</b>${sub?`<span>${esc(sub)}</span>`:''}</button>
   ${x.objetivo&&x.cumplido?`<p class="mut">Objetivo: ${esc(x.objetivo)} (${objTxt(x)})</p>`:''}
   ${x.fotos?.length?`<img data-foto="${esc(x.fotos[0])}" alt="Foto del partido" loading="lazy">`:''}
   ${x.refl?citaR(x.refl):''}${x.notas?`<p class="mut notad">${esc(x.notas)}</p>`:''}
-  <div class="fila">${x.refl?`<button data-a="rfav" data-id="${esc(x.id)}" aria-pressed="${!!x.refl.fav}">${x.refl.fav?'★ Destacada':'☆ Destacar'}</button><button data-a="refl" data-id="${esc(x.id)}">Editar</button>`:pideR(x)?`<button data-a="refl" data-id="${esc(x.id)}">¿Qué te llevas?</button>`:''}</div></article>`;
+  <div class="fila">${x.refl?`<button data-a="rfav" data-id="${esc(x.id)}" aria-pressed="${!!x.refl.fav}">${x.refl.fav?'★ Destacada':'☆ Destacar'}</button><button data-a="refl" data-id="${esc(x.id)}">Editar</button>`:pideR(x)?`<button data-a="refl" data-id="${esc(x.id)}">${da?'¿Cómo fue?':'¿Qué te llevas?'}</button>`:''}</div></article>`;
 }
 /* cuántas veces has trabajado cada objetivo y cómo ha ido */
 function hiloObj(){
@@ -2880,7 +2928,7 @@ function hiloObj(){
 }
 function vDiario(){
   const cab=cabPartidos(), r=rangoD(dP,dF), D=datosD(dP,r), fin=r.f>=hoy(), fav=D.cosas.filter(x=>x.refl?.fav), rs=D.cosas.filter(x=>x.refl).length;
-  if(!jugados().length&&!entrenos.length)return cab+`<section class="caja"><h2>Tu diario empieza con un partido</h2><p>Al acabar, la app te hace una pregunta corta. Con lo que contestes se va escribiendo tu semana, tu mes y tu temporada.</p><div class="acciones"><button class="pri" data-a="directo">Ya he jugado</button>${demo?'':'<button data-a="demo">Ver un ejemplo</button>'}</div></section>`;
+  if(!jugados().length&&!mios().length)return cab+`<section class="caja"><h2>Tu diario empieza con un partido</h2><p>Al acabar, la app te hace una pregunta corta. Con lo que contestes se va escribiendo tu semana, tu mes y tu temporada.</p><div class="acciones"><button class="pri" data-a="directo">Ya he jugado</button>${demo?'':'<button data-a="demo">Ver un ejemplo</button>'}</div></section>`;
   return cab+`<div class="seg tres3" role="group" aria-label="Periodo">${[['sem','Semana'],['mes','Mes'],['temp','Temporada']].map(([k,t])=>pulsa('dper',k,dP===k,t)).join('')}</div>
   <div class="fila"><button data-a="dmueve" data-n="-1" aria-label="Anterior">${ico('atras')}</button><b class="crece d" style="text-align:center;text-transform:none">${tituloD(dP,r)}</b><button data-a="dmueve" data-n="1" aria-label="Siguiente" ${fin?'disabled':''}>${ico('sigue')}</button></div>
   ${D.cosas.length?`<section class="caja"><h2>${{sem:'La semana',mes:'El mes',temp:'La temporada'}[dP]}</h2>${numSem({r:D.res,h:D.h})}${D.L.length?`<dl class="edl" style="margin-top:14px">${D.L.map(([t,v])=>`<dt>${t}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}
@@ -2919,15 +2967,15 @@ function clicDiario(a,k,n,id,b){
 
 /* la semana en números */
 function datosSem(l){
-  const f=menos(l,-6), d=x=>x.fecha>=l&&x.fecha<=f, a=jugados().filter(d), E=entrenos.filter(d), e=E.filter(x=>x.tipo!=='dada'), r=resumen(a), h=nivelPropio().h.filter(y=>d(y.x));
-  return{r,e:e.length,c:E.length-e.length,h:horasDe(a)+e.reduce((t,x)=>t+(+x.min||0),0)/60,d:h.reduce((t,y)=>t+y.d,0),hay:a.length+E.length>0};
+  const f=menos(l,-6), d=x=>x.fecha>=l&&x.fecha<=f, a=jugados().filter(d), e=mios().filter(d), r=resumen(a), h=nivelPropio().h.filter(y=>d(y.x));
+  return{r,e:e.length,h:horasDe(a)+e.reduce((t,x)=>t+(+x.min||0),0)/60,d:h.reduce((t,y)=>t+y.d,0),hay:a.length+e.length>0};
 }
 const numSem=s=>`<div class="kpis"><div><b>${s.r.n}</b><span class="mut">${s.r.n===1?'partido':'partidos'}</span></div><div><b>${s.r.g}</b><span class="mut">${s.r.g===1?'victoria':'victorias'}</span></div><div><b>${num(s.h)} h</b><span class="mut">en total</span></div></div>`;
 /* de lunes a miércoles, cómo fue la semana anterior */
 function cajaSemana(){
   const l=lunes(hoy());if(cfg.semV===l||hoy()>menos(l,-2))return '';const s=datosSem(menos(l,7));if(!s.hay)return '';
   const nv=s.r.n&&Math.abs(s.d)>=.005?`Tu nivel ${s.d>0?'sube':'baja'} ${dec(Math.abs(s.d))}.`:'', f=futuros().filter(x=>x.fecha<=menos(l,-6)).length;
-  return `<section class="caja"><div class="fila" style="margin-bottom:8px"><h2 class="crece" style="margin:0">Tu semana pasada</h2><button class="gear" data-a="semv" aria-label="Ocultar">×</button></div>${numSem(s)}<p>${[nv,s.e?`${s.e} ${s.e===1?'entreno':'entrenos'}.`:'',s.c?`${s.c} ${s.c===1?'clase dada':'clases dadas'}.`:'',f?`Esta semana tienes ${f} ${f===1?'partido':'partidos'} por jugar.`:''].filter(Boolean).join(' ')}</p><button data-a="dir" data-k="sem" data-d="${menos(l,7)}" style="width:100%">Verla en tu diario</button></section>`;
+  return `<section class="caja"><div class="fila" style="margin-bottom:8px"><h2 class="crece" style="margin:0">Tu semana pasada</h2><button class="gear" data-a="semv" aria-label="Ocultar">×</button></div>${numSem(s)}<p>${[nv,s.e?`${s.e} ${s.e===1?'entreno':'entrenos'}.`:'',f?`Esta semana tienes ${f} ${f===1?'partido':'partidos'} por jugar.`:''].filter(Boolean).join(' ')}</p><button data-a="dir" data-k="sem" data-d="${menos(l,7)}" style="width:100%">Verla en tu diario</button></section>`;
 }
 const estaSemana=()=>{const s=datosSem(lunes(hoy()));return `<section class="caja"><h2>Esta semana</h2>${s.hay?numSem(s):'<p class="mut">Todavía no has apuntado nada desde el lunes.</p>'}</section>`};
 /* tu nivel dibujado: los últimos 20 partidos */
@@ -3168,12 +3216,20 @@ document.addEventListener('click',ev=>{
   if(clicDiario(a,k,n,id,b)||clicNuevo(a,k,n,id,b)||clicEntr(a,k,n,id,b)||clicGr(a,k,n,id,b)||clicLiga(a,k,n,id,b)||clicCat(a,k,n,id,b)||clicFase3(a,k,n,id,b)||clicFase2(a,k,n,id,b))return;
   if(a==='gente')tocaGente(k);
   else if(a==='fmodo')ponModo(k);
-  else if(a==='tab'){if(k==='entrenador')entV='lista';tab=k;pq='';limG=40;dia='';pintar();scrollTo(0,0);anima($('vista'),'aparece')}
+  else if(a==='tab'){if(k==='entrenador')entV='lista';if(k==='clases'){mesC=hoy().slice(0,7);limC=10}tab=k;pq='';limG=40;dia='';pintar();scrollTo(0,0);anima($('vista'),'aparece')}
   else if(a==='nuevo'){avisado='';if(borrador())formulario();else if(dia&&dia!==hoy())formulario(null,false,dia>hoy()?'por':'ya');else formApuntar()}
   else if(a==='prepara'){avisado='';formulario(null,false,'por')}
   else if(a==='directo'){avisado='';formulario(null,false,'ya')}
   else if(a==='cerrar'){avisado='';formulario(xs.find(x=>x.id===id),false,'ya')}
   else if(a==='objidea'){const o=$('f-obj');o.value=o.value===k?'':k;b.parentElement.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y.dataset.k===o.value))}
+  else if(a==='rol')ponRol(k==='entr'?'entr':'jug');
+  else if(a==='rolfuera'){cfg.entr=false;cfg.rol='jug';if(cfg.metas)cfg.metas=cfg.metas.filter(m=>m!=='clase');pon('padel.cfg',cfg);pintar();aviso('Modo entrenador quitado. Tus clases y sesiones siguen guardadas')}
+  else if(a==='nuevoe')formApuntarE();
+  else if(a==='esnueva'){cierra();const v=sesA.ej.length;vaEntr(v?'montar':'lista');if(!v)aviso('Elige ejercicios con el botón +')}
+  else if(a==='esesiones'){cierra();vaEntr('sesiones')}
+  else if(a==='mesc'){mesC=mesAnt(mesC,-n);limC=10;pintar()}
+  else if(a==='clmas'){limC+=20;pintar()}
+  else if(a==='clcopia')formHorasC();
   else if(a==='repite')repite(xs.find(x=>x.id===id));
   else if(a==='mismos'){const x=xs.find(y=>y.id===id);HUECOS.forEach((h,i)=>$(h).value=[x.companero,x.rival1,x.rival2][i]);pintaGente()}
   else if(a==='nombres')formNombres();
