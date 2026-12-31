@@ -92,6 +92,7 @@ input[type=color]{width:64px;height:44px;border:0;background:none;padding:0}
 .barra.poco u{opacity:.4}
 .lis{background:var(--card);border:1px solid var(--linea);border-radius:20px;overflow:hidden}.lis button{display:flex;width:100%;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--linea);border-radius:0;background:none;padding:10px 14px;min-height:54px;text-align:left}.lis button:last-child{border-bottom:0}.lis button:active{transform:none;background:var(--tinte)}.lis button:focus-visible{outline-offset:-3px}
 .lis span{flex:1;min-width:0;overflow-wrap:anywhere}.lis small,.des small{display:block;color:var(--mut);font:500 13px/1.35 Barlow,system-ui,sans-serif;letter-spacing:0}.lis b{font:800 23px Marca,system-ui;flex:none;font-variant-numeric:tabular-nums}.lis .ic,.des>summary .ic{width:16px;height:16px;flex:none;color:var(--mut)}.lis.dentro{border-width:1px 0 0;border-radius:0;margin:0 -12px -12px}.tl{margin:6px 0 -4px}
+.lis.cua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:none;border:0;border-radius:0;overflow:visible}.lis.cua button{flex-wrap:wrap;align-content:flex-start;gap:4px 8px;background:var(--card);border:1px solid var(--linea);border-radius:18px;padding:12px}.lis.cua button:last-child{border-bottom:1px solid var(--linea)}.lis.cua button:last-child:nth-child(odd){grid-column:1/-1}.lis.cua .ic{display:none}.lis.cua button:active{background:var(--tinte)}
 .des>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}.des>summary::-webkit-details-marker{display:none}.des[open]>summary .ic{rotate:90deg}
 .caja.des{border-radius:20px;padding:0 14px;margin:0}.caja.des>summary{font-size:25px;line-height:1.08;padding:12px 0;min-height:44px}.caja.des[open]{padding-bottom:14px}.caja.des .elist{gap:0}.caja.des .erow{border-width:1px 0 0;border-radius:0;background:none;padding:12px 0}
 header:not(.una){flex-wrap:wrap}.rk .yo small{color:inherit}
@@ -266,10 +267,12 @@ function ic95(g,n){if(!n)return '';const z=1.96,p=g/n,d=1+z*z/n,c=(p+z*z/(2*n))/
 function statsPala(p){
   const todos=xs.filter(x=>x.pala===p.id), a=todos.filter(jugado).sort(orden), r=resumen(a), min=todos.filter(jugado).reduce((t,x)=>t+(+x.min||MINDEF),0);
   /* manda la nota puesta en Palas; si no hay, la media de lo que se apuntaba en cada partido hasta la v28 */
+  const lim=cfg.gripH||10;
   const deAntes=k=>{const v=a.filter(x=>x.sp?.[k]).map(x=>x.sp[k]);return v.length?media(v):null}, nota=k=>p.sp?.[k]||deAntes(k);
   const desde=p.grip||p.desde||'', gripMin=a.filter(x=>x.fecha>=desde).reduce((t,x)=>t+(+x.min||MINDEF),0);
   const golpe=k=>{const v=a.filter(x=>x.golpes?.[k]).map(x=>x.golpes[k]);return v.length?media(v):null};
-  return{a,r,h:min/60,nota,deAntes,golpe,gripH:gripMin/60,mol:a.length?pct(a.filter(x=>x.dolor?.some(z=>ZONAS.includes(z))).length,a.length):null,jpc:r.jg+r.jp?pct(r.jg,r.jg+r.jp):null,
+  /* al doble del límite ya no se insiste: lo normal es que lo haya cambiado sin apuntarlo */
+  return{a,r,h:min/60,nota,deAntes,golpe,gripAv:gripMin/60>=2*lim?'viejo':gripMin/60>=lim?'toca':'',gripH:gripMin/60,mol:a.length?pct(a.filter(x=>x.dolor?.some(z=>ZONAS.includes(z))).length,a.length):null,jpc:r.jg+r.jp?pct(r.jg,r.jg+r.jp):null,
     coste:p.precio&&min?p.precio/(min/60):null,dias:p.desde?Math.max(0,Math.round((fecha(hoy())-fecha(p.desde))/864e5)):null};
 }
 /* fotos en IndexedDB (no caben en localStorage) */
@@ -410,7 +413,7 @@ let tab='inicio', mes=hoy().slice(0,7), dia='', periodo='todo';
 const SITIO={stats:'stats',progreso:'stats',entrenador:'entrenador',fisico:'entrenador',partidos:'partidos',diario:'partidos',torneo:'partidos'};
 const sitio=(t,l,extra='')=>`<header><h1>${t}</h1>${extra}</header><div class="sub" role="group" aria-label="${t}">${l.map(([k,n])=>`<button data-a="tab" data-k="${k}" ${tab===k?'aria-current="true"':''}>${n}</button>`).join('')}</div>`;
 /* la misma que en sw-padel.js: lo comprueban las pruebas */
-const VER=29;
+const VER=30;
 const cabPartidos=()=>sitio('Partidos',[['partidos','Calendario'],['diario','Diario']],'<button data-a="marcador">Marcador</button>');
 const cabJuego=()=>sitio('Tu juego',[['stats','Estadísticas'],['progreso','Progreso']]), cabEntrena=x=>sitio('Entrenar',[['entrenador','Modo entrenador'],['fisico','Físico']],x);
 /* bienvenida: el nombre y, debajo, cómo va el mes en una frase */
@@ -424,13 +427,13 @@ function vInicio(){
   <section class="hero">${PISTA}${f?`<p>Próximo partido · ${larga(f.fecha)}${f.hora?' · '+f.hora:''}</p><div class="d">${cuentaAtras(f)}</div><p>${f.companero?'Con '+esc(f.companero):'Sin compañero'}${rivales(f).length?' contra '+esc(juntaY(rivales(f))):''}${f.club?' · '+esc(f.club):''}</p>${sinConf(f).length||faltan(f)?`<p><b>${esc(estadoGente(f))}</b></p>`:''}${f.objetivo?`<p><b>Objetivo:</b> ${esc(f.objetivo)}</p>`:''}<div class="fila">${f.fecha===hoy()?`<button data-a="cerrar" data-id="${f.id}">Cerrar partido</button><button class="sec" data-a="marcador" data-id="${f.id}">Abrir marcador</button><button class="sec" data-a="ver" data-id="${f.id}">Ver previa</button>`:`<button data-a="ver" data-id="${f.id}">Ver previa</button><button class="sec" data-a="ics" data-id="${f.id}">Al calendario</button>`}</div>`
     :esNuevo()?`<p>Tu diario de pádel</p><div class="d jug">¿Jugamos?</div><p>Cuatro preguntas rápidas y la app se adapta a ti.</p><div class="fila" style="margin-top:10px"><button data-a="hola">Empezar</button><button class="sec" data-a="demo">Ver un ejemplo</button></div>`
     :`<p>Sin partidos a la vista</p><div class="d jug">¿Jugamos?</div><div class="fila" style="margin-top:10px"><button data-a="prepara">Preparar partido</button><button class="sec" data-a="directo">Ya he jugado</button></div>`}</section>
-  ${falta.length?`<h3 style="margin:0">Por cerrar</h3>${falta.map(x=>`<div class="porc">${tarjeta(x)}<button class="pri" data-a="cerrar" data-id="${x.id}">Cerrar partido</button></div>`).join('')}`:''}
+
   ${MC&&MC.p?`<button class="wbtn" data-a="marcador"><b>Partido en marcha</b><span>${setsMC(simula(MC.p,MC.c)).map(s=>s.join('-')).join(' ')||'Primer juego'} · toca para seguir o apuntarlo</span></button>`:''}
-  ${esNuevo()?cajaHola():''}${cajaSemana()}${cajaRecuerdo()}${cajaCopia()}
-  ${avisosInicio()}
+  ${esNuevo()?cajaHola():''}${avisosInicio(falta)}
+  ${cajaClases()}
   ${!j.length?'':`<section class="caja ult"><h2>Último partido</h2>${tarjeta(j.at(-1))}${j.length>1?`<div class="fila" style="margin-top:10px"><span class="mut crece">Tus últimos ${Math.min(5,j.length)}</span><div class="forma">${j.slice(-5).map(x=>{const r=resultado(x);return `<i class="${r}">${r==='g'?'V':r==='p'?'D':'–'}</i>`}).join('')}</div></div>`:''}</section>`}
-  ${foco?focoHTML():cajaFoco()}
   ${cajaNivel()}
+  ${foco?focoHTML():cajaFoco()}
   ${losMenus()}
   ${!xs.length&&!demo&&!esNuevo()?'<button data-a="demo">Probar con datos de ejemplo</button>':''}`;
 }
@@ -475,7 +478,7 @@ function vStats(){
   const bloque=(t,g,min=1)=>{const v=g.filter(x=>x.d>=min).slice(0,6);return v.length?`<h3>${t}</h3>`+v.map(x=>barra(x.k,x.pc,`${x.pc} % <span class="mut">(${x.d})</span>`,100,x.d<10)).join(''):''}, claro='<p class="mut">% de victorias y, entre paréntesis, partidos. En claro, menos de 10 partidos: puede ser casualidad.</p>';
   const comp=grupos(a,x=>x.companero), riv=grupos(a,rivales);
   const mejor=[...comp].filter(x=>x.d>=5).sort((x,y)=>y.pc-x.pc||y.n-x.n)[0], nemesis=[...riv].filter(x=>x.d>=3&&x.p>x.g).sort((x,y)=>x.pc-y.pc||y.n-x.n)[0];
-  if(comp.length||riv.length)h+=plega('pr','Parejas y rivales','Con quién y contra quién ganas',`${claro}${mejor?`<p>Mejor pareja: <b>${esc(mejor.k)}</b> (${mejor.pc} % en ${mejor.d})</p>`:''}${nemesis?`<p>Bestia negra: <b>${esc(nemesis.k)}</b> (${nemesis.p} derrotas en ${nemesis.n})</p>`:''}${bloque('Con quién juegas',comp)}${bloque('Contra quién',riv)}`);
+  if(comp.length||riv.length)h+=plega('pr','Parejas y rivales','Con quién y contra quién ganas',`${claro}${mejor?`<p>Mejor pareja: <b>${esc(mejor.k)}</b> (${mejor.pc} % en ${mejor.d})</p>`:''}${nemesis?`<p>Bestia negra: <b>${esc(nemesis.k)}</b> (${nemesis.p} derrotas en ${nemesis.n})</p>`:''}${bloque('Con quién juegas',comp)}${bloque('Contra quién',riv)}<button data-a="nombres" style="width:100%;margin-top:10px">Unir o cambiar nombres</button>`);
   const ctx=bloque('Por pala',grupos(a,x=>palaDe(x.pala)&&nombrePala(palaDe(x.pala))))+bloque('Por lado',grupos(a,x=>x.lado))+bloque('Por competición',grupos(a,x=>x.comp))+bloque('Por club',grupos(a,x=>x.club))+bloque('Indoor / outdoor',grupos(a,x=>x.pista))+bloque('Por franja horaria',grupos(a,x=>franja(x.hora)));
   if(ctx)h+=plega('cx','Según contexto','Pala, lado, competición, club y hora',claro+ctx);
   if(gp.length)h+=plega('go','Tus golpes',`${gp.length} golpes puntuados`,`<p class="mut">Nota media de 1 a 5 (partidos valorados). Es autopercepción: puede estar sesgada por el resultado.</p>${gp.map(x=>barra(x.n,media(x.t),`${nota1(media(x.t))} <span class="mut">(${x.t.length})</span>`,5)+(x.g.length&&x.p.length?`<p class="mut" style="margin:-4px 0 8px">Ganando ${nota1(media(x.g))} · perdiendo ${nota1(media(x.p))}</p>`:'')).join('')}`);
@@ -497,7 +500,9 @@ function conclusiones(a,s,mo,gp){
   else f.push(s.d<10?`Llevas ${s.d} partidos: aún son pocos para comparar compañeros, lados o palas.`:'Por compañero, lado, pala, club u hora <b>no hay diferencias claras</b>: las que ves abajo pueden ser casualidad.');
   if(mo.tres[1]>=5)f.push(`En partidos a tres sets ganas <b>${mo.tres[0]} de ${mo.tres[1]}</b>.`);
   const v=gp.filter(x=>x.t.length>2);
-  if(v.length>1&&media(v[0].t)>media(v.at(-1).t))f.push(`Tu golpe mejor puntuado es <b>${v[0].n.toLowerCase()}</b> (${nota1(media(v[0].t))} de 5) y el más bajo, <b>${v.at(-1).n.toLowerCase()}</b> (${nota1(media(v.at(-1).t))}).`);
+  if(v.length>1&&media(v[0].t)>media(v.at(-1).t))f.push(`${periodo==='mes'?'Este mes':periodo==='ano'?'Este año':'Desde que apuntas'}, tu golpe mejor puntuado es <b>${v[0].n.toLowerCase()}</b> (${nota1(media(v[0].t))} de 5) y el más bajo, <b>${v.at(-1).n.toLowerCase()}</b> (${nota1(media(v.at(-1).t))}).`);
+  /* Inicio mira solo lo último: si no coincide, se dice por qué */
+  const fl=v.length>1&&golpeFlojo();if(fl&&fl.n!==v.at(-1).n)f.push(`En tus últimos ${fl.c} partidos puntuados, el más bajo es <b>${fl.n.toLowerCase()}</b> (${nota1(fl.m)}): por eso es el que ves en Inicio.`);
   return f;
 }
 /* el golpe con la nota más baja en los últimos partidos puntuados: hace falta comparar al menos dos golpes con 3 notas */
@@ -508,14 +513,14 @@ function golpeFlojo(){
 }
 function cajaFoco(){const g=golpeFlojo(), j=jugados(), pun=j.filter(x=>Object.keys(x.golpes||{}).length>1).length, u=j.at(-1);
   /* a quien empieza: qué gana apuntando y cuánto le falta */
-  if(!g&&j.length&&pun<3)return `<section class="caja"><h2 style="margin-bottom:4px">¿Qué golpe te conviene entrenar?</h2><p>Puntúa tus golpes en 3 partidos y aquí verás tu nota más baja, con ejercicios para mejorarla.</p>${barra('Puntuados',pun,pun+' de 3',3)}${Object.keys(u.golpes||{}).length>1?'':`<button data-a="puntuar" data-id="${u.id}" style="width:100%;margin-top:6px">Puntuar mi último partido</button>`}<button data-a="felige" style="width:100%;margin-top:6px">Prefiero elegir yo un golpe</button></section>`;
-  return g?`<section class="caja"><h2 style="margin-bottom:4px">Tu nota más baja: ${g.n.toLowerCase()}</h2><p>Te pones un ${nota1(g.m)} de 5 en tus últimos ${g.c} partidos puntuados.</p><button data-a="fpon" data-k="${g.k}" class="pri" style="width:100%;margin-top:6px">Que sea mi foco esta semana</button><button data-a="felige" style="width:100%;margin-top:6px">Elegir otro golpe</button></section>`:''}
+  if(!g&&j.length&&pun<3)return `<section class="caja"><h2 style="margin-bottom:4px">¿Qué golpe te conviene entrenar?</h2><p>Puntúa tus golpes en 3 partidos y aquí verás tu nota más baja, con ejercicios para mejorarla.</p>${barra('Puntuados',pun,pun+' de 3',3)}${Object.keys(u.golpes||{}).length>1?'':`<button data-a="puntuar" data-id="${u.id}" style="width:100%;margin-top:6px">Puntuar mi último partido</button>`}<button class="enl" data-a="felige" style="margin-top:6px">Prefiero elegir yo un golpe</button></section>`;
+  return g?`<section class="caja"><h2 style="margin-bottom:4px">Tu nota más baja: ${g.n.toLowerCase()}</h2><p>Te pones un ${nota1(g.m)} de 5 en tus últimos ${g.c} partidos puntuados.</p><div class="dos" style="margin-top:8px"><button data-a="felige">Elegir otro</button><button data-a="fpon" data-k="${g.k}" class="pri">Que sea mi foco</button></div></section>`:''}
 function vPalas(){
   const orden2=[...palas].sort((a,b)=>(b.id===cfg.pala)-(a.id===cfg.pala)||a.retirada-b.retirada);
   let h=`<header><div class="fila"><button class="gear" data-a="tab" data-k="inicio" aria-label="Volver">${ico('atras')}</button><h1>Palas</h1></div><button class="pri" data-a="palanueva">Añadir</button></header>`;
   if(!palas.length)return h+'<div class="caja"><p>Aún no hay palas. Añade la que usas ahora; los partidos nuevos se asignarán a ella.</p></div>';
-  h+=orden2.map(p=>{const s=statsPala(p),lim=cfg.gripH||10;
-    return `<section class="caja"><div class="pala">${imgPala(p)}<div>${p.id===cfg.pala?'<span class="tag">En uso</span>':p.retirada?'<span class="mut">Retirada</span>':''}<h2>${esc(nombrePala(p))}</h2><p class="mut">${[p.forma,p.peso&&p.peso+' g',p.balance&&'balance '+p.balance.toLowerCase(),p.goma&&'goma '+p.goma.toLowerCase()].filter(Boolean).map(esc).join(' · ')}</p><p class="mut">Overgrip: ${num(s.gripH)} h${s.gripH>=lim?' · toca cambiarlo':''}</p></div></div>
+  h+=orden2.map(p=>{const s=statsPala(p);
+    return `<section class="caja"><div class="pala">${imgPala(p)}<div>${p.id===cfg.pala?'<span class="tag">En uso</span>':p.retirada?'<span class="mut">Retirada</span>':''}<h2>${esc(nombrePala(p))}</h2><p class="mut">${[p.forma,p.peso&&p.peso+' g',p.balance&&'balance '+p.balance.toLowerCase(),p.goma&&'goma '+p.goma.toLowerCase()].filter(Boolean).map(esc).join(' · ')}</p><p class="mut">${s.gripAv==='viejo'?'¿Ya cambiaste el overgrip? Toca «Overgrip nuevo» y vuelvo a contar.':`Overgrip: ${num(s.gripH)} h${s.gripAv?' · toca cambiarlo':''}`}</p></div></div>
     <div class="kpis" style="margin-top:10px"><div><b>${s.r.d?s.r.pc+' %':'–'}</b><span class="mut">${s.r.g} de ${s.r.d}</span></div><div><b>${num(s.h)}</b><span class="mut">horas</span></div><div><b>${s.coste!==null?eur(s.coste):'–'}</b><span class="mut">por hora</span></div></div>
     <div class="acciones">${p.id!==cfg.pala?`<button class="pri" data-a="usar" data-id="${p.id}">Usar esta</button>`:''}<button data-a="verpala" data-id="${p.id}">Análisis</button><button data-a="palasens" data-id="${p.id}">Sensaciones</button><button data-a="grip" data-id="${p.id}">Overgrip nuevo</button><button data-a="parecidas" data-id="${p.id}">Parecidas</button><button data-a="palaed" data-id="${p.id}">Editar</button></div></section>`}).join('');
   const c=palas.map(p=>({p,s:statsPala(p)})).filter(o=>o.s.r.n);
@@ -574,7 +579,7 @@ function guardaPala(){
 function vAjustes(){
   const {acc,bg}=colores();
   return volver('Ajustes')+`
-  <section class="caja"><h2>Tu nombre</h2><label style="margin:0">Aparece en marcadores y tarjetas<input id="minombre" maxlength="20" value="${esc(cfg.nombre||'')}" placeholder="Yo" autocomplete="off"></label><button data-a="hola" style="width:100%;margin-top:10px">Nivel, lado y qué buscas</button></section>
+  <section class="caja"><h2>Tu nombre</h2><label style="margin:0">Aparece en marcadores y tarjetas<input id="minombre" maxlength="20" value="${esc(cfg.nombre||'')}" placeholder="Yo" autocomplete="off"></label><button data-a="hola" style="width:100%;margin-top:10px">Nivel, lado y qué buscas</button><button data-a="nombres" style="width:100%;margin-top:8px">Nombres de tu gente</button></section>
   <section class="caja"><h2>Colores</h2><div class="temas">${Object.entries(TEMAS).map(([k,t])=>`<button data-a="tema" data-k="${k}" aria-pressed="${cfg.tema===k&&!cfg.acc&&!cfg.bg}"><i style="background:linear-gradient(115deg,${t[1]} 55%,${t[2]} 55%)"></i>${t[0]}</button>`).join('')}</div>
   <div class="fila" style="margin-top:12px"><span class="crece">Color principal</span><input type="color" data-c="acc" value="${acc}" aria-label="Color principal"></div><div class="fila"><span class="crece">Fondo</span><input type="color" data-c="bg" value="${bg}" aria-label="Color de fondo"></div></section>
 
@@ -616,11 +621,22 @@ const campo=(id,t,v,extra='')=>`<label>${t}<input id="${id}" value="${esc(v)}" $
 /* un partido tiene dos momentos: antes se prepara (fecha, gente y un objetivo) y después se cierra (resultado y si salió el objetivo) */
 const porCerrar=()=>xs.filter(x=>!jugado(x)&&x.fecha<=hoy()).sort(orden).reverse();
 const conQuien=x=>[x.companero&&'con '+x.companero,rivales(x).length&&'contra '+juntaY(rivales(x))].filter(Boolean).join(' ');
+/* en Inicio solo sale el último sin cerrar; los demás, en su lista */
+const sinCerrar=x=>`<div class="porc">${tarjeta(x)}<div class="dos"><button data-a="nojugado" data-id="${x.id}">No se jugó</button><button class="pri" data-a="cerrar" data-id="${x.id}">Cerrar partido</button></div></div>`;
+function formPendientes(){
+  const l=sinResultado().reverse();if(!l.length)return cierra();
+  abre(`<h2>Sin cerrar</h2><p class="mut">Ponles el resultado o quita los que no se jugaron.</p>${l.map(sinCerrar).join('<div style="height:14px"></div>')}<div class="pie">${l.length>1?'<button class="izq" data-a="nojugados">Quitar todos</button>':''}<button data-a="cancelar">Cerrar</button></div>`);
+}
+function quitaSinJugar(l){
+  const v=xs, dm=demo;xs=xs.filter(x=>!l.includes(x));guardar();cierra();pintar();
+  avisoDes(l.length===1?'Quitado: no se jugó':`${l.length} partidos quitados`,()=>{xs=[...xs,...l].sort((a,b)=>v.indexOf(a)-v.indexOf(b));guardar()},()=>{if(!dm)l.forEach(x=>x.fotos.forEach(quitaFoto))});
+}
 function formApuntar(){
   const p=porCerrar().slice(0,3);
   abre(`<h2>${p.length?'¿Ya has jugado?':'¿Qué toca?'}</h2>${p.map((x,i)=>`<button class="paso ${i?'':'pri'}" data-a="cerrar" data-id="${x.id}">${ico('listo')}<span><b>Cerrar partido</b><small>${esc([larga(x.fecha),conQuien(x)].filter(Boolean).join(' · '))}</small></span></button>`).join('')}
   <button class="paso ${p.length?'':'pri'}" data-a="prepara">${ico('lista')}<span><b>Preparar un partido</b><small>Fecha, gente y un objetivo</small></span></button>
   <button class="paso" data-a="directo">${ico('mas')}<span><b>Registrar post-partido directamente</b><small>Ya has jugado y no lo tenías apuntado</small></span></button>
+  ${[['clase','Entreno o clase','Clase, gimnasio u otro deporte'],['dada','Clase que doy','Para llevar la cuenta de tus clases']].filter(([k])=>k!=='dada'||(cfg.metas||[]).includes('clase')||entrenos.some(e=>e.tipo==='dada')).map(([k,t,s])=>`<button class="paso" data-a="entreno" data-k="${k}">${ico('fisico')}<span><b>${t}</b><small>${s}</small></span></button>`).join('')}
   <div class="pie"><button data-a="cancelar">Cerrar</button></div>`);
 }
 /* ideas de objetivo: una cosa concreta que se pueda contestar con sí o no al acabar */
@@ -634,10 +650,21 @@ const cumpDe=n=>n>3?'si':n>2?'parcial':n>0?'no':'', CUMT={si:'cumplido',parcial:
 const logroOk=n=>Number.isInteger(n)&&n>0&&n<6?n:'';
 const objTxt=x=>x.logro?x.logro+' de 5':CUMT[x.cumplido]||'';
 const escalaObj=()=>`<p class="objq">¿Objetivo cumplido? Del 1 al 5</p><div class="diez" role="group" aria-label="Cuánto has logrado el objetivo, de 1 a 5">${[1,2,3,4,5].map(n=>`<button type="button" data-a="logro" data-k="${n}" aria-pressed="${ed.logro===n}">${n}</button>`).join('')}</div><div class="extremos"><span>Nada</span><span>Del todo</span></div>${ed.cumplido&&!ed.logro?`<small>Lo tenías apuntado como «${CUMT[ed.cumplido]}».</small>`:''}`;
-function formulario(x,limpio,quiero){
+/* lo de siempre: club y formato que más se repiten en tus últimos 6 partidos. Salen puestos y a la vista, para cambiarlos si hoy no toca */
+function habitual(k,min){
+  const l=jugados().slice(-6).map(x=>(x[k]||'').trim()).filter(v=>k==='fmt'?v!=='inc':v), c=v=>l.filter(y=>claveN(y)===claveN(v)).length, t=[...l].reverse().sort((a,b)=>c(b)-c(a))[0];
+  return t&&c(t)>=min?t:'';
+}
+const ultMismos=()=>[...xs].sort(orden).reverse().find(x=>x.companero&&x.rival1&&x.rival2);
+/* otra vez los mismos: el mismo día de la semana, a partir de mañana */
+function repite(x){
+  let f=x.fecha;const h=hoy(), d=Math.round((fecha(h)-fecha(f))/864e5);f=menos(f,-7*(d<0?1:Math.floor(d/7)+1));
+  dia='';avisado='';formulario(null,true,'por',{fecha:f,hora:x.hora||'',club:x.club||'',pista:x.pista,comp:x.comp,lado:x.lado||cfg.lado||'',companero:x.companero,rival1:x.rival1,rival2:x.rival2});
+}
+function formulario(x,limpio,quiero,con){
   const nuevo=!x;
   ed=x?structuredClone(x):{id:'p'+Date.now().toString(36),fecha:dia||hoy(),hora:'',club:'',pista:'Indoor',comp:'Amistoso',ronda:'',lado:cfg.lado||'',companero:'',rival1:'',rival2:'',sets:[],min:'',rpe:'',sensa:'',golpes:{},pala:cfg.pala||'',sp:{},dolor:[],objetivo:'',cumplido:'',notas:'',fotos:[],exp:''};
-  ed.sp||={};ed.dolor||=[];
+  ed.sp||={};ed.dolor||=[];if(nuevo)ed.club=habitual('club',2);if(nuevo||!jugado(x))ed.fmt||=habitual('fmt',3);Object.assign(ed,con);
   nuevasFotos=[];borradas=[];grSel=new Map();
   const bor=nuevo&&!limpio?borrador():null, sirve=!!bor;
   borUso=nuevo&&!demo&&!limpio;mcForm=false;
@@ -647,7 +674,7 @@ function formulario(x,limpio,quiero){
   <details class="quien" id="f-quien" ${plega?'':'open'}><summary ${plega?'':'hidden'}>${esc(larga(ed.fecha))}<small>${esc(conQuien(ed))}</small></summary><div class="dos">${campo('f-fecha','Fecha',ed.fecha,'type="date" required')}${campo('f-hora','Hora',ed.hora,'type="time"')}</div>
   ${campo('f-comp1','Compañero',ed.companero,'list="l-per" maxlength="30"')}
   <div class="dos">${campo('f-r1','Rival 1',ed.rival1,'list="l-per" maxlength="30"')}${campo('f-r2','Rival 2',ed.rival2,'list="l-per" maxlength="30"')}</div>
-  <div class="gente" id="f-gente" role="group" aria-label="Con quién sueles jugar">${genteChips()}</div></details>
+  ${nuevo&&!con?(u=>u?`<button type="button" data-a="mismos" data-id="${u.id}" style="width:100%;margin-top:10px">Los mismos que el ${esc(larga(u.fecha))}</button>`:'')(ultMismos()):''}<div class="gente" id="f-gente" role="group" aria-label="Con quién sueles jugar">${genteChips()}</div></details>
   <div id="f-res"><h3>Resultado</h3>
   <div class="sets" id="f-sets"><span></span><small id="f-cab1">Set 1</small><small>Set 2</small><small id="f-cab3">Set 3</small>${[0,1].map(i=>`<b>${i?'Rivales':'Nosotros'}</b>${[0,1,2].map(k=>`<input id="s${k}${i}" inputmode="numeric" maxlength="2" aria-label="Set ${k+1}, ${i?'rivales':'nosotros'}" value="${esc(s[k]?.[i]??'')}">`).join('')}`).join('')}</div>
   <label class="check" id="f-stbl" hidden><input type="checkbox" id="f-stb"><span>El tercero fue súper tie-break, a 10 puntos</span></label>
@@ -662,7 +689,7 @@ function formulario(x,limpio,quiero){
   <details id="f-mas" ${cfg.mas?'open':''}><summary>Más detalles <span class="mut">(opcional)</span></summary><div id="f-masc"></div>
   <div class="dos"><label>Tu lado<select id="f-lado">${opciones(['','Drive','Revés'],ed.lado)}</select></label>${palas.length?`<label>Pala<select id="f-pala"><option value="">—</option>${palas.filter(p=>!p.retirada||p.id===ed.pala).map(p=>`<option value="${p.id}" ${p.id===ed.pala?'selected':''}>${esc(nombrePala(p))}</option>`).join('')}</select></label>`:''}</div>
   <details><summary>Niveles y coste</summary><p class="mut">Opcional. El nivel (0 a 7) afina tu nivel propio; el coste va a Gastos.</p><div class="dos">${campo('f-ncomp','Nivel compañero',ed.nComp??'','type="number" inputmode="decimal" step="0.01" min="0" max="7"')}${campo('f-nriv','Nivel medio rivales',ed.nRiv??'','type="number" inputmode="decimal" step="0.01" min="0" max="7"')}</div>${campo('f-coste','Tu parte de la pista (€)',ed.coste??'','type="number" inputmode="decimal" step="0.01" min="0"')}</details>
-  <details><summary>Sede y competición</summary><div id="f-sede"></div><div class="dos"><label>Pista<select id="f-pista">${opciones(['Indoor','Outdoor'],ed.pista)}</select></label><label>Competición<select id="f-comp">${opciones(COMPS,ed.comp)}</select></label></div>${campo('f-ronda','Ronda o jornada',ed.ronda,'maxlength="30"')}</details>
+  <details><summary>Pista y competición</summary><div class="dos"><label>Pista<select id="f-pista">${opciones(['Indoor','Outdoor'],ed.pista)}</select></label><label>Competición<select id="f-comp">${opciones(COMPS,ed.comp)}</select></label></div>${campo('f-ronda','Ronda o jornada',ed.ronda,'maxlength="30"')}</details>
   <details id="fb-gol" open><summary>Tus golpes (1 a 5)</summary><p class="mut">Puntúa solo los que quieras. Toca otra vez para borrar.</p>${Object.entries(GOLPES).map(([k,n])=>`<div class="golpe" role="group" aria-label="${n}"><span>${n}</span>${[1,2,3,4,5].map(v=>`<button data-a="golpe" data-k="${k}" data-n="${v}" class="${ed.golpes[k]>=v?'on':''}" aria-label="${n}: ${v}">${v}</button>`).join('')}</div>`).join('')}</details>
 
   <details id="f-fis"><summary>Cuerpo y molestias</summary><div id="fb-cue"><div class="dos">${campo('f-min','Duración (min)',ed.min,'type="number" inputmode="numeric" min="0" max="400"')}${campo('f-rpe','Esfuerzo (0 a 10)',ed.rpe,'type="number" inputmode="decimal" min="0" max="10" step="0.5"')}</div><div class="iw mut" style="margin-top:10px"><span>¿Cómo puntúo el esfuerzo?</span>${inf('rpe')}</div><label>Sensaciones<select id="f-sensa">${opciones(['','Muy bien','Bien','Normal','Flojo','Con molestias'],ed.sensa)}</select></label></div><h3>¿Te ha molestado algo?</h3><div class="chips" role="group" aria-label="Molestias">${ZD.map(z=>`<button data-a="dolor" data-k="${z}" aria-pressed="${ed.dolor.includes(z)}">${z}</button>`).join('')}</div></details>
@@ -684,7 +711,7 @@ function ponModo(m){
      no salen aquí porque se preguntan en la pantalla siguiente (momento). Editar: todo */
   const sinRes=!(viejo&&jugado(viejo));$('fb-cue').hidden=sinRes;$('fb-not').hidden=por&&!$('f-notas').value.trim();
   $('f-res').hidden=por;$('f-gol').hidden=por;$('f-fis').hidden=por;$('fb-fot').hidden=por&&!ed.fotos.length;$('f-gol').append($('fb-gol'));
-  if(por)$('f-top').append(obj,$('fb-club'));else{$('f-sede').append($('fb-club'));$(o?'f-obar':'f-masc').append(obj)}
+  if(por)$('f-top').append(obj);else $(o?'f-obar':'f-masc').append(obj);$('f-top').append($('fb-club'));
 }
 /* con un solo set o un americano sobran las otras dos columnas */
 function pintaFmt(){
@@ -716,6 +743,35 @@ function tocaGente(n){
   const ya=HUECOS.find(h=>claveN($(h).value)===claveN(n));
   if(ya)$(ya).value='';else{const h=HUECOS.find(h=>!$(h).value.trim());if(!h)return aviso('Ya están los tres puestos. Quita a alguien para cambiarlo');$(h).value=n}
   pintaGente();
+}
+/* nombres: cambiar uno o juntar dos que son la misma persona (Javi y Javi G.) */
+let nomK='';
+const CAMN=['companero','rival1','rival2'];
+function listaNom(){const m=new Map();[...xs].sort(orden).forEach(x=>CAMN.forEach(c=>{const n=(x[c]||'').trim(), k=claveN(n);if(k)m.set(k,{k,n,v:(m.get(k)?.v||0)+1})}));return [...m.values()].sort((a,b)=>b.v-a.v||a.n.localeCompare(b.n))}
+/* parecidos: el primer nombre igual. Es solo una pista; decide la persona */
+const parecidos=(k,l=listaNom())=>l.filter(o=>o.k!==k&&o.k.split(' ')[0]===k.split(' ')[0]&&(!o.k.includes(' ')||!k.includes(' '))&&!juntos(k,o.k));
+const juntos=(a,b)=>xs.filter(x=>{const l=CAMN.map(c=>claveN(x[c]||''));return l.includes(a)&&l.includes(b)}).length;
+function formNombres(){
+  const l=listaNom();
+  abre(`<h2>Tu gente</h2><p class="mut">Toca un nombre para cambiarlo o para unirlo con otro que sea la misma persona.</p>${l.length?`<div class="lis" style="margin-top:8px">${l.map(o=>{const p=parecidos(o.k,l);return `<button data-a="nomed" data-k="${esc(o.k)}"><span>${esc(o.n)}${p.length?`<small>¿Es la misma persona que ${esc(p[0].n)}?</small>`:''}</span><b>${o.v}</b>${ico('sigue')}</button>`}).join('')}</div>`:'<p>Aquí saldrán tus compañeros y rivales.</p>'}<div class="pie"><button data-a="cancelar">Cerrar</button></div>`);
+}
+function formNombre(k){
+  const l=listaNom(), o=l.find(x=>x.k===k);if(!o)return;nomK=k;const p=parecidos(k,l).slice(0,4);
+  abre(`<h2>${esc(o.n)}</h2><p class="mut">Sale en ${cuantos(o.v,'partido','partidos')}. Si escribes un nombre que ya tienes, se unen y suman sus partidos.</p>${campo('nom-n','Nombre',o.n,'list="l-nom" maxlength="30" autocomplete="off"')}<datalist id="l-nom">${l.filter(x=>x.k!==k).map(x=>`<option value="${esc(x.n)}">`).join('')}</datalist>${p.length?`<div class="chips" style="margin-top:8px">${p.map(x=>`<button type="button" data-a="nomusa" data-k="${esc(x.n)}">Es ${esc(x.n)}</button>`).join('')}</div>`:''}<div class="pie"><button class="izq" data-a="nombres">Volver</button><button class="pri" data-a="nompon">Guardar</button></div>`);
+}
+function ponNombre(){
+  const n=$('nom-n').value.trim().replace(/\s+/g,' '), k=claveN(n), viejo=nomK;if(!k)return falla('nom-n','Escribe un nombre.');
+  const v=k===viejo?0:juntos(viejo,k), une=k!==viejo&&listaNom().some(o=>o.k===k);
+  if(v)return falla('nom-n',`No pueden ser la misma persona: ${v===1?'hay un partido':`hay ${v} partidos`} en que jugaron los dos.`);
+  const ax=xs, ar=rivN, al=alias, dm=demo, toca=c=>claveN(c||'')===viejo||claveN(c||'')===k;
+  xs=xs.map(x=>CAMN.some(c=>toca(x[c]))?{...x,...Object.fromEntries(CAMN.filter(c=>toca(x[c])).map(c=>[c,n]))}:x);
+  if(k!==viejo){
+    /* lo que sabías de cómo juega: manda lo del nombre que se queda */
+    if(rivN[viejo]){const {[viejo]:r,...o}=rivN;rivN={...o,[k]:o[k]||r}}
+    if(!dm)alias=Object.fromEntries(Object.entries(alias).map(([g,m])=>[g,m&&m[viejo]?{...m,[k]:m[k]||m[viejo]}:m]));
+  }
+  const graba=()=>{guardar();if(!dm){guardaRiv();pon('padel.alias',alias)}};graba();cierra();pintar();
+  avisoDes(une?`Unidos como ${n}`:'Nombre cambiado',()=>{xs=ax;rivN=ar;alias=al;graba()});
 }
 const borrador=()=>{const b=demo?null:lee('padel.borrador',null);return b&&b.ed&&b.campos&&Date.now()-b.t<864e5?b:null};
 /* si el móvil cierra la app con un partido a medias, se guarda como borrador hasta que lo guardes o lo canceles */
@@ -798,7 +854,8 @@ function ficha(id){
   ${x.notas?(x.notas.length>160?`<details><summary>Notas</summary><p style="white-space:pre-wrap">${esc(x.notas)}</p></details>`:`<h3>Notas</h3><p style="white-space:pre-wrap">${esc(x.notas)}</p>`):''}
   ${x.fotos.length?`<h3>Fotos</h3><div class="fotos">${x.fotos.map(f=>`<figure><img data-foto="${f}" alt="Foto del partido"></figure>`).join('')}</div>`:''}
   <div id="fi-gr" data-id="${esc(x.id)}">${grFicha(x)}</div>
-  <button data-a="pasar" data-id="${x.id}" style="width:100%;margin-top:14px">Pasar a mi pareja (QR o enlace)</button><div class="pie"><button class="izq" data-a="cancelar">Cerrar</button>${fut?'<button data-a="ics" data-id="'+x.id+'">Al calendario</button>':'<button data-a="compartir" data-id="'+x.id+'">Crear tarjeta</button>'}<button class="pri" data-a="${fut&&x.fecha<=hoy()?'cerrar':'editar'}" data-id="${x.id}">${fut&&x.fecha<=hoy()?'Cerrar partido':'Editar'}</button></div>`);
+  ${!fut&&x.companero&&rivales(x).length?`<button data-a="repite" data-id="${x.id}" style="width:100%;margin-top:14px">Repetir partido con los mismos</button>`:''}
+  <button data-a="pasar" data-id="${x.id}" style="width:100%;margin-top:${fut?14:8}px">Pasar a mi pareja (QR o enlace)</button><div class="pie"><button class="izq" data-a="cancelar">Cerrar</button>${fut?'<button data-a="ics" data-id="'+x.id+'">Al calendario</button>':'<button data-a="compartir" data-id="'+x.id+'">Crear tarjeta</button>'}<button class="pri" data-a="${fut&&x.fecha<=hoy()?'cerrar':'editar'}" data-id="${x.id}">${fut&&x.fecha<=hoy()?'Cerrar partido':'Editar'}</button></div>`);
 }
 
 /* ---------- archivos: calendario, tarjeta, copia ---------- */
@@ -952,8 +1009,14 @@ function nivelPropio(){
 const dec=v=>v.toFixed(2).replace('.',',');
 
 /* retos mensuales */
-const RETOS={jugar:['Jugar partidos',8,a=>a.length],horas:['Horas en pista',10,a=>Math.floor(horasDe(a)*10)/10],golpes:['Puntuar golpes',4,a=>a.filter(x=>Object.keys(x.golpes||{}).length).length],objetivo:['Objetivos',3,a=>a.filter(x=>x.cumplido==='si').length],ganar:['Ganar partidos',4,a=>a.filter(x=>resultado(x)==='g').length]};
-const meta=k=>retos.metas?.[k]??RETOS[k][1];
+const RETOS={jugar:['Jugar partidos',4,a=>a.length],horas:['Horas en pista',6,a=>Math.floor(horasDe(a)*10)/10],golpes:['Puntuar golpes',2,a=>a.filter(x=>Object.keys(x.golpes||{}).length).length],objetivo:['Objetivos',2,a=>a.filter(x=>x.cumplido==='si').length],ganar:['Ganar partidos',2,a=>a.filter(x=>resultado(x)==='g').length]};
+/* sin meta puesta a mano: tu media de los 3 meses anteriores, redondeada hacia arriba. Con menos de un mes de datos, una meta corta */
+const mesAnt=(m,k)=>{const [y,n]=m.split('-').map(Number);return iso(new Date(y,n-1-k,1)).slice(0,7)};
+function metaAuto(k){
+  const j=jugados(), m=hoy().slice(0,7), p=j[0]?.fecha.slice(0,7), l=[1,2,3].map(i=>mesAnt(m,i)).filter(x=>p&&x>=p);
+  return l.length?Math.max(1,Math.ceil(l.reduce((t,x)=>t+RETOS[k][2](j.filter(y=>y.fecha.startsWith(x))),0)/l.length)):RETOS[k][1];
+}
+const meta=k=>retos.metas?.[k]??metaAuto(k);
 function retosMes(m){
   const a=jugados().filter(x=>x.fecha.startsWith(m));
   return [...Object.entries(RETOS).filter(([k])=>meta(k)>0).map(([k,[t,,f]])=>({t,v:f(a),m:meta(k)})),...(retos.propios||[]).filter(r=>r.mes===m).map(r=>({t:r.t,v:r.val,m:r.meta,id:r.id}))];
@@ -1022,7 +1085,7 @@ function vProgreso(){
   <section class="caja"><h2>Logros · ${l.filter(x=>x.f).length} de ${l.length}</h2><div class="logros">${[...l].sort((a,b)=>!!b.f-!!a.f||b.v/b.meta-a.v/a.meta).map(x=>`<div class="${x.f?'':'no'}">${medalla(x.f)}<b>${x.t}</b><span class="mut">${x.desc}</span><span class="mut">${x.f?larga(x.f):Math.floor(x.v)+'/'+x.meta}</span></div>`).join('')}</div></section>`;
 }
 function retoNuevo(){abre(`<h2>Reto propio</h2><p class="mut">Mejor de proceso («split antes de cada golpe rival») que de resultado («ganar»).</p>${campo('r-t','Reto','','maxlength="40"')}${campo('r-m','Veces este mes','5','type="number" inputmode="numeric" min="1" max="200"')}<div class="pie"><button data-a="cancelar">Cancelar</button><button class="pri" data-a="ponreto">Guardar</button></div>`)}
-function retoMetas(){abre(`<h2>Metas del mes</h2><p class="mut">Pon 0 para ocultar un reto.</p>${Object.entries(RETOS).map(([k,[t]])=>campo('m-'+k,t,meta(k),'type="number" inputmode="numeric" min="0" max="200"')).join('')}<div class="pie"><button data-a="cancelar">Cancelar</button><button class="pri" data-a="ponmetas">Guardar</button></div>`)}
+function retoMetas(){abre(`<h2>Metas del mes</h2><p class="mut">Salen de tu media de los últimos 3 meses. Si cambias una, se queda fija. Pon 0 para ocultarla.</p>${Object.entries(RETOS).map(([k,[t]])=>campo('m-'+k,t,meta(k),'type="number" inputmode="numeric" min="0" max="200"')).join('')}<div class="pie">${Object.keys(retos.metas||{}).length?'<button class="izq" data-a="metasauto">Automáticas</button>':''}<button data-a="cancelar">Cancelar</button><button class="pri" data-a="ponmetas">Guardar</button></div>`)}
 
 /* primeros pasos: cuatro preguntas que cambian lo que ves. Se pueden repetir desde Ajustes */
 const METAS={apuntar:'Apuntar mis partidos',mejorar:'Entrenar y mejorar',cuerpo:'Cuidar el cuerpo',grupo:'Jugar con mi grupo',clase:'Dar clases'};
@@ -1056,18 +1119,28 @@ function molestias(){const u=jugados().filter(x=>x.fecha>=menos(hoy(),28)).slice
 const cajaMolestias=()=>{const m=molestias();return m.length?`<section class="caja"><h2>Molestias que se repiten</h2>${m.map(o=>`<p><b>${o.z}:</b> en ${o.n} de tus últimos ${o.t} partidos.</p>`).join('')}<p>No esperes a que vaya a más: baja la intensidad unos días y, si sigue, que lo valore un fisioterapeuta o médico.</p>${m.some(o=>ZONAS.includes(o.z))&&palas.length>1?'<button data-a="tab" data-k="palas">Comparar mis palas</button>':''}<p class="mut">Sale de lo que marcas en «Cuerpo y molestias» al apuntar un partido, en las últimas 4 semanas. No es un diagnóstico ni dice la causa.</p></section>`:''};
 
 /* accesos desde inicio */
-function avisosInicio(){
+/* Inicio enseña lo del día y un solo aviso; el resto, a un toque. Un partido de esta semana sin cerrar va antes que la copia; uno viejo, después */
+let masAv=false;
+function avisosInicio(falta){
+  const u=falta.at(-1), pc=u?`<h3 style="margin:0">Por cerrar</h3>${sinCerrar(u)}${falta.length>1?`<button data-a="pendientes">${falta.length===2?'Hay otro':`Hay otros ${falta.length-1}`} sin cerrar</button>`:''}`:'', rec=u&&u.fecha>=menos(hoy(),7);
+  const l=[rec&&pc,cajaCopia(),!rec&&pc,molestias().slice(0,1).map(o=>`<button class="wbtn" data-a="tab" data-k="fisico"><b>${o.z}: ojo</b><span>Molestias en ${o.n} de tus últimos ${o.t} partidos</span></button>`).join(''),cajaSemana(),cajaRecuerdo()].filter(Boolean);
   return (cfg.well&&!wellness.some(w=>w.fecha===hoy())?'<button class="wbtn" data-a="well"><b>¿Cómo estás hoy?</b><span>Se rellena en 20 segundos</span></button>':'')
-  +molestias().slice(0,1).map(o=>`<button class="wbtn" data-a="tab" data-k="fisico"><b>${o.z}: ojo</b><span>Molestias en ${o.n} de tus últimos ${o.t} partidos</span></button>`).join('');
+  +l.slice(0,masAv?l.length:1).join('')+(l.length>1?`<button class="enl" data-a="masav" aria-expanded="${masAv}">${masAv?'Ver menos avisos':l.length===2?'Ver otro aviso':`Ver otros ${l.length-1} avisos`}</button>`:'');
+}
+/* para quien da clases: cuántas y cuántas horas, y los dos botones que usa */
+function cajaClases(){
+  const c=entrenos.filter(e=>e.tipo==='dada'&&e.fecha<=hoy());if(!(cfg.metas||[]).includes('clase')&&c.filter(e=>e.fecha>menos(hoy(),60)).length<3)return '';
+  const L=lunes(hoy()), m=hoy().slice(0,7), y=hoy().slice(0,4), k=(t,l)=>`<div><b>${l.length}</b><span class="mut">${t}<br>${num(l.reduce((s,e)=>s+(+e.min||0),0)/60)} h</span></div>`;
+  return `<section class="caja"><h2>Tus clases</h2><div class="kpis">${k('esta semana',c.filter(e=>e.fecha>=L))}${k('este mes',c.filter(e=>e.fecha.startsWith(m)))}${k('en '+y,c.filter(e=>e.fecha.startsWith(y)))}</div><div class="dos" style="margin-top:10px"><button data-a="tab" data-k="entrenador">Buscar ejercicios</button><button class="pri" data-a="entreno" data-k="dada">Apuntar clase</button></div></section>`;
 }
 /* lo que no tiene pestaña propia, más lo que hayas dicho que buscas */
 function losMenus(){
   const n=nivelPropio(), gm=total(todosGastos().filter(g=>g.fecha.startsWith(hoy().slice(0,7)))), M=+hoy().slice(5,7), anio=M===1?+hoy().slice(0,4)-1:+hoy().slice(0,4);
-  const mt=cfg.metas||[], u=n.h.at(-1), p=palaDe(cfg.pala), s=p&&statsPala(p), grip=s&&s.gripH>=(cfg.gripH||10);
+  const mt=cfg.metas||[], u=n.h.at(-1), p=palaDe(cfg.pala), s=p&&statsPala(p), grip=s&&s.gripAv==='toca';
   const f=(a,t,sub,v='')=>`<button ${a}><span>${t}${sub?`<small>${sub}</small>`:''}</span><b>${v}</b>${ico('sigue')}</button>`, ir=k=>`data-a="tab" data-k="${k}"`;
   /* Grupos sube solo si ya tienes uno o has dicho que lo buscas */
   const gr=f(ir('grupos'),'Grupos',demo||!misGr.length?'Un ranking con tu gente':esc(misGr.map(g=>g.nombre).join(' · '))), arriba=mt.includes('grupo')||misGr.length>0, nR=[...xs,...entrenos].filter(x=>x.refl).length;
-  return `<h3 class="tl">También tienes</h3><div class="lis">${[arriba&&gr,
+  return `<h3 class="tl">También tienes</h3><div class="lis cua">${[arriba&&gr,
     (jugados().length||entrenos.length)&&f('data-a="dir" data-k="mes"','Tu diario',nR?`${nR} ${nR===1?'reflexión escrita':'reflexiones escritas'}`:'Lo que te llevas de cada partido'),
     u&&n.h.length<3&&f(ir('progreso'),'Tu nivel',`Último partido: ${u.d>=0?'+':''}${dec(u.d)}`,dec(n.R)),
     (mt.includes('mejorar')||mt.includes('clase'))&&f(ir('entrenador'),'Modo entrenador',sesiones.length?sesiones.length+(sesiones.length===1?' sesión montada':' sesiones montadas'):'Más de 120 ejercicios, con dibujo animado'),
@@ -1132,7 +1205,8 @@ function clicFase2(a,k,n,id,b){
   else if(a==='retonuevo')retoNuevo();
   else if(a==='retometas')retoMetas();
   else if(a==='ponreto'){const t=$('r-t').value.trim(),m=+$('r-m').value;if(!t||!(m>0))return falla(t?'r-m':'r-t',t?'Pon cuántas veces.':'Escribe el reto.'),true;(retos.propios||=[]).push({id:'t'+Date.now().toString(36),mes:hoy().slice(0,7),t,meta:m,val:0});guardaRetos();cierra();pintar()}
-  else if(a==='ponmetas'){retos.metas={};Object.keys(RETOS).forEach(k=>retos.metas[k]=Math.max(0,Math.round(+$('m-'+k).value||0)));guardaRetos();cierra();pintar()}
+  else if(a==='ponmetas'){const M={};Object.keys(RETOS).forEach(k=>{const v=Math.max(0,Math.round(+$('m-'+k).value||0));if(retos.metas?.[k]!==undefined||v!==metaAuto(k))M[k]=v});retos.metas=M;guardaRetos();cierra();pintar()}
+  else if(a==='metasauto'){delete retos.metas;guardaRetos();cierra();pintar();aviso('Metas automáticas')}
   else if(a==='retomas'){const r=retos.propios.find(y=>y.id===id);r.val=Math.max(0,r.val+n);guardaRetos();pintar()}
   else if(a==='quitareto'){if(!confirma(b,'¿Seguro? Quitar'))return true;retos.propios=retos.propios.filter(y=>y.id!==id);guardaRetos();pintar()}
   else if(a==='wrapped')wrapped(n);
@@ -1267,8 +1341,8 @@ setTimeout(()=>{const m=/^#p=([A-Za-z0-9_-]+)/.exec(location.hash);if(m)recibe(m
 /* entrenos */
 const TIPOS={clase:'Clase / técnico',gym:'Gimnasio / físico',entreno:'Partido de entreno',otro:'Otro deporte',dada:'Clase que doy'};
 let ee=null;
-function formEntreno(e){
-  ee=e?structuredClone(e):{id:'e'+Date.now().toString(36),fecha:dia||hoy(),tipo:'clase',min:60,rpe:'',contenido:'',golpes:[],notas:''};
+function formEntreno(e,tipo){
+  ee=e?structuredClone(e):{id:'e'+Date.now().toString(36),fecha:dia||hoy(),tipo:tipo||'clase',min:60,rpe:'',contenido:'',golpes:[],notas:''};
   abre(`<h2>${e?'Editar entreno':'Apuntar entreno'}</h2>
   <div class="chips" role="group" aria-label="Tipo de sesión">${Object.entries(TIPOS).map(([k,t])=>`<button data-a="etipo" data-k="${k}" aria-pressed="${ee.tipo===k}">${t}</button>`).join('')}</div>
   <div class="dos">${campo('e-fecha','Fecha',ee.fecha,'type="date"')}${campo('e-min','Duración (min)',ee.min,'type="number" inputmode="numeric" min="0" max="400"')}</div>
@@ -1680,7 +1754,7 @@ function clicFase3(a,k,n,id,b){
   else if(a==='pegado'){const m=/p=([A-Za-z0-9_-]+)/.exec($('pegado').value);if(!m){aviso('No encuentro un partido en ese texto');return true}recibe(m[1])}
   else if(a==='recnuevo'){if(demo){aviso('Sal de los datos de ejemplo primero');return true}const x={...recibido.x};if(xs.some(y=>y.id===x.id))x.id='q'+Date.now().toString(36);xs.push(x);guardar();mes=x.fecha.slice(0,7);cierra();tab='partidos';pintar();aviso('Partido apuntado: pon tus sensaciones cuando quieras')}
   else if(a==='recact'){if(demo){aviso('Sal de los datos de ejemplo primero');return true}/* si llega sin resultado, el tuyo no se borra */const sin=!jugado(recibido.x)&&jugado(recibido.ya);COMUNES.forEach(c=>{if(!sin||!['sets','fmt','tb','estado'].includes(c))recibido.ya[c]=recibido.x[c]});guardar();cierra();pintar();aviso('Partido actualizado')}
-  else if(a==='entreno')formEntreno();
+  else if(a==='entreno')formEntreno(null,Object.hasOwn(TIPOS,k)?k:'');
   else if(a==='mase'){limE+=20;pintar()}
   else if(a==='verentreno')formEntreno(entrenos.find(e=>e.id===id));
   else if(a==='etipo'){ee.tipo=k;b.parentElement.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y.dataset.k===k));$('e-golpes').hidden=k!=='clase';$('e-dada').hidden=k!=='dada';if(!$('r-t').value.trim()){RF={L:preguntasDe({tipo:k},usadasR(),entrenos.length),i:0};$('r-p').textContent=RF.L[0]}}
@@ -2787,13 +2861,15 @@ document.addEventListener('change',e=>{if(e.target.id==='dc-r')$('dc-t').value=t
 /* si ya has escrito, «Ahora no» pasa a pedir confirmación para no perderlo */
 document.addEventListener('input',e=>{if(e.target.id!=='r-t')return;const b=[...dlg.querySelectorAll('.pie [data-a=cancelar]')].find(y=>/^(Ahora no|Cancelar)$/.test(y.textContent));if(b&&e.target.value.trim())b.textContent='Cancelar'});
 
+/* en las clases que das solo se pregunta por la última: si no, sale una y otra vez */
+const pideR=x=>x.tipo!=='dada'||x===entrenos.filter(e=>e.tipo==='dada'&&e.fecha<=hoy()).at(-1);
 function entradaD(x){
   const p=!!x.sets, t=p?comoFue(x):TIPOS[x.tipo], sub=p?[conRiv(x),x.club].filter(Boolean).join(' · '):[x.contenido,+x.min&&x.min+' min'].filter(Boolean).join(' · ');
   return `<article class="ent"><button class="entc" data-a="${p?'ver':'verentreno'}" data-id="${esc(x.id)}"><small>${larga(x.fecha)}</small><b>${esc(t)}</b>${sub?`<span>${esc(sub)}</span>`:''}</button>
   ${x.objetivo&&x.cumplido?`<p class="mut">Objetivo: ${esc(x.objetivo)} (${objTxt(x)})</p>`:''}
   ${x.fotos?.length?`<img data-foto="${esc(x.fotos[0])}" alt="Foto del partido" loading="lazy">`:''}
   ${x.refl?citaR(x.refl):''}${x.notas?`<p class="mut notad">${esc(x.notas)}</p>`:''}
-  <div class="fila">${x.refl?`<button data-a="rfav" data-id="${esc(x.id)}" aria-pressed="${!!x.refl.fav}">${x.refl.fav?'★ Destacada':'☆ Destacar'}</button><button data-a="refl" data-id="${esc(x.id)}">Editar</button>`:`<button data-a="refl" data-id="${esc(x.id)}">¿Qué te llevas?</button>`}</div></article>`;
+  <div class="fila">${x.refl?`<button data-a="rfav" data-id="${esc(x.id)}" aria-pressed="${!!x.refl.fav}">${x.refl.fav?'★ Destacada':'☆ Destacar'}</button><button data-a="refl" data-id="${esc(x.id)}">Editar</button>`:pideR(x)?`<button data-a="refl" data-id="${esc(x.id)}">¿Qué te llevas?</button>`:''}</div></article>`;
 }
 /* cuántas veces has trabajado cada objetivo y cómo ha ido */
 function hiloObj(){
@@ -3098,6 +3174,16 @@ document.addEventListener('click',ev=>{
   else if(a==='directo'){avisado='';formulario(null,false,'ya')}
   else if(a==='cerrar'){avisado='';formulario(xs.find(x=>x.id===id),false,'ya')}
   else if(a==='objidea'){const o=$('f-obj');o.value=o.value===k?'':k;b.parentElement.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y.dataset.k===o.value))}
+  else if(a==='repite')repite(xs.find(x=>x.id===id));
+  else if(a==='mismos'){const x=xs.find(y=>y.id===id);HUECOS.forEach((h,i)=>$(h).value=[x.companero,x.rival1,x.rival2][i]);pintaGente()}
+  else if(a==='nombres')formNombres();
+  else if(a==='nomed')formNombre(k);
+  else if(a==='nompon')ponNombre();
+  else if(a==='masav'){masAv=!masAv;pintar()}
+  else if(a==='pendientes')formPendientes();
+  else if(a==='nomusa'){$('nom-n').value=k}
+  else if(a==='nojugado'){const x=xs.find(y=>y.id===id);if(x)quitaSinJugar([x])}
+  else if(a==='nojugados'){if(confirma(b,'¿Seguro? Quitar todos'))quitaSinJugar(sinResultado())}
   else if(a==='ver')ficha(id);
   else if(a==='editar'){avisado='';formulario(xs.find(x=>x.id===id))}
   else if(a==='cancelar'){if(b.textContent==='Cancelar')intentaCerrar();else cierra()}
