@@ -566,7 +566,7 @@ function ponRol(k){cfg.rol=k;if(k==='entr')cfg.entr=true;pon('padel.cfg',cfg);ef
 const SITIO={stats:'stats',progreso:'stats',entrenador:'entrenador',fisico:'entrenador',gimnasio:'entrenador',partidos:'partidos',diario:'partidos',torneo:'partidos'};
 const sitio=(t,l,extra='')=>`<header><h1>${t}</h1>${extra}</header><div class="sub" role="group" aria-label="${t}">${l.map(([k,n])=>`<button data-a="tab" data-k="${k}" ${tab===k?'aria-current="true"':''}>${n}</button>`).join('')}</div>`;
 /* la misma que en sw-padel.js: lo comprueban las pruebas */
-const VER=48;
+const VER=49;
 const cabPartidos=()=>sitio('Partidos',[['partidos','Calendario'],['diario','Diario']],'<button data-a="marcador">Marcador</button>');
 const cabJuego=()=>sitio('Tu juego',[['stats','Estadísticas'],['progreso','Progreso']]), cabEntrena=x=>sitio('Entrenar',[['entrenador','Ejercicios'],['fisico','Físico']],x);
 /* bienvenida: el nombre y, debajo, cómo va el mes en una frase */
@@ -4197,10 +4197,9 @@ sueltosAGama();
 const mues=g=>`<span class="mues" aria-hidden="true">${[g.acc,g.bg,g.sec].map(c=>`<i style="background:${c}"></i>`).join('')}</span>`;
 function cajaColores(){
   const mia=gamas.some(g=>g.id===cfg.gama);
-  return `<section class="caja"><h2>Colores</h2><p style="margin-bottom:12px">Ahora: <b>${esc(nombreTema())}</b></p>
-  ${gamas.length?`<h3>Tus gamas</h3><ul class="gamas">${gamas.map(g=>`<li><button data-a="gapon" data-id="${g.id}" aria-pressed="${g.id===cfg.gama}">${mues(g)}<span>${esc(g.nombre)}</span></button><button class="gear" data-a="gaed" data-id="${g.id}" aria-label="Editar ${esc(g.nombre)}">${ico('lapiz')}</button></li>`).join('')}</ul>`:''}
-  <button data-a="ganueva" class="${gamas.length?'':'pri'}" style="width:100%">Crear una gama</button>
-  <h3>Gamas de la app</h3><p class="mut" style="margin-bottom:8px">Con el lápiz cambias una a tu gusto. Se guarda aparte y la original no se toca.</p><div class="temas">${Object.entries(TEMAS).map(([k,t])=>`<div><button data-a="tema" data-k="${k}" aria-pressed="${!mia&&cfg.tema===k}"><i style="background:linear-gradient(115deg,${t[1]} 55%,${t[2]} 55%)"></i>${t[0]}</button><button class="gear" data-a="gabase" data-k="${k}" aria-label="Personalizar ${t[0]}">${ico('lapiz')}</button></div>`).join('')}</div></section>`;
+  const tus=gamas.length?plega('col-mias','Tus gamas',gamas.length===1?'1 guardada':gamas.length+' guardadas',`<ul class="gamas">${gamas.map(g=>`<li><button data-a="gapon" data-id="${g.id}" aria-pressed="${g.id===cfg.gama}">${mues(g)}<span>${esc(g.nombre)}</span></button><button class="gear" data-a="gaed" data-id="${g.id}" aria-label="Editar ${esc(g.nombre)}">${ico('lapiz')}</button></li>`).join('')}</ul>`,3):'';
+  const app=plega('col-app','Gamas de la app',Object.keys(TEMAS).length+' para elegir',`<p class="mut" style="margin-bottom:8px">Con el lápiz cambias una a tu gusto. Se guarda aparte y la original no se toca.</p><div class="temas">${Object.entries(TEMAS).map(([k,t])=>`<div><button data-a="tema" data-k="${k}" aria-pressed="${!mia&&cfg.tema===k}"><i style="background:linear-gradient(115deg,${t[1]} 55%,${t[2]} 55%)"></i>${t[0]}</button><button class="gear" data-a="gabase" data-k="${k}" aria-label="Personalizar ${t[0]}">${ico('lapiz')}</button></div>`).join('')}</div>`,3);
+  return plega('col','Colores','Ahora: '+esc(nombreTema()),`${tus}${app}<button data-a="ganueva" class="${gamas.length?'':'pri'}" style="width:100%;margin-top:12px">Crear una gama</button>`);
 }
 /* nombre libre: ni de la app ni tuyo. Si está cogido, « 2», « 3»… */
 const cogida=(n,id)=>gamas.some(g=>g.id!==id&&claveN(g.nombre)===claveN(n))||Object.values(TEMAS).some(t=>claveN(t[0])===claveN(n));
@@ -4449,7 +4448,7 @@ const TUT=[
   ()=>tG(0,tR(60,4,200,34,'tc',17)+tR(162,7,95,28,'ta',14)+tT(110,26,'Jugador','tm',12)+tT(210,26,'Entrenador','ts',12))+[['Iniciación martes','18:00'],['Escuela del sábado','10:30'],['Competición','20:00']].map(([n,h],i)=>tFila(48+i*36,n,h,i+1)).join('')+tG(4,tT(96,172,'8 clases este mes','tm',12)+tBtn(196,154,104,'Horas'))],
  ['pista','Modo entrenador','lista','Sesiones y modo pista','Elige ejercicios y minutos, asígnalos a un grupo y dalos con cronómetro. Al acabar se apunta sola.','Puedes repetirla cada semana.',
   ()=>tFila(6,'1 · Volea en la red','10 min',0)+tFila(40,'2 · Globo y a la red','15 min',1)+tFila(74,'3 · Conquista la red','15 min',2)+tG(3,tR(20,112,280,60,'ta',16)+tT(40,151,'14:32','ts',30,'start')+tT(280,148,'Siguiente ›','ts',13,'end'))],
- ['colores','Ajustes y datos','ajustes','A tu gusto','Elige una gama de colores o crea la tuya en «Tus gamas». También tu nombre y tu mochila.','Ej.: estos dibujos cambian contigo.',
+ ['colores','Ajustes y datos','ajustes','A tu gusto','Elige una gama de colores o crea la tuya, en «Colores». También tu nombre y tu mochila.','Ej.: estos dibujos cambian contigo.',
   ()=>Object.values(TEMAS).slice(0,8).map((t,i)=>tG(i,`<circle cx="${52+(i%4)*72}" cy="${34+Math.floor(i/4)*52}" r="20" fill="${t[1]}" class="tb"/>`)).join('')+tG(8,tBtn(20,122,280,'Crear una gama',1))+['Pala','Agua','Toalla','Bolas'].map((s,i)=>tG(i+9,tBtn(20+i*72,156-4,64,s))).join('')],
  ['copia','Ajustes y datos','listo','Guarda tu copia','Tus datos viven solo en este móvil. Guarda la copia fuera de él desde Ajustes: sin ella no se recuperan.','El archivo no lleva contraseña.',
   ()=>tG(0,tR(36,20,76,130,'tc',16)+tR(50,38,48,8,'tf',4)+tR(50,54,48,8,'tf',4)+tR(50,70,30,8,'tf',4))+tG(1,tP('M126 85h56m-12-12 12 12-12 12'))+tG(2,tP('M214 116a26 26 0 0 1-2-52 34 34 0 0 1 64-4 29 29 0 0 1 2 56Z','tf2')+tIco(234,76,'listo','tin',28))+tG(3,tT(74,170,'Tu móvil','tm',11)+tT(244,150,'Fuera del móvil','tm',11))],
