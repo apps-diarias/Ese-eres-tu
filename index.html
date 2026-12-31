@@ -555,7 +555,7 @@ function ponRol(k){cfg.rol=k;if(k==='entr')cfg.entr=true;pon('padel.cfg',cfg);ef
 const SITIO={stats:'stats',progreso:'stats',entrenador:'entrenador',fisico:'entrenador',gimnasio:'entrenador',partidos:'partidos',diario:'partidos',torneo:'partidos'};
 const sitio=(t,l,extra='')=>`<header><h1>${t}</h1>${extra}</header><div class="sub" role="group" aria-label="${t}">${l.map(([k,n])=>`<button data-a="tab" data-k="${k}" ${tab===k?'aria-current="true"':''}>${n}</button>`).join('')}</div>`;
 /* la misma que en sw-padel.js: lo comprueban las pruebas */
-const VER=45;
+const VER=46;
 const cabPartidos=()=>sitio('Partidos',[['partidos','Calendario'],['diario','Diario']],'<button data-a="marcador">Marcador</button>');
 const cabJuego=()=>sitio('Tu juego',[['stats','Estadísticas'],['progreso','Progreso']]), cabEntrena=x=>sitio('Entrenar',[['entrenador','Ejercicios'],['fisico','Físico']],x);
 /* bienvenida: el nombre y, debajo, cómo va el mes en una frase */
@@ -758,7 +758,7 @@ function vAjustes(){
   ${cajaColores()}
   <section class="caja"><h2>Modo entrenador</h2><p class="mut">${esEntr()?'Se cambia arriba, en Inicio. Si lo quitas, tus clases y sesiones siguen guardadas.':'Para quien da clases: prepara sesiones, dalas con cronómetro y lleva la cuenta de tus horas, aparte de tus partidos.'}</p><div class="fila">${esEntr()?`<button class="pri" data-a="rol" data-k="${modoE()?'jug':'entr'}">Pasar a ${modoE()?'jugador':'entrenador'}</button><button data-a="rolfuera">Quitarlo</button>`:'<button class="pri" data-a="rol" data-k="entr">Activar</button>'}</div></section>
   <section class="caja"><h2>Mochila</h2><p class="mut">Lo que repasas antes de cada partido. Toca algo para quitarlo.</p><div class="chips" style="margin-top:8px">${mochila.map((m,i)=>`<button data-a="quitam" data-i="${i}" aria-label="Quitar ${esc(m)}">${esc(m)} <span aria-hidden="true">×</span></button>`).join('')}</div><div class="fila" style="margin-top:12px"><input id="nuevam" class="crece" maxlength="30" placeholder="Añadir objeto" aria-label="Añadir objeto a la mochila" style="min-height:44px;border-radius:12px;border:1.5px solid var(--campo);padding:8px;background:var(--card);font-size:16px"><button data-a="pontm">Añadir</button></div></section>
-  <section class="caja"><h2>Copia de seguridad</h2><p class="mut">Los datos y las fotos están solo en este móvil (a los grupos solo va lo que cuentas en ellos). Guarda una copia de vez en cuando. Al restaurarla se añade lo que falte; lo que ya tienes no cambia.</p><p>${(c=>c.f?'Última copia: '+larga(c.f)+'.':'Todavía no has guardado ninguna.')(leeCopia())}</p><div class="fila"><button class="pri" data-a="exportar">Guardar copia</button><button data-a="importar">Restaurar</button></div><p class="mut" id="prot"></p></section>
+  <section class="caja"><h2>Copia de seguridad</h2><p class="mut">Los datos y las fotos están solo en este móvil (a los grupos solo va lo que cuentas en ellos). Si lo pierdes o borras la app, sin una copia no se pueden recuperar. Guárdala fuera del móvil (${DONDE()}). Al restaurarla se añade lo que falte; lo que ya tienes no cambia.</p><p class="mut">El archivo no lleva contraseña. El código de recuperación de los grupos no va dentro: guárdalo aparte.</p><p>${(c=>c.f?'Última copia: '+larga(c.f)+'.':'Todavía no has guardado ninguna.')(leeCopia())}</p><div class="fila"><button class="pri" data-a="exportar">Guardar copia</button><button data-a="importar">Restaurar</button></div><p class="mut" id="prot"></p></section>
   <section class="caja"><h2>¿Algo va mal?</h2><p class="mut">Cuéntalo y la app prepara un mensaje con lo que hace falta para arreglarlo.</p><button data-a="fallo" style="width:100%">Contar un problema</button></section>
   <button data-a="instalar">Crear acceso directo</button><p class="firma">${MARCA}<b>${NOMBRE}</b></p><p style="text-align:center"><a href="privacidad.html" style="color:inherit;display:inline-block;padding:12px">Privacidad: qué se guarda y dónde</a><br><small class="mut">Versión ${VER}</small></p>`;
 }
@@ -1097,7 +1097,7 @@ async function tarjetaImagen(id){
 async function exportar(){
   const fotos={};for(const f of [...xs.flatMap(x=>x.fotos),...palas.map(p=>p.foto).filter(Boolean)]){const u=await daFoto(f);if(u)fotos[f]=u}
   const b=new Blob([JSON.stringify({app:'padel',v:1,partidos:xs,palas,gastos,retos,niveles,cfg,mochila,entrenos,wellness,calent,deseos,ejfav,sesiones,...extraCopia(),fotos})],{type:'application/json'});
-  abre(`<h2>Copia preparada</h2><p>Guárdala en Archivos.</p><div class="pie"><button class="izq" data-a="cancelar">Cerrar</button><button class="pri" id="enviar">Guardar archivo</button></div>`);$('enviar').onclick=async()=>{if(!await comparte(b,'copia-padel-'+hoy()+'.json'))return;pon('padel.copia',{f:hoy(),n:nDatos(),v:2});cierra();pintar();aviso('Copia hecha. Comprueba que está en Archivos')};
+  abre(`<h2>Copia preparada</h2><p><b>Guárdala fuera del móvil</b>, ${DONDE()}. Una copia que se queda solo en el móvil se pierde con él.</p><p class="mut">No lleva contraseña: quien la abra puede leer tu diario y tus molestias.</p><div class="pie"><button class="izq" data-a="cancelar">Cerrar</button><button class="pri" id="enviar">Guardar archivo</button></div>`);$('enviar').onclick=async()=>{if(!await comparte(b,'copia-padel-'+hoy()+'.json'))return;pon('padel.copia',{f:hoy(),n:nDatos(),v:2});cierra();pintar();aviso('Copia hecha. Comprueba que está donde la guardaste')};
 }
 /* recordatorio de copia: 5 apuntes nuevos y un mes sin copia (o ninguna). «Más tarde» lo calla una semana */
 const nDatos=()=>[ejM,gyM,xs,entrenos,wellness,gastos,palas,calent,sesiones,rutinas,torneos,deseos].reduce((n,l)=>n+(Array.isArray(l)?l.length:0),0);
@@ -1113,10 +1113,11 @@ function formFallo(){
   <p class="mut">Se abre el menú de compartir: mándaselo a quien te pasó la app.</p><div class="pie"><button data-a="cancelar">Cancelar</button><button class="pri" data-a="mandafallo">Mandar</button></div>`);
 }
 const leeCopia=()=>{const c=lee('padel.copia',null);return c&&typeof c==='object'?{f:esFecha(c.f)?c.f:'',n:+c.n||0,z:esFecha(c.z)?c.z:'',v:+c.v||1}:{f:'',n:0,z:'',v:2}};
+const DONDE=()=>queSoy()[0]==='ios'?'en iCloud Drive':queSoy()[0]==='android'?'en Google Drive':'en tu nube o en otro aparato';
 function cajaCopia(){
   /* las copias de antes de la v34 solo contaban partidos y entrenos */
   if(demo)return '';const c=leeCopia(), n=(c.v>1?nDatos():xs.length+entrenos.length)-c.n;if(n<3||c.z>hoy()||c.f>menos(hoy(),14))return '';
-  return `<section class="caja"><h2>Haz una copia</h2><p>${c.f?`Has apuntado ${n} cosas desde tu última copia (${larga(c.f)}).`:`Tienes ${n} apuntes y ninguna copia.`} Están solo en este móvil: si se pierde o se rompe, se van con él.</p><div class="fila"><button class="pri" data-a="exportar">Guardar copia</button><button data-a="copialuego">Más tarde</button></div></section>`;
+  return `<section class="caja"><h2>Haz una copia</h2><p>${c.f?`Has apuntado ${n} cosas desde tu última copia (${larga(c.f)}).`:`Tienes ${n} apuntes y ninguna copia.`} Están solo en este móvil: si lo pierdes, se rompe o borras la app, sin copia nadie puede recuperarlos. Guárdala fuera del móvil (${DONDE()}).</p>${iosSuelto()?'<p><b>Además la estás usando en el navegador</b>, que puede borrar los datos si pasas unos días sin entrar. Guarda la copia, crea el acceso directo y restáurala allí: la app instalada empieza vacía.</p><button data-a="instalar" style="width:100%;margin-bottom:10px">Crear acceso directo</button>':''}<div class="fila"><button class="pri" data-a="exportar">Guardar copia</button><button data-a="copialuego">Más tarde</button></div></section>`;
 }
 const idOk=s=>typeof s==='string'&&/^[a-z0-9]+$/i.test(s);
 /* limpieza de copias restauradas: solo pasan valores del tipo esperado (evita que un archivo roto o manipulado rompa la app) */
