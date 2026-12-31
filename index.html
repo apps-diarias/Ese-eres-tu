@@ -671,10 +671,10 @@ function ponModo(m){
   $('f-tit').textContent=viejo&&jugado(viejo)?'Editar partido':por?(viejo?'Editar partido':'Preparar partido'):viejo?'Cerrar partido':'Registrar partido';
   if(c){c.dataset.k=por?'ya':'por';c.textContent=por?'Ya lo he jugado: registrar el resultado':'Todavía no lo he jugado: solo prepararlo'}
   $('f-objm').hidden=por||!o;$('f-objt').textContent=o;$('f-objl').hidden=!por&&!!o;$('f-objs').hidden=!por;$('f-objn').textContent=por?'Tu objetivo: una sola cosa, y que puedas contestar si salió':'Objetivo del partido';
-  /* Preparar: nada que solo se sepa después de jugar. Apuntar el resultado: golpes, duración, esfuerzo y sensaciones
+  /* Preparar: nada que solo se sepa después de jugar. Apuntar el resultado: golpes sí; duración, esfuerzo y sensaciones
      no salen aquí porque se preguntan en la pantalla siguiente (momento). Editar: todo */
-  const sinRes=!(viejo&&jugado(viejo));$('fb-gol').hidden=$('fb-cue').hidden=sinRes;$('fb-not').hidden=por&&!$('f-notas').value.trim();
-  $('f-res').hidden=por;$('f-gol').hidden=por;for(const i of ['fb-sp','f-fis'])$(i).hidden=por;$('fb-fot').hidden=por&&!ed.fotos.length;(xs.some(y=>y.id===ed.id&&jugado(y))?$('f-gol'):$('f-masc')).append($('fb-gol'));
+  const sinRes=!(viejo&&jugado(viejo));$('fb-cue').hidden=sinRes;$('fb-not').hidden=por&&!$('f-notas').value.trim();
+  $('f-res').hidden=por;$('f-gol').hidden=por;for(const i of ['fb-sp','f-fis'])$(i).hidden=por;$('fb-fot').hidden=por&&!ed.fotos.length;$('f-gol').append($('fb-gol'));
   if(por)$('f-top').append(obj,$('fb-club'));else{$('f-sede').append($('fb-club'));$(o?'f-obar':'f-masc').append(obj)}
 }
 /* con un solo set o un americano sobran las otras dos columnas */
@@ -2670,7 +2670,7 @@ function momento(x,nuevos){
   <h3>¿Cómo te has sentido?</h3><div class="chips" role="group" aria-label="Sensaciones">${['Muy bien','Bien','Normal','Flojo','Con molestias'].map(t=>pulsa('msensa',t,ed.sensa===t,t)).join('')}</div>
   ${x.objetivo&&!x.logro?`<section class="objm" style="margin-top:14px"><small>Tu objetivo era</small><p>${esc(x.objetivo)}</p>${escalaObj()}</section>`:''}
   ${cajaRefl(x)}
-  ${plega('mgol','Puntúa tus golpes','Con eso la app sabe qué te conviene entrenar',`<p class="mut">De 1 a 5, solo los que quieras.</p>${filasGolpes()}`,3)}
+  ${Object.keys(ed.golpes||{}).length?'':plega('mgol','Puntúa tus golpes','Con eso la app sabe qué te conviene entrenar',`<p class="mut">De 1 a 5, solo los que quieras.</p>${filasGolpes()}`,3)}
   ${plega('mdur','Duración y esfuerzo','Para comparar semanas',`<h3>¿Cuánto habéis jugado?</h3><div class="chips" role="group" aria-label="Duración">${[...new Set([...DURS,...(+ed.min?[+ed.min]:[])])].sort((a,b)=>a-b).map(m=>pulsa('mmin',m,+ed.min===m,m+' min')).join('')}</div>
   <h3 class="iw">¿Cómo de duro?${inf('rpe')}</h3><div class="diez" role="group" aria-label="Esfuerzo de 1 a 10">${[...Array(10)].map((_,i)=>pulsa('mrpe',i+1,+ed.rpe===i+1,i+1)).join('')}</div><div class="extremos" style="margin-bottom:12px"><span>Muy suave</span><span>Máximo</span></div>`,3)}
   <div class="pie"><button data-a="cancelar">Ahora no</button><button class="pri" data-a="mguarda">Guardar</button></div>`);
