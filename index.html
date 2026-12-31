@@ -55,6 +55,10 @@ nav .mas{background:var(--acc);color:var(--sobre);border-radius:18px;justify-con
 svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 dialog{width:min(100vw,520px);max-width:100vw;max-height:92vh;max-height:92dvh;margin:auto auto 0;border:0;border-radius:26px 26px 0 0;background:var(--bg);color:var(--ink);padding:18px 16px 0;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(20,10,5,.6)}
+/* al cerrar baja en 180 ms; para el código ya está cerrada desde el primer instante */
+dialog{position:fixed;inset:0;height:fit-content;z-index:15;transition:transform .18s ease-in,opacity .18s ease-in,display .18s allow-discrete,overlay .18s allow-discrete}dialog[open]{transition:none}
+dialog:not([open]){transform:translateY(60px);opacity:0;pointer-events:none}
+dialog::backdrop{transition:opacity .18s,display .18s allow-discrete,overlay .18s allow-discrete}dialog:not([open])::backdrop{opacity:0}
 dialog[open]{animation:sube .28s cubic-bezier(.2,.8,.2,1)}@keyframes sube{from{transform:translateY(40px);opacity:0}}
 .pie{position:sticky;bottom:0;background:var(--bg);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 0 calc(14px + env(safe-area-inset-bottom,0px));margin-top:10px}
 .pie button{flex:1 1 auto}
@@ -138,6 +142,7 @@ input:not([type=checkbox]):not([type=color]):not([type=file]):not([type=hidden])
 .enivs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.enivs button{padding:8px 2px;font-size:14px}@media(max-width:350px){.enivs{grid-template-columns:1fr 1fr}}
 .des>summary .ic{transition:rotate .2s}
 @keyframes entra{from{opacity:0;transform:translateY(10px)}}@keyframes cambia{0%{transform:scale(.9)}55%{transform:scale(1.06)}}@keyframes guardado{0%{opacity:.2;transform:scale(.94)}60%{opacity:1;transform:scale(1.02)}}
+@keyframes late{40%{transform:scale(1.14)}}.late{animation:late .3s ease-out}
 .aparece{animation:entra .22s ease-out}#ecount{display:inline-block}.cambia{animation:cambia .28s ease-out}.guardado{animation:guardado .45s ease-out}details.abriendo>:not(summary){animation:entra .22s ease-out}#toast:not([hidden]){animation:entra .2s ease-out}
 .tbl .fila{margin-top:4px}.tbl .fila input{width:72px;margin:0;text-align:center}.tbl b{color:var(--ink);font-size:16px}label[hidden]{display:none}
 #toast{width:max-content;text-align:center;position:fixed;left:50%;translate:-50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:30px;font-size:14px;z-index:20;max-width:90vw}
@@ -431,7 +436,7 @@ function ponRol(k){cfg.rol=k;if(k==='entr')cfg.entr=true;pon('padel.cfg',cfg);ef
 const SITIO={stats:'stats',progreso:'stats',entrenador:'entrenador',fisico:'entrenador',partidos:'partidos',diario:'partidos',torneo:'partidos'};
 const sitio=(t,l,extra='')=>`<header><h1>${t}</h1>${extra}</header><div class="sub" role="group" aria-label="${t}">${l.map(([k,n])=>`<button data-a="tab" data-k="${k}" ${tab===k?'aria-current="true"':''}>${n}</button>`).join('')}</div>`;
 /* la misma que en sw-padel.js: lo comprueban las pruebas */
-const VER=35;
+const VER=36;
 const cabPartidos=()=>sitio('Partidos',[['partidos','Calendario'],['diario','Diario']],'<button data-a="marcador">Marcador</button>');
 const cabJuego=()=>sitio('Tu juego',[['stats','Estadísticas'],['progreso','Progreso']]), cabEntrena=x=>sitio('Entrenar',[['entrenador','Ejercicios'],['fisico','Físico']],x);
 /* bienvenida: el nombre y, debajo, cómo va el mes en una frase */
@@ -2765,12 +2770,12 @@ function masEj(k,b){
   if(sesA.ej.some(x=>x.e===k)&&!b.dataset.rep){b.dataset.rep='1';return aviso('Ya está en la sesión. Toca otra vez para repetirlo')}
   if(sesA.ej.length>=40)return aviso('Máximo 40 ejercicios');
   sesA.ej.push({e:k,m:e.k});guardaSesB();delete b.dataset.rep;
-  document.querySelectorAll(`[data-a="emas"][data-k="${k}"]`).forEach(x=>{x.textContent=x.dataset.t?'✓ En la sesión':'✓'});
+  document.querySelectorAll(`[data-a="emas"][data-k="${k}"]`).forEach(x=>{x.textContent=x.dataset.t?'✓ En la sesión':'✓';anima(x,'cambia')});
   const w=$('ebarw');if(w)w.innerHTML=barraSes();if(!w||dlg.open)aviso('Añadido. '+resumenSes(sesA));
 }
 function favEj(k){
   const i=ejfav.indexOf(k), f=i<0;if(f)ejfav.push(k);else ejfav.splice(i,1);guardaFav();
-  document.querySelectorAll(`[data-a="efav"][data-k="${k}"]`).forEach(x=>{x.setAttribute('aria-pressed',f);x.textContent=(f?'♥':'♡')+(x.dataset.t?' Favorito':'')});
+  document.querySelectorAll(`[data-a="efav"][data-k="${k}"]`).forEach(x=>{x.setAttribute('aria-pressed',f);x.textContent=(f?'♥':'♡')+(x.dataset.t?' Favorito':'');if(f)anima(x,'late')});
   if(ef.fav)refrescaEj();else{const x=document.querySelector('[data-a="esolofav"]');if(x)x.textContent=favT()}
 }
 const vaEntr=v=>{entV=v;tab='entrenador';pintar();scrollTo(0,0)};
@@ -3454,7 +3459,7 @@ document.addEventListener('click',ev=>{
   else if(a==='ponnombre'){const v=$('nn').value.trim();if(!v)return falla('nn','Escribe tu nombre.');cfg.nombre=v;pon('padel.cfg',cfg);cierra();pintar()}
   else if(a==='foco'){ef=EF0();ef.g=[...GEJ[k]];vaEntr('lista')}
   else if(a==='logro'){ed.logro=ed.logro===+k?'':+k;ed.cumplido=cumpDe(ed.logro);if(ed.logro)anima(b,'cambia');marcaUno(b,ed.logro)}
-  else if(a==='golpe'){if(ed.golpes[k]===n)delete ed.golpes[k];else ed.golpes[k]=n;b.parentElement.querySelectorAll('button').forEach(y=>y.classList.toggle('on',ed.golpes[k]>=+y.dataset.n))}
+  else if(a==='golpe'){if(ed.golpes[k]===n)delete ed.golpes[k];else{ed.golpes[k]=n;anima(b,'cambia')}b.parentElement.querySelectorAll('button').forEach(y=>y.classList.toggle('on',ed.golpes[k]>=+y.dataset.n))}
   else if(a==='foto')$('archivo').click();
   else if(a==='palasens')formSens(id);
   else if(a==='sens'){if(sn.sp[k]===n)delete sn.sp[k];else sn.sp[k]=n;b.parentElement.querySelectorAll('button').forEach(y=>y.classList.toggle('on',sn.sp[k]>=+y.dataset.n))}
