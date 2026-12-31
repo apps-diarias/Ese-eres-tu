@@ -26,6 +26,18 @@ try{
   es('mensaje en 10-7',/súper tie-break/.test(R([[6,4],[3,6],[10,7]]).t),true);
 
   es('misma versión en la página y en la copia sin conexión',/const VER=(\d+)/.exec(html)[1],/padel-v(\d+)/.exec(await (await fetch('../sw-padel.js')).text())[1]);
+  /* horario fijo: días, rotación de sesiones y calendario */
+  const hh=/\/\* @horario-inicio[\s\S]*?@horario-fin \*\//.exec(html)[0], H=new Function(hh+';return{nDia,semN,diaS,deN,tocaR,sesTurno,diasR,icsRut}')();
+  for(let i=0;i<800;i++){const f=H.deN(H.nDia('2026-01-01')+i), w=new Date(f+'T12:00').getDay();es('día de la semana '+f,H.diaS(f),w===0?7:w);if(i)es('la semana cambia en lunes '+f,H.semN(f)-H.semN(H.deN(H.nDia(f)-1)),w===1?1:0)}
+  const R0={id:'h1',rol:'entr',nombre:'Grupo, A',dias:[2],hora:'18:00',min:60,ses:['a','b','c'],desde:'2026-12-31',base:'2026-12-31',hasta:'',fuera:[],camb:{}};
+  es('martes, pasando de año',H.diasR(R0,'2026-12-25','2027-01-20'),['2027-01-05','2027-01-12','2027-01-19']);
+  es('día quitado y fin',H.diasR({...R0,fuera:['2027-01-12'],hasta:'2027-01-19'},'2026-12-25','2027-02-20'),['2027-01-05','2027-01-19']);
+  es('cambio de hora de marzo y octubre',H.diasR({...R0,dias:[7]},'2027-03-20','2027-04-05').concat(H.diasR({...R0,dias:[7]},'2027-10-25','2027-11-08')),['2027-03-21','2027-03-28','2027-04-04','2027-10-31','2027-11-07']);
+  es('rotación',['2027-01-05','2027-01-12','2027-01-19','2027-01-26'].map(f=>H.sesTurno(R0,f)),['b','c','a','b']);
+  es('rotación con una borrada',['2027-01-05','2027-01-12'].map(f=>H.sesTurno(R0,f,s=>s!=='b')),['c','a']);
+  es('sesión cambiada un día',H.sesTurno({...R0,camb:{'2027-01-05':'c'}},'2027-01-05'),'c');es('día dejado sin sesión',H.sesTurno({...R0,camb:{'2027-01-05':''}},'2027-01-05'),'');es('sin sesiones',H.sesTurno({...R0,ses:[]},'2027-01-05'),'');
+  const ic=H.icsRut([{...R0,dias:[2,4],hasta:'2027-06-30',fuera:['2027-01-12']}],'20261231T100000Z');
+  for(const l of ['DTSTART:20261231T180000','RRULE:FREQ=WEEKLY;BYDAY=TU,TH;UNTIL=20270630T235959','EXDATE:20270112T180000','DURATION:PT60M','SUMMARY:Clase: Grupo\\, A'])es('calendario '+l,ic.split('\r\n').includes(l),true);
   /* diario: periodos y batería de preguntas */
   const d=/\/\* @diario-inicio[\s\S]*?@diario-fin \*\//.exec(html)[0], {PREG,preguntasDe:Q,rangoD:P,mueveD:V}=new Function(d+';return{PREG,preguntasDe,rangoD,mueveD}')();
   es('semana con cambio de año',P('sem','2026-12-31'),{i:'2026-12-28',f:'2027-01-03'});es('semana en domingo',P('sem','2027-01-03'),{i:'2026-12-28',f:'2027-01-03'});es('semana en lunes',P('sem','2026-12-28').i,'2026-12-28');
