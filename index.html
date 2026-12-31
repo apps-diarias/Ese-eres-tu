@@ -49,8 +49,8 @@ nav button[aria-current=page]{color:var(--ink)}nav button .ic{width:50px;height:
 .dsem{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dsem button{padding:0;min-height:46px;border-radius:14px}
 /* cambio de modo, y aspecto del modo entrenador: cabecera y menú en negativo */
 .rol{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:18px;background:var(--card);border:1px solid var(--linea)}.rol button{border:0;background:none;border-radius:14px;min-height:44px;color:var(--mut)}.rol button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-html.me{background:var(--ink)}.me body{min-height:100vh}.me main{padding-top:0}.me main>header{background:var(--ink);color:var(--bg);padding:14px 0;box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax)}.me main>header .mut{color:color-mix(in srgb,var(--bg) 78%,var(--ink))}.me main>header button:not(.pri){color:var(--ink)}.me main>.aviso:first-child{margin-top:14px}
-.me nav{background:var(--ink);border-color:var(--ink)}.me nav button:not(.mas){color:color-mix(in srgb,var(--bg) 74%,var(--ink))}.me nav button[aria-current=page]{color:var(--bg)}.me nav button[aria-current=page] .ic{background:color-mix(in srgb,var(--bg) 24%,var(--ink))}
+/* modo entrenador: mismo fondo que jugador; lo distinguen la etiqueta sobre el título y el menú teñido */
+.me main>header:not(.una) h1::before{content:'Entrenador';display:table;margin-bottom:5px;padding:3px 9px;border-radius:9px;background:var(--tinte);color:var(--ink);font:600 13px/1.3 Barlow,system-ui,sans-serif;letter-spacing:0;text-transform:none}.me nav{background:var(--tinte)}.me nav button[aria-current=page] .ic{background:color-mix(in srgb,var(--acc) 42%,var(--card))}.me nav button:not([aria-current]):not(.mas){color:color-mix(in srgb,var(--ink) 78%,var(--card))}
 nav .mas{background:var(--acc);color:var(--sobre);border-radius:18px;justify-content:center}
 svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 dialog{width:min(100vw,520px);max-width:100vw;max-height:92vh;max-height:92dvh;margin:auto auto 0;border:0;border-radius:26px 26px 0 0;background:var(--bg);color:var(--ink);padding:18px 16px 0;overflow:auto;overscroll-behavior:contain}
@@ -96,7 +96,7 @@ svg.graf{width:100%;height:auto;display:block}svg.graf text{fill:var(--mut);font
 input[type=color]{width:64px;height:44px;border:0;background:none;padding:0}
 .barra.poco u{opacity:.4}
 .lis{background:var(--card);border:1px solid var(--linea);border-radius:20px;overflow:hidden}.lis button{display:flex;width:100%;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--linea);border-radius:0;background:none;padding:10px 14px;min-height:54px;text-align:left}.lis button:last-child{border-bottom:0}.lis button:active{transform:none;background:var(--tinte)}.lis button:focus-visible{outline-offset:-3px}
-.lis span{flex:1;min-width:0;overflow-wrap:anywhere}.lis small,.des small{display:block;color:var(--mut);font:500 13px/1.35 Barlow,system-ui,sans-serif;letter-spacing:0}.lis b{font:800 23px Marca,system-ui;flex:none;font-variant-numeric:tabular-nums}.lis .ic,.des>summary .ic{width:16px;height:16px;flex:none;color:var(--mut)}.lis.dentro{border-width:1px 0 0;border-radius:0;margin:0 -12px -12px}.tl{margin:6px 0 -4px}
+.lis span{flex:1;min-width:0;overflow-wrap:anywhere}.lis small,.des small{display:block;color:var(--mut);font:500 13px/1.35 Barlow,system-ui,sans-serif;letter-spacing:0}.lis b{font:800 23px Marca,system-ui;flex:none;font-variant-numeric:tabular-nums}.lis .ic,.des>summary .ic{width:16px;height:16px;flex:none;color:var(--mut)}.lis.dentro{border-width:1px 0 0;border-radius:0 0 17px 17px;margin:0 -12px -12px}.tl{margin:6px 0 -4px}
 .lis.cua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:none;border:0;border-radius:0;overflow:visible}.lis.cua button{flex-wrap:wrap;align-content:flex-start;gap:4px 8px;background:var(--card);border:1px solid var(--linea);border-radius:18px;padding:12px}.lis.cua button:last-child{border-bottom:1px solid var(--linea)}.lis.cua button:last-child:nth-child(odd){grid-column:1/-1}.lis.cua .ic{display:none}.lis.cua button:active{background:var(--tinte)}
 .des>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}.des>summary::-webkit-details-marker{display:none}.des[open]>summary .ic{rotate:90deg}
 .caja.des{border-radius:20px;padding:0 14px;margin:0}.caja.des>summary{font-size:25px;line-height:1.08;padding:12px 0;min-height:44px}.caja.des[open]{padding-bottom:14px}.caja.des .elist{gap:0}.caja.des .erow{border-width:1px 0 0;border-radius:0;background:none;padding:12px 0}
@@ -389,7 +389,7 @@ function tema(){
   v('--acc',acc);v('--bg',bg);v('--ink',ink);v('--sobre',contraste(acc,'#ffffff')>contraste(acc,'#1a0d07')?'#ffffff':'#1a0d07');
   v('--card',os?`color-mix(in srgb,#fff 7%,${bg})`:`color-mix(in srgb,#fff 72%,${bg})`);
   v('--ok',os?'#63d69a':'#146c43');v('--ko',os?'#ff8b80':'#b3261e');st.colorScheme=os?'dark':'light';
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=document.documentElement.classList.contains('me')?ink:bg;
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=bg;
 }
 
 /* ---------- piezas ---------- */
@@ -426,7 +426,7 @@ function ponRol(k){cfg.rol=k;if(k==='entr')cfg.entr=true;pon('padel.cfg',cfg);ef
 const SITIO={stats:'stats',progreso:'stats',entrenador:'entrenador',fisico:'entrenador',partidos:'partidos',diario:'partidos',torneo:'partidos'};
 const sitio=(t,l,extra='')=>`<header><h1>${t}</h1>${extra}</header><div class="sub" role="group" aria-label="${t}">${l.map(([k,n])=>`<button data-a="tab" data-k="${k}" ${tab===k?'aria-current="true"':''}>${n}</button>`).join('')}</div>`;
 /* la misma que en sw-padel.js: lo comprueban las pruebas */
-const VER=32;
+const VER=33;
 const cabPartidos=()=>sitio('Partidos',[['partidos','Calendario'],['diario','Diario']],'<button data-a="marcador">Marcador</button>');
 const cabJuego=()=>sitio('Tu juego',[['stats','Estadísticas'],['progreso','Progreso']]), cabEntrena=x=>sitio('Entrenar',[['entrenador','Ejercicios'],['fisico','Físico']],x);
 /* bienvenida: el nombre y, debajo, cómo va el mes en una frase */
