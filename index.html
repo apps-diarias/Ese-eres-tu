@@ -265,10 +265,11 @@ const imgPala=p=>p.foto?`<img data-foto="${p.foto}" alt="${esc(nombrePala(p))}">
 function ic95(g,n){if(!n)return '';const z=1.96,p=g/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return Math.round(100*Math.max(0,c-h))+'–'+Math.round(100*Math.min(1,c+h))+' %'}
 function statsPala(p){
   const todos=xs.filter(x=>x.pala===p.id), a=todos.filter(jugado).sort(orden), r=resumen(a), min=todos.filter(jugado).reduce((t,x)=>t+(+x.min||MINDEF),0);
-  const nota=k=>{const v=a.filter(x=>x.sp?.[k]).map(x=>x.sp[k]);return v.length?media(v):null};
+  /* manda la nota puesta en Palas; si no hay, la media de lo que se apuntaba en cada partido hasta la v28 */
+  const deAntes=k=>{const v=a.filter(x=>x.sp?.[k]).map(x=>x.sp[k]);return v.length?media(v):null}, nota=k=>p.sp?.[k]||deAntes(k);
   const desde=p.grip||p.desde||'', gripMin=a.filter(x=>x.fecha>=desde).reduce((t,x)=>t+(+x.min||MINDEF),0);
   const golpe=k=>{const v=a.filter(x=>x.golpes?.[k]).map(x=>x.golpes[k]);return v.length?media(v):null};
-  return{a,r,h:min/60,nota,golpe,gripH:gripMin/60,mol:a.length?pct(a.filter(x=>x.dolor?.some(z=>ZONAS.includes(z))).length,a.length):null,jpc:r.jg+r.jp?pct(r.jg,r.jg+r.jp):null,
+  return{a,r,h:min/60,nota,deAntes,golpe,gripH:gripMin/60,mol:a.length?pct(a.filter(x=>x.dolor?.some(z=>ZONAS.includes(z))).length,a.length):null,jpc:r.jg+r.jp?pct(r.jg,r.jg+r.jp):null,
     coste:p.precio&&min?p.precio/(min/60):null,dias:p.desde?Math.max(0,Math.round((fecha(hoy())-fecha(p.desde))/864e5)):null};
 }
 /* fotos en IndexedDB (no caben en localStorage) */
@@ -409,7 +410,7 @@ let tab='inicio', mes=hoy().slice(0,7), dia='', periodo='todo';
 const SITIO={stats:'stats',progreso:'stats',entrenador:'entrenador',fisico:'entrenador',partidos:'partidos',diario:'partidos',torneo:'partidos'};
 const sitio=(t,l,extra='')=>`<header><h1>${t}</h1>${extra}</header><div class="sub" role="group" aria-label="${t}">${l.map(([k,n])=>`<button data-a="tab" data-k="${k}" ${tab===k?'aria-current="true"':''}>${n}</button>`).join('')}</div>`;
 /* la misma que en sw-padel.js: lo comprueban las pruebas */
-const VER=28;
+const VER=29;
 const cabPartidos=()=>sitio('Partidos',[['partidos','Calendario'],['diario','Diario']],'<button data-a="marcador">Marcador</button>');
 const cabJuego=()=>sitio('Tu juego',[['stats','Estadísticas'],['progreso','Progreso']]), cabEntrena=x=>sitio('Entrenar',[['entrenador','Modo entrenador'],['fisico','Físico']],x);
 /* bienvenida: el nombre y, debajo, cómo va el mes en una frase */
@@ -516,7 +517,7 @@ function vPalas(){
   h+=orden2.map(p=>{const s=statsPala(p),lim=cfg.gripH||10;
     return `<section class="caja"><div class="pala">${imgPala(p)}<div>${p.id===cfg.pala?'<span class="tag">En uso</span>':p.retirada?'<span class="mut">Retirada</span>':''}<h2>${esc(nombrePala(p))}</h2><p class="mut">${[p.forma,p.peso&&p.peso+' g',p.balance&&'balance '+p.balance.toLowerCase(),p.goma&&'goma '+p.goma.toLowerCase()].filter(Boolean).map(esc).join(' · ')}</p><p class="mut">Overgrip: ${num(s.gripH)} h${s.gripH>=lim?' · toca cambiarlo':''}</p></div></div>
     <div class="kpis" style="margin-top:10px"><div><b>${s.r.d?s.r.pc+' %':'–'}</b><span class="mut">${s.r.g} de ${s.r.d}</span></div><div><b>${num(s.h)}</b><span class="mut">horas</span></div><div><b>${s.coste!==null?eur(s.coste):'–'}</b><span class="mut">por hora</span></div></div>
-    <div class="acciones">${p.id!==cfg.pala?`<button class="pri" data-a="usar" data-id="${p.id}">Usar esta</button>`:''}<button data-a="verpala" data-id="${p.id}">Análisis</button><button data-a="grip" data-id="${p.id}">Overgrip nuevo</button><button data-a="parecidas" data-id="${p.id}">Parecidas</button><button data-a="palaed" data-id="${p.id}">Editar</button></div></section>`}).join('');
+    <div class="acciones">${p.id!==cfg.pala?`<button class="pri" data-a="usar" data-id="${p.id}">Usar esta</button>`:''}<button data-a="verpala" data-id="${p.id}">Análisis</button><button data-a="palasens" data-id="${p.id}">Sensaciones</button><button data-a="grip" data-id="${p.id}">Overgrip nuevo</button><button data-a="parecidas" data-id="${p.id}">Parecidas</button><button data-a="palaed" data-id="${p.id}">Editar</button></div></section>`}).join('');
   const c=palas.map(p=>({p,s:statsPala(p)})).filter(o=>o.s.r.n);
   if(c.length>1){
     const fila=(t,f,fmt,mejor=1)=>{const v=c.map(o=>f(o.s));if(v.every(x=>x===null))return '';const ok=v.filter(x=>x!==null),top=mejor>0?Math.max(...ok):Math.min(...ok);return `<tr><td>${t}</td>${v.map(x=>`<td class="${x!==null&&ok.length>1&&x===top&&new Set(ok).size>1?'top':''}">${x===null?'–':fmt(x)}</td>`).join('')}</tr>`};
@@ -534,12 +535,18 @@ function verPala(id){
   const ini=s.a.slice(0,5), resto=s.a.slice(5), med=(l,k)=>{const v=l.filter(x=>x.sp?.[k]).map(x=>x.sp[k]);return v.length?nota1(media(v)):'–'};
   abre(`<h2>${esc(nombrePala(p))}</h2><p class="mut">${[p.desde&&'Estrenada el '+larga(p.desde),s.dias!==null&&s.dias+(s.dias===1?' día':' días'),p.precio&&eur(+p.precio)].filter(Boolean).join(' · ')}</p>${p.notas?`<p style="white-space:pre-wrap">${esc(p.notas)}</p>`:''}
   ${s.r.n?`<div class="kpis"><div><b>${s.r.sg}-${s.r.sp}</b><span class="mut">sets</span></div><div><b>${s.jpc===null?'–':s.jpc+' %'}</b><span class="mut">juegos</span></div><div><b>${s.mol} %</b><span class="mut">con molestias de brazo</span></div></div>`:'<p>Todavía no hay partidos con resultado con esta pala.</p>'}
-  ${sens?'<h3>Sensaciones medias</h3>'+sens:''}
-  ${resto.length?`<h3>Adaptación</h3><div class="tabla"><table><tr><th></th><th>5 primeros</th><th>Después</th></tr><tr><td>Victorias</td><td>${resumen(ini).pc} %</td><td>${resumen(resto).pc} %</td></tr>${Object.entries(SENSA).map(([k,t])=>`<tr><td>${t}</td><td>${med(ini,k)}</td><td>${med(resto,k)}</td></tr>`).join('')}</table></div>`:''}
+  ${sens?'<h3>Cómo la notas</h3>'+sens:''}
+  ${resto.length?`<h3>Adaptación</h3><div class="tabla"><table><tr><th></th><th>5 primeros</th><th>Después</th></tr><tr><td>Victorias</td><td>${resumen(ini).pc} %</td><td>${resumen(resto).pc} %</td></tr>${Object.entries(SENSA).filter(([k])=>s.deAntes(k)).map(([k,t])=>`<tr><td>${t}</td><td>${med(ini,k)}</td><td>${med(resto,k)}</td></tr>`).join('')}</table></div>`:''}
   ${s.mol?`<p>Molestias: ${ZONAS.map(z=>[z,s.a.filter(x=>x.dolor?.includes(z)).length]).filter(z=>z[1]).map(z=>z[0]+' '+z[1]).join(' · ')}. Si persisten, consulta a un fisio o médico; el registro no identifica la causa.</p>`:''}
   <div class="pie"><button class="pri" data-a="cancelar">Cerrar</button></div>`);
 }
 let pe=null;
+let sn=null;
+function formSens(id){
+  const p=palaDe(id);if(!p)return;const s=statsPala(p);sn={id,sp:{...(p.sp||{})}};
+  abre(`<h2>¿Cómo la notas?</h2><p class="mut">${esc(nombrePala(p))}. Del 1 al 5: 5 es lo mejor; en confort, sin vibración. Cámbialo cuando quieras.</p>${Object.entries(SENSA).map(([k,n])=>`<div class="golpe" role="group" aria-label="${n}"><span>${n}${!sn.sp[k]&&s.deAntes(k)?`<small class="mut" style="display:block;font-weight:500">En partidos: ${nota1(s.deAntes(k))}</small>`:''}</span>${[1,2,3,4,5].map(v=>`<button data-a="sens" data-k="${k}" data-n="${v}" class="${sn.sp[k]>=v?'on':''}" aria-label="${n}: ${v}">${v}</button>`).join('')}</div>`).join('')}
+  <div class="pie"><button data-a="cancelar">Cancelar</button><button class="pri" data-a="sensok">Guardar</button></div>`);
+}
 function formPala(p,pre){
   pe=p?{...p}:{id:'r'+Date.now().toString(36),marca:'',modelo:'',forma:'',peso:'',balance:'',goma:'',desde:hoy(),precio:'',color:'#ff5a1f',foto:'',notas:'',retirada:false,grip:'',...(pre||{})};
   nuevasFotos=[];borradas=[];
@@ -657,7 +664,7 @@ function formulario(x,limpio,quiero){
   <details><summary>Niveles y coste</summary><p class="mut">Opcional. El nivel (0 a 7) afina tu nivel propio; el coste va a Gastos.</p><div class="dos">${campo('f-ncomp','Nivel compañero',ed.nComp??'','type="number" inputmode="decimal" step="0.01" min="0" max="7"')}${campo('f-nriv','Nivel medio rivales',ed.nRiv??'','type="number" inputmode="decimal" step="0.01" min="0" max="7"')}</div>${campo('f-coste','Tu parte de la pista (€)',ed.coste??'','type="number" inputmode="decimal" step="0.01" min="0"')}</details>
   <details><summary>Sede y competición</summary><div id="f-sede"></div><div class="dos"><label>Pista<select id="f-pista">${opciones(['Indoor','Outdoor'],ed.pista)}</select></label><label>Competición<select id="f-comp">${opciones(COMPS,ed.comp)}</select></label></div>${campo('f-ronda','Ronda o jornada',ed.ronda,'maxlength="30"')}</details>
   <details id="fb-gol" open><summary>Tus golpes (1 a 5)</summary><p class="mut">Puntúa solo los que quieras. Toca otra vez para borrar.</p>${Object.entries(GOLPES).map(([k,n])=>`<div class="golpe" role="group" aria-label="${n}"><span>${n}</span>${[1,2,3,4,5].map(v=>`<button data-a="golpe" data-k="${k}" data-n="${v}" class="${ed.golpes[k]>=v?'on':''}" aria-label="${n}: ${v}">${v}</button>`).join('')}</div>`).join('')}</details>
-  <details id="fb-sp"><summary>Sensaciones de la pala</summary><p class="mut">Una nota por cualidad. 5 es lo mejor; en confort, sin vibración.</p>${Object.entries(SENSA).map(([k,n])=>`<div class="golpe" role="group" aria-label="${n}"><span>${n}</span>${[1,2,3,4,5].map(v=>`<button data-a="sens" data-k="${k}" data-n="${v}" class="${ed.sp[k]>=v?'on':''}" aria-label="${n}: ${v}">${v}</button>`).join('')}</div>`).join('')}</details>
+
   <details id="f-fis"><summary>Cuerpo y molestias</summary><div id="fb-cue"><div class="dos">${campo('f-min','Duración (min)',ed.min,'type="number" inputmode="numeric" min="0" max="400"')}${campo('f-rpe','Esfuerzo (0 a 10)',ed.rpe,'type="number" inputmode="decimal" min="0" max="10" step="0.5"')}</div><div class="iw mut" style="margin-top:10px"><span>¿Cómo puntúo el esfuerzo?</span>${inf('rpe')}</div><label>Sensaciones<select id="f-sensa">${opciones(['','Muy bien','Bien','Normal','Flojo','Con molestias'],ed.sensa)}</select></label></div><h3>¿Te ha molestado algo?</h3><div class="chips" role="group" aria-label="Molestias">${ZD.map(z=>`<button data-a="dolor" data-k="${z}" aria-pressed="${ed.dolor.includes(z)}">${z}</button>`).join('')}</div></details>
   <details id="fb-fot" ${ed.fotos.length?'open':''}><summary>Fotos</summary><div class="fotos" id="f-fotos"></div><button data-a="foto" style="margin-top:8px;width:100%">Añadir fotos</button></details>
   <div id="fb-not"><label>Notas<textarea id="f-notas" rows="3" maxlength="600" placeholder="Táctica, rivales, qué repetir…">${esc(ed.notas)}</textarea></label>${botonVoz('f-notas')}</div></details>
@@ -676,7 +683,7 @@ function ponModo(m){
   /* Preparar: nada que solo se sepa después de jugar. Apuntar el resultado: golpes sí; duración, esfuerzo y sensaciones
      no salen aquí porque se preguntan en la pantalla siguiente (momento). Editar: todo */
   const sinRes=!(viejo&&jugado(viejo));$('fb-cue').hidden=sinRes;$('fb-not').hidden=por&&!$('f-notas').value.trim();
-  $('f-res').hidden=por;$('f-gol').hidden=por;for(const i of ['fb-sp','f-fis'])$(i).hidden=por;$('fb-fot').hidden=por&&!ed.fotos.length;$('f-gol').append($('fb-gol'));
+  $('f-res').hidden=por;$('f-gol').hidden=por;$('f-fis').hidden=por;$('fb-fot').hidden=por&&!ed.fotos.length;$('f-gol').append($('fb-gol'));
   if(por)$('f-top').append(obj,$('fb-club'));else{$('f-sede').append($('fb-club'));$(o?'f-obar':'f-masc').append(obj)}
 }
 /* con un solo set o un americano sobran las otras dos columnas */
@@ -863,7 +870,7 @@ $('copia').onchange=async ev=>{
   try{const d=JSON.parse(await ev.target.files[0].text());if(d.app!=='padel'||!Array.isArray(d.partidos)||!d.partidos.every(x=>idOk(x.id)&&/^\d{4}-\d\d-\d\d$/.test(x.fecha)&&Array.isArray(x.fotos)&&x.fotos.every(idOk)&&(!x.pala||idOk(x.pala)))||!(d.palas||[]).every(p=>idOk(p.id)&&(!p.foto||idOk(p.foto))&&(!p.desde||/^\d{4}-\d\d-\d\d$/.test(p.desde)))||!(d.gastos||[]).every(g=>idOk(g.id)&&/^\d{4}-\d\d-\d\d$/.test(g.fecha)&&Number.isFinite(g.importe))||!(d.retos?.propios||[]).every(t=>idOk(t.id)&&Number.isFinite(t.meta)&&Number.isFinite(t.val)))throw 0;
     for(const [k,u] of Object.entries(d.fotos||{}))if(idOk(k)&&String(u).startsWith('data:image/'))await ponFoto(k,u);
     const m=new Map(xs.map(x=>[x.id,x]));d.partidos.forEach(x=>m.set(x.id,limpiaPartido(x)));xs=[...m.values()];
-    const mp=new Map(palas.map(p=>[p.id,p]));(d.palas||[]).forEach(p=>mp.set(p.id,p));palas=[...mp.values()];guardaPalas();const mg=new Map(gastos.map(g=>[g.id,g]));(d.gastos||[]).forEach(g=>mg.set(g.id,g));gastos=[...mg.values()];guardaGastos();importaFase3(d);importaEntr(d);importaExtra(d);if(Array.isArray(d.deseos)){deseos=[...new Set([...deseos,...d.deseos.filter(x=>typeof x==='string'&&/^[a-z0-9-]{3,80}$/.test(x))])];guardaDeseos()}if(d.retos&&typeof d.retos==='object'){retos=limpiaRetos(d.retos);guardaRetos()}if(Array.isArray(d.niveles))niveles=d.niveles.filter(n=>n&&esFecha(n.f)&&Number.isFinite(n.v)&&n.v>=0&&n.v<=7);if(Array.isArray(d.mochila))mochila=strs(d.mochila,30);cfg={...cfg,...limpiaCfg(d.cfg)};guardar();pon('padel.niveles',niveles);pon('padel.mochila',mochila);pon('padel.cfg',cfg);tema();pintar();aviso('Copia restaurada')
+    const mp=new Map(palas.map(p=>[p.id,p]));(d.palas||[]).forEach(p=>mp.set(p.id,{...p,sp:notas15(p.sp,SENSA)}));palas=[...mp.values()];guardaPalas();const mg=new Map(gastos.map(g=>[g.id,g]));(d.gastos||[]).forEach(g=>mg.set(g.id,g));gastos=[...mg.values()];guardaGastos();importaFase3(d);importaEntr(d);importaExtra(d);if(Array.isArray(d.deseos)){deseos=[...new Set([...deseos,...d.deseos.filter(x=>typeof x==='string'&&/^[a-z0-9-]{3,80}$/.test(x))])];guardaDeseos()}if(d.retos&&typeof d.retos==='object'){retos=limpiaRetos(d.retos);guardaRetos()}if(Array.isArray(d.niveles))niveles=d.niveles.filter(n=>n&&esFecha(n.f)&&Number.isFinite(n.v)&&n.v>=0&&n.v<=7);if(Array.isArray(d.mochila))mochila=strs(d.mochila,30);cfg={...cfg,...limpiaCfg(d.cfg)};guardar();pon('padel.niveles',niveles);pon('padel.mochila',mochila);pon('padel.cfg',cfg);tema();pintar();aviso('Copia restaurada')
   }catch(e){aviso('Ese archivo no es una copia válida')}ev.target.value='';
 };
 
@@ -3104,7 +3111,9 @@ document.addEventListener('click',ev=>{
   else if(a==='logro'){ed.logro=ed.logro===+k?'':+k;ed.cumplido=cumpDe(ed.logro);if(ed.logro)anima(b,'cambia');marcaUno(b,ed.logro)}
   else if(a==='golpe'){if(ed.golpes[k]===n)delete ed.golpes[k];else ed.golpes[k]=n;b.parentElement.querySelectorAll('button').forEach(y=>y.classList.toggle('on',ed.golpes[k]>=+y.dataset.n))}
   else if(a==='foto')$('archivo').click();
-  else if(a==='sens'){if(ed.sp[k]===n)delete ed.sp[k];else ed.sp[k]=n;b.parentElement.querySelectorAll('button').forEach(y=>y.classList.toggle('on',ed.sp[k]>=+y.dataset.n))}
+  else if(a==='palasens')formSens(id);
+  else if(a==='sens'){if(sn.sp[k]===n)delete sn.sp[k];else sn.sp[k]=n;b.parentElement.querySelectorAll('button').forEach(y=>y.classList.toggle('on',sn.sp[k]>=+y.dataset.n))}
+  else if(a==='sensok'){const p=palaDe(sn.id);if(p){p.sp=sn.sp;guardaPalas()}cierra();pintar();aviso('Sensaciones guardadas')}
   else if(a==='dolor'){ed.dolor=ed.dolor.includes(k)?ed.dolor.filter(z=>z!==k):[...ed.dolor,k];b.setAttribute('aria-pressed',ed.dolor.includes(k))}
   else if(a==='palanueva')formPala();
   else if(a==='palaed')formPala(palaDe(id));
